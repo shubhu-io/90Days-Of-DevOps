@@ -4701,7 +4701,7 @@ Use a copy so the fixture stays in place.
 
 ### Task 1: Input and Validation
 
-[`scripts/input_valid.sh`](scripts/input_valid.sh) accepts one log path and fails
+[`scripts/input_valid.sh`](code/day-20/scripts/input_valid.sh) accepts one log path and fails
 fast when the argument is missing or the file does not exist.
 
 ![Create error_count.sh](images/day-20/03-create-error-count.png)
@@ -4712,7 +4712,7 @@ Failure paths:
 
 ### Task 2: Error Count
 
-[`scripts/error_count.sh`](scripts/error_count.sh) counts lines matching either
+[`scripts/error_count.sh`](code/day-20/scripts/error_count.sh) counts lines matching either
 `ERROR` or `Failed`.
 
 `grep -Ec` handles the alternation in one pass, and `|| true` keeps the script
@@ -4724,7 +4724,7 @@ alive when a clean log has zero matches.
 
 ### Task 3: Critical Events
 
-[`scripts/critical.sh`](scripts/critical.sh) prints every `CRITICAL` line with its
+[`scripts/critical.sh`](code/day-20/scripts/critical.sh) prints every `CRITICAL` line with its
 line number in the required `Line N:` format.
 
 ![Create critical.sh](images/day-20/04-create-critical.png)
@@ -4735,7 +4735,7 @@ The fixture contains 35 critical events in total.
 
 ### Task 4: Top Error Messages
 
-[`scripts/top_error.sh`](scripts/top_error.sh) normalizes each `ERROR` line,
+[`scripts/top_error.sh`](code/day-20/scripts/top_error.sh) normalizes each `ERROR` line,
 counts duplicates, and keeps the top five.
 
 The timestamp, `[LEVEL]` tag, and trailing `- $RANDOM` suffix must be stripped
@@ -4748,10 +4748,10 @@ The pipeline is always `sort | uniq -c | sort -rn | head -5`.
 
 ### Task 5: Summary Report
 
-[`scripts/log_analyzer_report.sh`](scripts/log_analyzer_report.sh) runs the full
+[`scripts/log_analyzer_report.sh`](code/day-20/scripts/log_analyzer_report.sh) runs the full
 analysis and writes a dated report.
 
-Generated report: [`log_report_2026-10-23.txt`](log_report_2026-10-23.txt)
+Generated report: [`log_report_2026-10-23.txt`](output/day-20/log_report_2026-10-23.txt)
 
 ![Create top_error.sh](images/day-20/05-create-top-error.png)
 
@@ -5240,7 +5240,7 @@ Expected output (example — your values will differ):
 
 **Code for this day:** none — notes, planning or terminal-only practice.
 
-**Also in this folder:** [`git-commands.md`](day-22/git-commands.md)
+**Also in this folder:** [`git-commands.md`](../day-22/git-commands.md)
 
 
 ---
@@ -5515,7 +5515,7 @@ WHY it matters for DevOps: stale forks open PRs against ancient bases — CI fai
 
 **Code for this day:** none — notes, planning or terminal-only practice.
 
-**Also in this folder:** [`git-commands.md`](day-23/git-commands.md)
+**Also in this folder:** [`git-commands.md`](../day-23/git-commands.md)
 
 
 ---
@@ -5682,7 +5682,7 @@ Answers:
 
 **Code for this day:** none — notes, planning or terminal-only practice.
 
-**Also in this folder:** [`git-commands.md`](day-24/git-commands.md)
+**Also in this folder:** [`git-commands.md`](../day-24/git-commands.md)
 
 
 ---
@@ -5842,7 +5842,7 @@ Strategy picks:
 
 **Code for this day:** none — notes, planning or terminal-only practice.
 
-**Also in this folder:** [`git-commands.md`](day-25/git-commands.md)
+**Also in this folder:** [`git-commands.md`](../day-25/git-commands.md)
 
 
 ---
@@ -6085,7 +6085,7 @@ Answer — CI/CD uses:
 
 **Code for this day:** none — notes, planning or terminal-only practice.
 
-**Also in this folder:** [`git-commands.md`](day-26/git-commands.md)
+**Also in this folder:** [`git-commands.md`](../day-26/git-commands.md)
 
 
 ---
@@ -8303,7 +8303,7 @@ Notes that stuck:
 
 **Code for this day:** none — notes, planning or terminal-only practice.
 
-**Also in this folder:** [`docker-cheatsheet.md`](day-37/docker-cheatsheet.md)
+**Also in this folder:** [`docker-cheatsheet.md`](../day-37/docker-cheatsheet.md)
 
 
 ---
@@ -10014,7 +10014,7 @@ I built a new Flask app instead of reusing an older project:
 **Verification:** locally, `python -m unittest -v` ran 2 tests with `OK`, and
 `curl http://127.0.0.1:8000/health` returned `{"status":"ok"}`.
 
-**Files:** [`app/app.py`](./app/app.py) · [`app/test_app.py`](./app/test_app.py) · [`app/Dockerfile`](./app/Dockerfile) · [`app/requirements.txt`](./app/requirements.txt)
+**Files:** [`app/app.py`](code/day-48/app/app.py) · [`app/test_app.py`](code/day-48/app/test_app.py) · [`app/Dockerfile`](code/day-48/app/Dockerfile) · [`app/requirements.txt`](code/day-48/app/requirements.txt)
 
 ![PR merged with both checks passing](images/day-48/actions-pr-merged.png)
 
@@ -10038,7 +10038,7 @@ and returns `test_result` to the caller.
 
 *Figure 48.3 — Main pipeline: build-test, docker, scan, deploy - approved*
 
-**Workflow:** [`reusable-build-test.yml`](./workflows/reusable-build-test.yml)
+**Workflow:** [`reusable-build-test.yml`](code/day-48/workflows/reusable-build-test.yml)
 
 ---
 
@@ -10050,7 +10050,7 @@ caller.
 
 **Verification:** the merge run pushed both tags in one build:
 
-**Workflow:** [`reusable-docker.yml`](./workflows/reusable-docker.yml)
+**Workflow:** [`reusable-docker.yml`](code/day-48/workflows/reusable-docker.yml)
 
 ---
 
@@ -10067,7 +10067,7 @@ and no registry credentials in this file.
 **Verification:** PR [#1](https://github.com/shubhu-io/github-actions-capstone/pull/1)
 ran only `build-test` and `pr-comment`, finished in 20s, and published no image.
 
-**Workflow:** [`pr-pipeline.yml`](./workflows/pr-pipeline.yml)
+**Workflow:** [`pr-pipeline.yml`](code/day-48/workflows/pr-pipeline.yml)
 
 ---
 
@@ -10086,7 +10086,7 @@ then printed:
 
 While waiting, the run page shows the gate clearly:
 
-**Workflow:** [`main-pipeline.yml`](./workflows/main-pipeline.yml)
+**Workflow:** [`main-pipeline.yml`](code/day-48/workflows/main-pipeline.yml)
 
 ---
 
@@ -10103,7 +10103,7 @@ The result is also written to the run summary with `$GITHUB_STEP_SUMMARY`.
 
 *Figure 48.6 — Package versions: latest and sha-**
 
-**Workflow:** [`health-check.yml`](./workflows/health-check.yml)
+**Workflow:** [`health-check.yml`](code/day-48/workflows/health-check.yml)
 
 ---
 
@@ -10139,9 +10139,9 @@ The `scan` job runs after the image is pushed and before the deploy starts:
 Real report from the latest run: **0 critical findings** across Debian 13.7 and the
 Python packages (`flask 3.1.3`, `jinja2 3.1.6`, `werkzeug 3.1.9`).
 
-The full report is saved at [`trivy-report.txt`](./trivy-report.txt).
+The full report is saved at [`trivy-report.txt`](output/day-48/trivy-report.txt).
 
-**Workflow:** [`main-pipeline.yml`](./workflows/main-pipeline.yml)
+**Workflow:** [`main-pipeline.yml`](code/day-48/workflows/main-pipeline.yml)
 
 ---
 
@@ -10201,11 +10201,11 @@ blocks a release when it finds something serious.
 
 - **Repo:** [github-actions-capstone](https://github.com/shubhu-io/github-actions-capstone)
 - **Runs:** [Actions](https://github.com/shubhu-io/github-actions-capstone/actions)
-- **Trivy report from the failed run:** [`trivy-report.txt`](./trivy-report.txt)
+- **Trivy report from the failed run:** [`trivy-report.txt`](output/day-49/trivy-report.txt)
 
 ### Basic steps (in order)
 
-These are the minimum changes. The full files are in [`workflows/`](./workflows).
+These are the minimum changes. The full files are in [`workflows/`](code/day-49/workflows).
 
 **1. Add an image scan job** to `main-pipeline.yml`, after `docker`:
 
@@ -10250,9 +10250,9 @@ The first run **failed** and blocked the deploy, which is the gate doing its job
 
 The next run passed and the deploy was approved:
 
-The full report is saved in [`trivy-report.txt`](./trivy-report.txt).
+The full report is saved in [`trivy-report.txt`](output/day-49/trivy-report.txt).
 
-**Workflow:** [`workflows/main-pipeline.yml`](./workflows/main-pipeline.yml)
+**Workflow:** [`workflows/main-pipeline.yml`](code/day-49/workflows/main-pipeline.yml)
 
 ---
 
@@ -10289,7 +10289,7 @@ Removing the package made the same PR pass:
 > `gh api -X PUT repos/<owner>/<repo>/vulnerability-alerts` populated it (11 packages)
 > and the check started working.
 
-**Workflow:** [`workflows/pr-pipeline.yml`](./workflows/pr-pipeline.yml)
+**Workflow:** [`workflows/pr-pipeline.yml`](code/day-49/workflows/pr-pipeline.yml)
 
 ---
 

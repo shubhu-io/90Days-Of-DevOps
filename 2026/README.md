@@ -2,9 +2,10 @@
 
 A day-by-day index of the complete 90-day DevOps challenge. Click any day to jump to its tasks.
 
-**Read it as one book:** [`90-days-of-devops-2026.md`](90-days-of-devops-2026.md) — every day in
-order with the concept, the screenshot evidence, and the result. Assets are split by kind:
-screenshots in [`images/`](images/), code in [`code/`](code/), captured output in [`output/`](output/).
+**Read it as one book:** [`90-days-of-devops-2026.md`](book/90-days-of-devops-2026.md) — every day
+in order with the concept, the screenshot evidence, and the result. Assets are split by kind inside
+[`book/`](book/): screenshots in [`book/images/`](book/images/), code in [`book/code/`](book/code/),
+captured output in [`book/output/`](book/output/).
 
 ---
 
