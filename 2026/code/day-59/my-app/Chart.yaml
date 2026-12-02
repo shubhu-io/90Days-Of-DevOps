@@ -1,0 +1,6 @@
+apiVersion: v2
+name: my-app
+description: Custom Helm chart for Day 59 - simple nginx app
+type: application
+version: 0.1.0
+appVersion: "1.25"
