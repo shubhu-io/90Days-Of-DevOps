@@ -16201,7 +16201,7 @@ Why: the README asks for a shareable summary; drafting it here keeps the journal
 
 *Figure 90.5 — AI-BankApp on EKS + agent approval prompt + Temporal workflow view.*
 
-Screenshot collage to attach from `screenshots/` in this folder: terminal outputs, Grafana dashboards, ArgoCD UI, AI-BankApp on EKS, agent approval prompt, Temporal workflow view — all six are embedded under [Screenshots](#screenshots) below.
+Screenshot collage: terminal outputs, Grafana dashboards, ArgoCD UI, AI-BankApp on EKS, agent approval prompt, Temporal workflow view — all six appear below.
 
 #### Task 6: Share Your Achievement
 
