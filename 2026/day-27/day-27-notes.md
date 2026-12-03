@@ -22,7 +22,7 @@ This write-up audits the live `shubhu-io` profile on **2026-10-29** and records 
 | Shell / CLI | Git Bash + PowerShell 5.1; `gh` 2.103.3; git 2.56.0 |
 | Browser capture | Microsoft Edge headless via Playwright; signed-out “stranger view” |
 | Profile README repo | `shubhu-io/shubhu-io` — public, default branch `main` |
-| Screenshot folder | `2026/day-27/screenshots/` |
+| Screenshot folder | `2026/day-27/images/` |
 | Auth check | `gh auth status` |
 
 ## Solution
@@ -41,9 +41,9 @@ Hiring managers and OSS maintainers triage a GitHub profile in about 30 seconds.
 | Profile README | Exists, but is 904 lines / 41,695 characters / 73 shields / 1,202 HTML tags | Too long |
 | Recruiter clarity | Strong hero, role targets, contact links; weakened by a 9,064 px README and a pinned fork | Mixed |
 
-![Current public profile — signed-out stranger view](screenshots/01-profile-before.png)
+![Current public profile — signed-out stranger view](images/01-profile-before.png)
 
-![Current pinned repositories — four pins, including one fork](screenshots/02-pinned-repos-before.png)
+![Current pinned repositories — four pins, including one fork](images/02-pinned-repos-before.png)
 
 Audit commands:
 
@@ -95,7 +95,7 @@ Actual state of `shubhu-io/shubhu-io`:
 
 The README has a strong visual identity: header SVG, typing SVG, portfolio/LinkedIn/email/GitHub/Credly badges, a terminal mock, target-role chips, and skill sections. The problem is length. It violates the task’s 15–20 line guidance and the 4-badge guideline used in this write-up, and a recruiter will not scroll through nine thousand pixels of content.
 
-![Profile README repository — description and topics are empty](screenshots/04-profile-readme-repo.png)
+![Profile README repository — description and topics are empty](images/04-profile-readme-repo.png)
 
 A trimmed version that keeps the identity but fits the 30-second scan:
 
@@ -155,7 +155,7 @@ The course template lists four repos, but the real account does not match it exa
 | `python-scripts` | Does not exist | Days 7–15 contain **zero** `.py` files; Python work lives in `devops-python`, `python_projects_300`, `To-do-app-`, and later days |
 | `devops-notes` | `shubhu-io/devops-notes` — public, `main`, description “Devops notes” | Add topics and polish the README |
 
-![Repositories tab — many repos show no description](screenshots/03-repositories-before.png)
+![Repositories tab — many repos show no description](images/03-repositories-before.png)
 
 The important correction: **do not create an empty `python-scripts` repo from days 7–15**. Those days are Linux/Git/shell work in this repository. Python submissions start later (days 31–48 and 87–88), and separate Python repos already exist.
 
@@ -356,16 +356,16 @@ The current state is captured as the “before” set. There is no “after” s
 
 Before screenshots:
 
-- `screenshots/01-profile-before.png` — public profile top, signed out
-- `screenshots/02-pinned-repos-before.png` — four pins, including a fork
-- `screenshots/03-repositories-before.png` — repositories tab with missing descriptions
-- `screenshots/04-profile-readme-repo.png` — profile README repo with empty description/topics
+- `images/01-profile-before.png` — public profile top, signed out
+- `images/02-pinned-repos-before.png` — four pins, including a fork
+- `images/03-repositories-before.png` — repositories tab with missing descriptions
+- `images/04-profile-readme-repo.png` — profile README repo with empty description/topics
 
 After screenshots to capture once the cleanup is done:
 
-- `screenshots/05-profile-after.png` — same signed-out profile view
-- `screenshots/06-pinned-repos-after.png` — six curated pins
-- `screenshots/07-repositories-after.png` — descriptions/topics visible
+- `images/05-profile-after.png` — same signed-out profile view
+- `images/06-pinned-repos-after.png` — six curated pins
+- `images/07-repositories-after.png` — descriptions/topics visible
 
 Repeatable capture script:
 
@@ -376,9 +376,9 @@ with sync_playwright() as p:
     browser = p.chromium.launch(channel="msedge", headless=True)
     page = browser.new_page(viewport={"width": 1920, "height": 1080})
     page.goto("https://github.com/shubhu-io", wait_until="networkidle")
-    page.screenshot(path="screenshots/05-profile-after.png")
+    page.screenshot(path="images/05-profile-after.png")
     page.locator(".js-pinned-items-reorder-container").screenshot(
-        path="screenshots/06-pinned-repos-after.png"
+        path="images/06-pinned-repos-after.png"
     )
     browser.close()
 ```
@@ -430,9 +430,9 @@ gh api -H "Accept: application/vnd.github.raw" repos/shubhu-io/shubhu-io/readme 
 
 | # | File | What it shows |
 |---|------|---------------|
-| 01 | `screenshots/01-profile-before.png` | Public profile top, signed-out stranger view |
-| 02 | `screenshots/02-pinned-repos-before.png` | Four current pins, including the `90Days-Of-DevOps` fork |
-| 03 | `screenshots/03-repositories-before.png` | Repositories tab with missing descriptions and `my-test-repo` |
-| 04 | `screenshots/04-profile-readme-repo.png` | `shubhu-io/shubhu-io` repo with empty description/topics |
+| 01 | `images/01-profile-before.png` | Public profile top, signed-out stranger view |
+| 02 | `images/02-pinned-repos-before.png` | Four current pins, including the `90Days-Of-DevOps` fork |
+| 03 | `images/03-repositories-before.png` | Repositories tab with missing descriptions and `my-test-repo` |
+| 04 | `images/04-profile-readme-repo.png` | `shubhu-io/shubhu-io` repo with empty description/topics |
 
 After screenshots (`05`–`07`) are still to be captured using the script in Task 6.
