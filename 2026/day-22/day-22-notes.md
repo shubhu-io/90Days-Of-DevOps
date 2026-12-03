@@ -307,14 +307,14 @@ git show a1b2c3d
 
 ### Where to save
 
-1. Save PNGs to `2026/day-22/screenshots/` (e.g. `2026/day-22/screenshots/git-log-oneline.png`).
+1. Save PNGs to `2026/day-22/images/` (e.g. `2026/day-22/images/git-log-oneline.png`).
 2. Embed via markdown image lines (add to `README.md` after running the screenshot helper, or reference here):
 
 ```markdown
-![Git config](screenshots/git-config.png)
-![Git init and status](screenshots/git-init-status.png)
-![Commit history](screenshots/git-log-oneline.png)
-![Commands reference](screenshots/git-commands-file.png)
+![Git config](images/git-config.png)
+![Git init and status](images/git-init-status.png)
+![Commit history](images/git-log-oneline.png)
+![Commands reference](images/git-commands-file.png)
 ```
 
-_Save PNGs to `screenshots/` in this folder and embed them in this file with `![name](screenshots/<file>.png)`._
+_Save PNGs to `images/` in this folder and embed them in this file with `![name](images/<file>.png)`._
