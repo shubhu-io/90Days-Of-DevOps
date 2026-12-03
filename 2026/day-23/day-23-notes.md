@@ -46,9 +46,9 @@ main
 # (illustrative — your branch name may differ)
 ```
 
-![`git symbolic-ref HEAD` resolves to refs/heads/master, then `git checkout --detach HEAD~1` moves HEAD onto commit 7fc55f0](screenshots/15-symbolic-ref-and-detach.png)
+![`git symbolic-ref HEAD` resolves to refs/heads/master, then `git checkout --detach HEAD~1` moves HEAD onto commit 7fc55f0](images/15-symbolic-ref-and-detach.png)
 
-![Recovering from detached HEAD: `git switch main` fails because this repo uses master, and `git switch master` restores the branch pointer](screenshots/16-detached-head-recover-master.png)
+![Recovering from detached HEAD: `git switch main` fails because this repo uses master, and `git switch master` restores the branch pointer](images/16-detached-head-recover-master.png)
 
 | Concept | One-liner |
 |---------|-----------|
@@ -71,11 +71,11 @@ git checkout feature-1            # older equivalent (still works)
 git branch --show-current         # confirm where you are
 ```
 
-![Creating feature-1, switching to it, then creating and switching to feature-2 with `git switch -c`](screenshots/17-branch-create-and-switch.png)
+![Creating feature-1, switching to it, then creating and switching to feature-2 with `git switch -c`](images/17-branch-create-and-switch.png)
 
-![`git branch` and `git branch -a` show only master before feature-1 is created](screenshots/18-branch-list-before-create.png)
+![`git branch` and `git branch -a` show only master before feature-1 is created](images/18-branch-list-before-create.png)
 
-![`git switch` and `git checkout` used side by side; `git checkout main` fails because the branch is master](screenshots/19-switch-vs-checkout.png)
+![`git switch` and `git checkout` used side by side; `git checkout main` fails because the branch is master](images/19-switch-vs-checkout.png)
 
 `git switch` vs `git checkout`:
 
@@ -115,11 +115,11 @@ Expected output (example — your values will differ):
 ls: cannot access 'feature.txt': No such file or directory
 ```
 
-![Committing feature.txt on feature-1 (9efdd85) after switching branches](screenshots/20-feature-commit.png)
+![Committing feature.txt on feature-1 (9efdd85) after switching branches](images/20-feature-commit.png)
 
-![The commit exists on feature-1; the `git log --online` attempts fail because the flag is misspelled (`--oneline` is correct)](screenshots/21-feature-branch-log-typo.png)
+![The commit exists on feature-1; the `git log --online` attempts fail because the flag is misspelled (`--oneline` is correct)](images/21-feature-branch-log-typo.png)
 
-![`git checkout main` fails, `git checkout master` works, and the feature commit is made while on feature-1](screenshots/22-checkout-feature-commit.png)
+![`git checkout main` fails, `git checkout master` works, and the feature commit is made while on feature-1](images/22-checkout-feature-commit.png)
 
 Delete a branch you no longer need:
 
@@ -162,13 +162,13 @@ Branch 'main' set up to track remote branch 'main' from 'origin'.
 # (illustrative — replace <you> with your username)
 ```
 
-![Adding origin, verifying it with `git remote -v`, then pushing master](screenshots/30-remote-add-origin.png)
+![Adding origin, verifying it with `git remote -v`, then pushing master](images/30-remote-add-origin.png)
 
-![First push of master to GitHub creates the remote branch; `git branch` lists feature-1, feature-2 and master](screenshots/31-push-master-to-origin.png)
+![First push of master to GitHub creates the remote branch; `git branch` lists feature-1, feature-2 and master](images/31-push-master-to-origin.png)
 
-![Pushing feature-1 with `-u` sets its upstream and prints the "Create a pull request" link](screenshots/32-push-feature-1.png)
+![Pushing feature-1 with `-u` sets its upstream and prints the "Create a pull request" link](images/32-push-feature-1.png)
 
-![`git branch -r` and `git log --all --oneline --graph` prove feature-1's commit is isolated from master/origin/master](screenshots/25-push-branches-and-graph.png)
+![`git branch -r` and `git log --all --oneline --graph` prove feature-1's commit is isolated from master/origin/master](images/25-push-branches-and-graph.png)
 
 **`origin` vs `upstream`** — both are just remote nicknames. Convention: `origin` = the remote you cloned/push to by default (usually your fork or your own repo); `upstream` = a second remote pointing at the ORIGINAL project you forked from (read-only sync source). Verify with `git remote -v`; rename freely with `git remote rename`.
 
@@ -330,55 +330,55 @@ git log --all --oneline --graph
 
 ### Actual errors captured during this run
 
-![Repeated `git log --online` failures: the flag is `--oneline`; `git remote -v` is still empty at this point](screenshots/23-online-typo-and-remote-empty.png)
+![Repeated `git log --online` failures: the flag is `--oneline`; `git remote -v` is still empty at this point](images/23-online-typo-and-remote-empty.png)
 
-![The same `--online` typo, plus the wrong `git remote -v <url>` form printing the remote usage text](screenshots/24-remote-usage-and-log-typo.png)
+![The same `--online` typo, plus the wrong `git remote -v <url>` form printing the remote usage text](images/24-remote-usage-and-log-typo.png)
 
-![`git switch main` fails, then both pushes fail because origin does not exist yet](screenshots/26-missing-origin-push-fails.png)
+![`git switch main` fails, then both pushes fail because origin does not exist yet](images/26-missing-origin-push-fails.png)
 
-![`git remote add <url>` without a remote name prints usage, and `git switch main` still fails](screenshots/27-remote-add-usage-error.png)
+![`git remote add <url>` without a remote name prints usage, and `git switch main` still fails](images/27-remote-add-usage-error.png)
 
-![`git help fetch` followed by the same missing-name error for `git remote add`](screenshots/28-remote-add-missing-name.png)
+![`git help fetch` followed by the same missing-name error for `git remote add`](images/28-remote-add-missing-name.png)
 
-![`git remote -v` is empty; the wrong `git remote -v <url>` form and the missing-name error both print usage](screenshots/29-remote-v-before-add.png)
+![`git remote -v` is empty; the wrong `git remote -v <url>` form and the missing-name error both print usage](images/29-remote-v-before-add.png)
 
 ## Screenshots
 
-All unique captures from this run now live in [screenshots/](screenshots/). The task proofs are embedded inline in Tasks 1-3 and in the troubleshooting section; this gallery keeps the repo-setup screenshots that show where the Day 23 work started.
+All unique captures from this run now live in [images/](images/). The task proofs are embedded inline in Tasks 1-3 and in the troubleshooting section; this gallery keeps the repo-setup screenshots that show where the Day 23 work started.
 
 ### Starting repo state (Day 22 carry-over)
 
-![`git init` in /d/temp/github; `ls -la .git` shows HEAD/config/objects/refs before git-commands.md exists](screenshots/01-git-init-and-repo-layout.png)
+![`git init` in /d/temp/github; `ls -la .git` shows HEAD/config/objects/refs before git-commands.md exists](images/01-git-init-and-repo-layout.png)
 
-![`git-commands.md` created with a heredoc, staged, and shown as a new file in `git status`](screenshots/02-create-git-commands-file.png)
+![`git-commands.md` created with a heredoc, staged, and shown as a new file in `git status`](images/02-create-git-commands-file.png)
 
-![`git diff --cached` shows the four-line Git Commands Reference skeleton](screenshots/03-stage-and-diff-cached.png)
+![`git diff --cached` shows the four-line Git Commands Reference skeleton](images/03-stage-and-diff-cached.png)
 
-![Root commit 7fc55f0 created; `git log --oneline` and a clean `git status`](screenshots/04-initial-commit.png)
+![Root commit 7fc55f0 created; `git log --oneline` and a clean `git status`](images/04-initial-commit.png)
 
-![An empty commit attempt, then "more tips" appended and committed as 2a9069a "Add blame and show examples"](screenshots/05-second-commit.png)
+![An empty commit attempt, then "more tips" appended and committed as 2a9069a "Add blame and show examples"](images/05-second-commit.png)
 
-![Commit history with `--graph --all`, plus `git show HEAD --stat`](screenshots/06-commit-history-graph.png)
+![Commit history with `--graph --all`, plus `git show HEAD --stat`](images/06-commit-history-graph.png)
 
-![The add → status → diff --cached → commit flow for the initial reference file](screenshots/07-add-status-commit-flow.png)
+![The add → status → diff --cached → commit flow for the initial reference file](images/07-add-status-commit-flow.png)
 
-![`git log --oneline --graph --all`, `git show HEAD --stat` and `git show HEAD --name-only --format=...`](screenshots/08-log-show-config.png)
+![`git log --oneline --graph --all`, `git show HEAD --stat` and `git show HEAD --name-only --format=...`](images/08-log-show-config.png)
 
-![The same history plus `git config --list --show-origin`, including the user.name/user.email source files](screenshots/09-show-head-and-config-origin.png)
+![The same history plus `git config --list --show-origin`, including the user.name/user.email source files](images/09-show-head-and-config-origin.png)
 
-![`git show HEAD --name-only --format="%H %an %ae %ad %s"` followed by the full config list](screenshots/10-show-head-name-only.png)
+![`git show HEAD --name-only --format="%H %an %ae %ad %s"` followed by the full config list](images/10-show-head-name-only.png)
 
-![Third line appended to notes.md and committed as 7a2d7e; `git show --stat` and `git log -p -1` confirm the diff](screenshots/11-notes-third-line.png)
+![Third line appended to notes.md and committed as 7a2d7e; `git show --stat` and `git log -p -1` confirm the diff](images/11-notes-third-line.png)
 
-![notes.md commit history: 56e6110, 2918fcc, 7a2d7e, with the commit diffs](screenshots/12-notes-commit-history.png)
+![notes.md commit history: 56e6110, 2918fcc, 7a2d7e, with the commit diffs](images/12-notes-commit-history.png)
 
-![Detached HEAD at 7fc55f0; `git switch main` fails, `git switch master` recovers, then notes.md commits continue](screenshots/13-detached-head-and-notes.png)
+![Detached HEAD at 7fc55f0; `git switch main` fails, `git switch master` recovers, then notes.md commits continue](images/13-detached-head-and-notes.png)
 
-![Inspecting `.git/HEAD` and `git symbolic-ref HEAD`, detaching at HEAD~1, then recovering to master](screenshots/14-head-file-and-detach.png)
+![Inspecting `.git/HEAD` and `git symbolic-ref HEAD`, detaching at HEAD~1, then recovering to master](images/14-head-file-and-detach.png)
 
 ### Coverage notes
 
-- Task 1 proof: `screenshots/15-symbolic-ref-and-detach.png`, `screenshots/16-detached-head-recover-master.png`.
-- Task 2 proof: `screenshots/17-branch-create-and-switch.png` through `screenshots/22-checkout-feature-commit.png`, plus the graph in `screenshots/25-push-branches-and-graph.png`.
-- Task 3 proof: `screenshots/25-push-branches-and-graph.png`, `screenshots/30-remote-add-origin.png` through `screenshots/32-push-feature-1.png`.
-- Task 4/5: no live `fetch`/`pull` or fork-clone capture was taken in this run; only `git help fetch` appears in `screenshots/28-remote-add-missing-name.png`, so those tasks remain command-based.
+- Task 1 proof: `images/15-symbolic-ref-and-detach.png`, `images/16-detached-head-recover-master.png`.
+- Task 2 proof: `images/17-branch-create-and-switch.png` through `images/22-checkout-feature-commit.png`, plus the graph in `images/25-push-branches-and-graph.png`.
+- Task 3 proof: `images/25-push-branches-and-graph.png`, `images/30-remote-add-origin.png` through `images/32-push-feature-1.png`.
+- Task 4/5: no live `fetch`/`pull` or fork-clone capture was taken in this run; only `git help fetch` appears in `images/28-remote-add-missing-name.png`, so those tasks remain command-based.
