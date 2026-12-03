@@ -39,7 +39,7 @@ id tokyo ; id berlin ; id nairobi ; id professor
 getent group heist-team ; getent group planners
 getent group vault-team ; getent group tech-team
 ```
-![users and groups created before any chown](screenshots/00-users-groups-prerequisite.png)
+![users and groups created before any chown](images/00-users-groups-prerequisite.png)
 
 ### Task 1: Understanding Ownership (10 minutes)
 **Why:** Column 3 and 4 of the long listing are the owner and the group. Everything else is mode, link count, size, mtime.
@@ -73,7 +73,7 @@ id                         # uid=1000(youruser) gid=1000(youruser) groups=1000(.
 id -un ; id -u ; id -gn ; id -g
 id -nG youruser
 ```
-![`ls -l ~` with the owner and group columns identified](screenshots/01-ls-l-home-annotated.png)
+![`ls -l ~` with the owner and group columns identified](images/01-ls-l-home-annotated.png)
 
 ### Task 2: Basic chown Operations (20 minutes)
 **Why:** `chown NEWOWNER file` changes the user and **leaves the group untouched** - the most common source of surprise.
@@ -93,7 +93,7 @@ ls -l devops-file.txt                 # berlin yourgroup
 # what if you are not root? chown to another user is refused.
 chown tokyo devops-file.txt           # chown: changing ownership of 'devops-file.txt': Operation not permitted
 ```
-![`sudo chown tokyo` / `berlin` before/after and the EPERM refusal](screenshots/02-chown-tokyo-proof.png)
+![`sudo chown tokyo` / `berlin` before/after and the EPERM refusal](images/02-chown-tokyo-proof.png)
 
 `Operation not permitted` (EPERM), not `Permission denied` (EACCES), is the signature of "you are not
 root". Only root can give a file away; a normal user may only `chgrp` into a group they are a member of.
@@ -115,7 +115,7 @@ ls -l team-notes.txt                  # group is now heist-team, owner unchanged
 sudo chown :heist-team team-notes.txt
 ls -l team-notes.txt
 ```
-![`chgrp heist-team` (and `chown :heist-team`) before/after](screenshots/03-chgrp-heist-team.png)
+![`chgrp heist-team` (and `chown :heist-team`) before/after](images/03-chgrp-heist-team.png)
 
 The `2>/dev/null ||` guard is deliberate: `groupadd` exits non-zero with `group 'heist-team' already exists`
 on a re-run, and in a `set -e` script that aborts everything.
@@ -145,8 +145,8 @@ ls -ld app-logs                       # drwxr-xr-x 1 berlin heist-team ... .   (
 
 Gotcha: `ls -l dir` lists the **contents**; `ls -ld dir` lists the **directory itself**. Use `-d` when you
 want the ownership of the directory.
-![`sudo chown professor:heist-team project-config.yaml`](screenshots/04-chown-owner-group.png)
-![`ls -ld app-logs` - ownership of the directory itself, not its contents](screenshots/05-app-logs-ownership.png)
+![`sudo chown professor:heist-team project-config.yaml`](images/04-chown-owner-group.png)
+![`ls -ld app-logs` - ownership of the directory itself, not its contents](images/05-app-logs-ownership.png)
 
 ### Task 5: Recursive Ownership (20 minutes)
 **Why:** `-R` walks the whole tree. Permissions are checked per path component, so a directory tree only
@@ -176,7 +176,7 @@ sudo chown -R professor:planners heist-project/
 # record the AFTER state
 ls -lR heist-project/
 ```
-![`ls -lR heist-project/` after `chown -R professor:planners` - every entry changed](screenshots/06-recursive-heist-project.png)
+![`ls -lR heist-project/` after `chown -R professor:planners` - every entry changed](images/06-recursive-heist-project.png)
 
 Before / after:
 
@@ -234,7 +234,7 @@ sudo chown nairobi:vault-team bank-heist/escape-plan.txt
 
 ls -l bank-heist/
 ```
-![`ls -l bank-heist/` - three files, three different owner:group pairs](screenshots/07-bank-heist-ls-l.png)
+![`ls -l bank-heist/` - three files, three different owner:group pairs](images/07-bank-heist-ls-l.png)
 
 | File | Owner | Group | Command |
 |------|-------|-------|---------|
@@ -253,7 +253,7 @@ sudo -u nairobi sh -c 'echo x >> bank-heist/escape-plan.txt'   && echo 'nairobi 
 sudo -u tokyo sh -c 'echo x >> bank-heist/blueprints.pdf'
 # bash: bank-heist/blueprints.pdf: Permission denied
 ```
-![positive write tests as each user + the negative `Permission denied` for tokyo -> blueprints.pdf](screenshots/08-negative-permission-denied.png)
+![positive write tests as each user + the negative `Permission denied` for tokyo -> blueprints.pdf](images/08-negative-permission-denied.png)
 
 ### Bonus (Extra): Ownership is only half the question
 **Why:** Changing the owner does not grant or revoke access. The mode bits (Day 10) decide what the new
@@ -282,7 +282,7 @@ namei -l /opt/devops-shared/t.txt
 # cleanup
 sudo rm -rf /opt/devops-shared
 ```
-![setgid proof: `chmod 640 gold.txt` and a new file in a `2775` dir inheriting group `planners`](screenshots/09-setgid-bonus.png)
+![setgid proof: `chmod 640 gold.txt` and a new file in a `2775` dir inheriting group `planners`](images/09-setgid-bonus.png)
 
 ## Files & Directories Created
 | Path | Created with | Final owner:group |
@@ -382,7 +382,7 @@ find DIR/ -printf '%u:%g  %p\n' | sort
 
 ## Screenshots
 
-All proofs live inline in the sections above. Index of files in `screenshots/`:
+All proofs live inline in the sections above. Index of files in `images/`:
 
 | File | Task | Proves |
 |------|------|--------|
