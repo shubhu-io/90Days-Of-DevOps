@@ -280,40 +280,40 @@ man systemctl
 All captures are from Ubuntu 24.04.4 LTS (WSL2) — `Linux Shubh 6.18.33.2-microsoft-standard-WSL2`, PID 1 = `systemd` (`/sbin/init`).
 
 ### 1. Kernel, OS and PID 1 (`uname`, `os-release`, `/proc/1/comm`)
-![01-kernel-os-pid1](./screenshots/01-kernel-os-pid1.png)
+![01-kernel-os-pid1](./images/01-kernel-os-pid1.png)
 
 ### 2. Process list (`ps -ef`, `ps aux --sort=-%cpu`)
-![02-ps-ef-top-cpu](./screenshots/02-ps-ef-top-cpu.png)
+![02-ps-ef-top-cpu](./images/02-ps-ef-top-cpu.png)
 
 ### 3. Process tree + proc status (`pstree -p`, `/proc/221/status`)
-![03-pstree-proc-status](./screenshots/03-pstree-proc-status.png)
+![03-pstree-proc-status](./images/03-pstree-proc-status.png)
 
 ### 4. Process snapshot + live view (`ps aux`, `top -b -n 1`)
-![04-ps-aux-top](./screenshots/04-ps-aux-top.png)
+![04-ps-aux-top](./images/04-ps-aux-top.png)
 
 ### 5. Process state of PID 1 (`ps -o pid,stat,comm -p 1` → `Ss systemd`)
-![05-process-state-pid1](./screenshots/05-process-state-pid1.png)
+![05-process-state-pid1](./images/05-process-state-pid1.png)
 
 ### 6. systemd journal service status (part)
-![06-journald-status-part](./screenshots/06-journald-status-part.png)
+![06-journald-status-part](./images/06-journald-status-part.png)
 
 ### 7. Running services (`systemctl list-units --type=service --state=running`)
-![07-systemctl-list-units](./screenshots/07-systemctl-list-units.png)
+![07-systemctl-list-units](./images/07-systemctl-list-units.png)
 
 ### 8. Troubleshooting: `ssh.service` not-found + empty journal before openssh install
-![08-ssh-notfound-journal-empty](./screenshots/08-ssh-notfound-journal-empty.png)
+![08-ssh-notfound-journal-empty](./images/08-ssh-notfound-journal-empty.png)
 
 ### 9. Unit file anatomy (`systemctl cat ssh`)
-![09-systemctl-cat-ssh](./screenshots/09-systemctl-cat-ssh.png)
+![09-systemctl-cat-ssh](./images/09-systemctl-cat-ssh.png)
 
 ### 10. systemd journal service status (full — `active (running)`)
-![10-systemd-journald-status](./screenshots/10-systemd-journald-status.png)
+![10-systemd-journald-status](./images/10-systemd-journald-status.png)
 
 ### 11. Fix: `systemctl enable --now ssh` + `journalctl -u ssh` shows `Server listening on 0.0.0.0 port 22`
-![11-ssh-enable-journal-fix](./screenshots/11-ssh-enable-journal-fix.png)
+![11-ssh-enable-journal-fix](./images/11-ssh-enable-journal-fix.png)
 
 ### 12. Unit before/after: `not-found` → real `/usr/lib/systemd/system/ssh.service` after install
-![12-ssh-unit-before-after](./screenshots/12-ssh-unit-before-after.png)
+![12-ssh-unit-before-after](./images/12-ssh-unit-before-after.png)
 
 ### 13. Prerequisite fix: `sudo apt update` + `sudo apt install openssh-server -y`
-![13-apt-install-openssh](./screenshots/13-apt-install-openssh.png)
+![13-apt-install-openssh](./images/13-apt-install-openssh.png)
