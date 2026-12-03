@@ -97,9 +97,9 @@ Head (source): feature/pr-demo
 
 The check appears in two places: the **Checks** section at the bottom of the PR page and the **Actions** tab under `PR Check`.
 
-![PR Check green on the PR](screenshots/actions-pr-check-green.png)
+![PR Check green on the PR](images/actions-pr-check-green.png)
 
-![PR page Checks section](screenshots/pr-page-check.png)
+![PR page Checks section](images/pr-page-check.png)
 
 | PR event type | When it fires | Typical use |
 |---|---|---|
@@ -195,7 +195,7 @@ Environment selected: staging
 
 UI path: **Actions tab → Manual Run → Run workflow →** select branch + `environment` → **Run workflow**. The queued run prints your choice in its logs.
 
-![manual dispatch run](screenshots/actions-manual-run.png)
+![manual dispatch run](images/actions-manual-run.png)
 
 **WHY it matters for DevOps:** Manual dispatches power one-click deploys, hotfix rollbacks, and environment promotions without giving everyone shell access to production.
 
@@ -253,7 +253,7 @@ jobs:
         run: echo "OS=${{ matrix.os }} Python=${{ matrix.python-version }}"
 ```
 
-![matrix.yml with axes, exclude and fail-fast](screenshots/workflow-yaml-matrix.png)
+![matrix.yml with axes, exclude and fail-fast](images/workflow-yaml-matrix.png)
 
 Expected Actions view (example):
 
@@ -266,7 +266,7 @@ Matrix Build / build (windows-latest, 3.12)     ✅
 (windows-latest, 3.10 excluded — 5 jobs total)
 ```
 
-![five parallel matrix jobs, all green](screenshots/actions-matrix-5-jobs.png)
+![five parallel matrix jobs, all green](images/actions-matrix-5-jobs.png)
 
 **WHY it matters for DevOps:** One commit proves compatibility everywhere you ship. Without a matrix you either test one combo (and hope) or maintain N copy-pasted jobs (and drift).
 
@@ -299,7 +299,7 @@ Show it — add a deliberately failing leg:
 
 With `fail-fast: false` the 3.11 legs go red while 3.10/3.12 still finish green, proving the failure is version-specific rather than global. With `true`, the later jobs would show grey `cancelled`.
 
-![fail-fast: false — siblings still finish](screenshots/logs-fail-fast.png)
+![fail-fast: false — siblings still finish](images/logs-fail-fast.png)
 
 **WHY it matters for DevOps:** `false` during debugging shows the whole failure map (is it one Python or all Windows?); `true` in steady state saves minutes and money by stopping early.
 
@@ -364,7 +364,7 @@ python --version
 
 ## Screenshots
 
-Screenshots are embedded in the task sections above and saved in `2026/day-41/screenshots/`:
+Screenshots are embedded in the task sections above and saved in `2026/day-41/images/`:
 
 | File | Shows | Embedded in |
 |---|---|---|
