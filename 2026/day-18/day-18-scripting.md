@@ -57,9 +57,9 @@ Hello, Shubham!
 Sum: 12
 ```
 
-![Writing functions.sh in nano - greet and add functions](screenshots/01-functions-nano.png)
+![Writing functions.sh in nano - greet and add functions](images/01-functions-nano.png)
 
-![./functions.sh printing Hello, Shubham! and Sum: 12](screenshots/02-functions-run.png)
+![./functions.sh printing Hello, Shubham! and Sum: 12](images/02-functions-run.png)
 
 Concept table — function syntax:
 
@@ -114,9 +114,9 @@ Mem:           3.8Gi       1.1Gi       1.9Gi        12Mi       880Mi       2.5Gi
 Swap:             0B          0B          0B
 ```
 
-![Writing disk_check.sh in nano - check_disk and check_memory functions](screenshots/03-disk-check-nano.png)
+![Writing disk_check.sh in nano - check_disk and check_memory functions](images/03-disk-check-nano.png)
 
-![./disk_check.sh printing the df -h and free -h sections](screenshots/04-disk-check-run.png)
+![./disk_check.sh printing the df -h and free -h sections](images/04-disk-check-run.png)
 
 Concept table — what each command actually reports:
 
@@ -153,9 +153,9 @@ Undefined variable demo:
 exit=1
 ```
 
-![Writing strict_demo.sh in nano - set -euo pipefail](screenshots/05-strict-demo-nano.png)
+![Writing strict_demo.sh in nano - set -euo pipefail](images/05-strict-demo-nano.png)
 
-![./strict_demo.sh aborting on MY_VAR: unbound variable with exit=1](screenshots/06-strict-demo-run.png)
+![./strict_demo.sh aborting on MY_VAR: unbound variable with exit=1](images/06-strict-demo-run.png)
 
 What each flag does:
 
@@ -215,9 +215,9 @@ Inside without_local: leaked outside function
 After without_local, global_var = 'leaked outside function'
 ```
 
-![Writing local_demo.sh in nano - local vs global scope](screenshots/07-local-demo-nano.png)
+![Writing local_demo.sh in nano - local vs global scope](images/07-local-demo-nano.png)
 
-![./local_demo.sh showing <unset> for secret but the leaked global_var](screenshots/08-local-demo-run.png)
+![./local_demo.sh showing <unset> for secret but the leaked global_var](images/08-local-demo-run.png)
 
 Concept table:
 
@@ -332,9 +332,9 @@ USER  PID %CPU %MEM VSZ ... COMMAND
 ... (5 hottest processes)
 ```
 
-![Writing system_info.sh in nano - main calling all five section functions](screenshots/09-system-info-nano.png)
+![Writing system_info.sh in nano - main calling all five section functions](images/09-system-info-nano.png)
 
-![./system_info.sh report - hostname/OS, uptime, disk usage and more](screenshots/10-system-info-run.png)
+![./system_info.sh report - hostname/OS, uptime, disk usage and more](images/10-system-info-run.png)
 
 ## Commands Used
 ```bash
@@ -406,13 +406,13 @@ command -v shellcheck && shellcheck *.sh || true
 
 | # | File | Shows |
 |---|------|-------|
-| 01 | `screenshots/01-functions-nano.png` | `functions.sh` being written - `greet` and `add` |
-| 02 | `screenshots/02-functions-run.png` | `./functions.sh` -> `Hello, Shubham!` and `Sum: 12` |
-| 03 | `screenshots/03-disk-check-nano.png` | `disk_check.sh` being written - `check_disk` and `check_memory` |
-| 04 | `screenshots/04-disk-check-run.png` | `./disk_check.sh` -> `df -h /` and `free -h` sections |
-| 05 | `screenshots/05-strict-demo-nano.png` | `strict_demo.sh` being written - `set -euo pipefail` |
-| 06 | `screenshots/06-strict-demo-run.png` | `./strict_demo.sh` -> `MY_VAR: unbound variable`, `exit=1` |
-| 07 | `screenshots/07-local-demo-nano.png` | `local_demo.sh` being written - `local` vs global variables |
-| 08 | `screenshots/08-local-demo-run.png` | `./local_demo.sh` -> `<unset>` vs leaked `global_var` |
-| 09 | `screenshots/09-system-info-nano.png` | `system_info.sh` being written - `main` calling all five sections |
-| 10 | `screenshots/10-system-info-run.png` | `./system_info.sh` -> hostname/OS, uptime, disk usage |
+| 01 | `images/01-functions-nano.png` | `functions.sh` being written - `greet` and `add` |
+| 02 | `images/02-functions-run.png` | `./functions.sh` -> `Hello, Shubham!` and `Sum: 12` |
+| 03 | `images/03-disk-check-nano.png` | `disk_check.sh` being written - `check_disk` and `check_memory` |
+| 04 | `images/04-disk-check-run.png` | `./disk_check.sh` -> `df -h /` and `free -h` sections |
+| 05 | `images/05-strict-demo-nano.png` | `strict_demo.sh` being written - `set -euo pipefail` |
+| 06 | `images/06-strict-demo-run.png` | `./strict_demo.sh` -> `MY_VAR: unbound variable`, `exit=1` |
+| 07 | `images/07-local-demo-nano.png` | `local_demo.sh` being written - `local` vs global variables |
+| 08 | `images/08-local-demo-run.png` | `./local_demo.sh` -> `<unset>` vs leaked `global_var` |
+| 09 | `images/09-system-info-nano.png` | `system_info.sh` being written - `main` calling all five sections |
+| 10 | `images/10-system-info-run.png` | `./system_info.sh` -> hostname/OS, uptime, disk usage |
