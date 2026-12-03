@@ -141,7 +141,7 @@ Anti-burnout rules:
 | Rule | Why |
 |------|-----|
 | One rest evening per week with only the 60-min minimum | Prevents the Week-3 crash |
-| Tired days = docs/screenshots/readme polish, not new K8s concepts | Keeps streak without frying |
+| Tired days = docs/images/readme polish, not new K8s concepts | Keeps streak without frying |
 | "Two-day rule": never skip twice in a row | One miss is life; two is a new habit |
 | Phone away during lab blocks; terminal full-screen | Context-switching is the real time thief |
 | Sick/travel plan: read-only day (review notes, write postmortem) | Streak survives reality |
@@ -273,9 +273,9 @@ Kiska screenshot (is day ke liye 2 capture kaafi hai):
 - (Optional) `linkedin-post.png` — Day 01 LinkedIn post ka screenshot
 
 Kaha dalna hai:
-1. PNG files is folder me save karo: `2026/day-01/screenshots/` (jaise `2026/day-01/screenshots/learning-plan.png`)
+1. PNG files is folder me save karo: `2026/day-01/images/` (jaise `2026/day-01/images/learning-plan.png`)
 2. Is md file me dikhane ke liye is section ke neeche ye lines add karo:
-   `![learning-plan](screenshots/learning-plan.png)`
-   `![day01-push](screenshots/day01-push.png)`
+   `![learning-plan](images/learning-plan.png)`
+   `![day01-push](images/day01-push.png)`
 
-_Add images to `screenshots/` in this folder and run `.\update-screenshots.ps1` from `My_DevOps_journey` to embed them in `README.md`._
+_Add images to `images/` in this folder and run `.\update-screenshots.ps1` from `My_DevOps_journey` to embed them in `README.md`._
