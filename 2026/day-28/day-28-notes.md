@@ -74,7 +74,7 @@ Rate each as **Can do confidently** / **Need to revisit** / **Haven't done yet**
 - Explain GitFlow, GitHub Flow, and Trunk-Based Development
 - Use GitHub CLI to create repos, PRs, and issues
 
-![Self-assessment checklist with honest Can-do / Need-to-revisit marks](screenshots/self-assessment.png)
+![Self-assessment checklist with honest Can-do / Need-to-revisit marks](images/self-assessment.png)
 
 The three amber rows — LVM, crontab, and rebase — are the weak spots re-done hands-on in Task 2.
 
@@ -105,7 +105,7 @@ Filesystem mounted on /mnt/apps; after extend: 15G available
 # (illustrative — device names/sizes are yours; [TODO - run on your machine])
 ```
 
-![LVM redo on a 1 GB loop device: 500 MB LV grown to 700 MB and resized online](screenshots/lvm-redo.png)
+![LVM redo on a 1 GB loop device: 500 MB LV grown to 700 MB and resized online](images/lvm-redo.png)
 
 `df -h` still shows ~637 MB usable after the grow because ext4 metadata consumes part of the 700 MB block device. The loop device kept the drill isolated from real disks.
 
@@ -134,7 +134,7 @@ crontab -l   # verify saved
 grep CRON /var/log/syslog | tail -5   # prove daemon fired it
 ```
 
-![crontab -l showing the 3 AM backup and 15-minute health-check entries](screenshots/crontab-l.png)
+![crontab -l showing the 3 AM backup and 15-minute health-check entries](images/crontab-l.png)
 
 Re-learned: cron's environment is minimal — absolute paths + output redirect (`>> log 2>&1`) are mandatory, otherwise silent failures.
 
@@ -150,7 +150,7 @@ git log --oneline --graph --all -6
 git push --force-with-lease
 ```
 
-![Linear history after rebasing the redo branch onto main](screenshots/rebase-redo.png)
+![Linear history after rebasing the redo branch onto main](images/rebase-redo.png)
 
 Re-learned: rebase replays with new hashes into a straight line — cleaner PRs, but `--force-with-lease` (not `--force`) is the only acceptable push after it, and only on private branches.
 
@@ -179,7 +179,7 @@ ls shell_scripting_cheatsheet.md git-commands.md 2>/dev/null || ls 2026/day-21/s
 grep -rniE "AKIA[0-9A-Z]{16}|BEGIN .* PRIVATE KEY" 2026/ --exclude-dir=screenshots || echo "no secrets"
 ```
 
-![Clean working tree and push up-to-date check in the revision test repo](screenshots/clean-status.png)
+![Clean working tree and push up-to-date check in the revision test repo](images/clean-status.png)
 
 - All day-1 → day-27 folders committed/pushed: `git status` clean, `git log --oneline` shows each day.
 - `git-commands.md` (Day 26 final) includes fetch/pull, stash, reset/revert, rebase, cherry-pick, `gh`.
@@ -302,7 +302,7 @@ git stash pop
 
 ## Screenshots
 
-The five screenshots are embedded in the task sections above. Files live in `screenshots/`:
+The five screenshots are embedded in the task sections above. Files live in `images/`:
 
 | File | Shows |
 |------|-------|
