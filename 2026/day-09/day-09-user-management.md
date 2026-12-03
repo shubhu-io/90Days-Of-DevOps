@@ -57,8 +57,8 @@ Expected `/etc/passwd` fields: `tokyo:x:UID:GID::/home/tokyo:/bin/bash` (e.g. `t
 sudo ls -l /home/tokyo        # drwx----- 1 tokyo tokyo 4096 ... /home/tokyo
 ```
 
-![Task 1 - useradd and passwd for tokyo, berlin, professor](screenshots/create-users.png)
-![Task 1-2 - verify passwd entries, home dirs, and new groups](screenshots/verify-users-create-groups.png)
+![Task 1 - useradd and passwd for tokyo, berlin, professor](images/create-users.png)
+![Task 1-2 - verify passwd entries, home dirs, and new groups](images/verify-users-create-groups.png)
 
 ### Task 2 - Create two groups
 **Why:** Groups are how several humans share a directory or a resource without granting world access. `/etc/group` holds the membership list.
@@ -72,7 +72,7 @@ getent group developers admins
 ```
 Expected: `developers:x:1006:` and `admins:x:1007:` in this run (your GIDs will differ, empty member list at this point)
 
-![Task 1-2 - full scroll from user creation through group creation](screenshots/create-users-groups-overview.png)
+![Task 1-2 - full scroll from user creation through group creation](images/create-users-groups-overview.png)
 
 ### Task 3 - Assign users to groups
 **Why:** `-aG` **appends** to the supplementary group list. Dropping `-a` (`usermod -G`) *replaces* the entire list and will silently wipe existing memberships - the single most common footgun here.
@@ -98,7 +98,7 @@ Expected:
 
 `getent group developers` should now list `berlin,tokyo` in the 4th field; `getent group admins` -> `berlin,professor`.
 
-![Task 3 - usermod assignments and group membership verification](screenshots/assign-groups-verify.png)
+![Task 3 - usermod assignments and group membership verification](images/assign-groups-verify.png)
 
 ### Task 4 - Shared directory `/opt/dev-project` (group `developers`, mode 775)
 **Why:** This is the canonical Linux collaboration pattern: the directory is owned by the *group*, not by a person, so everyone in the group can create files and outsiders cannot.
@@ -132,7 +132,7 @@ sudo -u professor touch /opt/dev-project/professor-report.txt
 ```
 That failure is the proof the permissions are actually doing something.
 
-![Task 4 - shared directory setup and file creation as tokyo and berlin](screenshots/shared-dir-dev-project.png)
+![Task 4 - shared directory setup and file creation as tokyo and berlin](images/shared-dir-dev-project.png)
 
 ### Task 5 - Team workspace with `nairobi` and `project-team`
 **Why:** Same pattern, second time, with a group that has members from different teams (`nairobi` + `tokyo`) - closest real-world analogue to a project repo shared by a squad.
@@ -157,7 +157,7 @@ sudo -u tokyo   touch /opt/team-workspace/tokyo-hello.txt
 ls -l /opt/team-workspace
 ```
 
-![Task 5 - professor denied on dev-project, nairobi user and project-team setup](screenshots/negative-test-create-nairobi-team.png)
+![Task 5 - professor denied on dev-project, nairobi user and project-team setup](images/negative-test-create-nairobi-team.png)
 
 Now the DevOps-grade version - setgid so files created by anyone inherit the group:
 ```bash
@@ -168,7 +168,7 @@ ls -l /opt/team-workspace/setgid-test.txt   # group is project-team, not nairobi
 ```
 Without setgid, a file created by `nairobi` is group-owned by `nairobi`'s primary group and `tokyo` could not edit it - the classic "shared folder" bug.
 
-![Task 5 - team workspace verification and setgid inheritance test](screenshots/team-workspace-setgid.png)
+![Task 5 - team workspace verification and setgid inheritance test](images/team-workspace-setgid.png)
 
 ### Task 6 - Full verification sweep
 **Why:** One pass that prints the whole picture, useful as evidence in the write-up.
@@ -203,8 +203,8 @@ Expected summary table (yours should match):
 | `/opt/dev-project` | `drwxrwxr-x` - group `developers`, mode `775` |
 | `/opt/team-workspace` | `drwxrwsr-x` group `project-team`, mode `2775` (setgid) |
 
-![Task 6 - verification sweep part 1, users and groups](screenshots/verification-sweep-users-groups.png)
-![Task 6 - verification sweep part 2, shared directories and files](screenshots/verification-sweep-dirs-files.png)
+![Task 6 - verification sweep part 1, users and groups](images/verification-sweep-users-groups.png)
+![Task 6 - verification sweep part 2, shared directories and files](images/verification-sweep-dirs-files.png)
 
 ### Task 7 - Login-shell test (what `sudo -u` does not show)
 **Why:** `sudo -u` inherits your current working directory and environment. A real login proves PAM sets up the supplementary groups and the home directory.
@@ -216,7 +216,7 @@ exit
 ```
 Expect `uid=1002(tokyo)` (your UID may differ), the group list, and `/home/tokyo` as the cwd.
 
-![Task 7 - login shell as tokyo proving home, groups, and PAM setup](screenshots/login-shell-test-tokyo.png)
+![Task 7 - login shell as tokyo proving home, groups, and PAM setup](images/login-shell-test-tokyo.png)
 
 ### Task 8 - Cleanup / reset script
 **Why:** You will re-run this lab. `userdel -r` removes the user *and* the home directory; `groupdel` removes the group (fails if the group is somebody's primary group, which is why users go first).
@@ -234,7 +234,7 @@ sudo groupdel project-team
 
 > Run each `userdel`/`groupdel` once. Re-running prints harmless `does not exist` / `mail spool not found` warnings (visible in the screenshot) - that just means the object is already gone.
 
-![Task 8 - idempotent cleanup of users, groups, and shared dirs](screenshots/cleanup-reset.png)
+![Task 8 - idempotent cleanup of users, groups, and shared dirs](images/cleanup-reset.png)
 
 ## Users & Groups Created
 - Users: `tokyo`, `berlin`, `professor`, `nairobi` (each with `/home/<user>` and a password in `/etc/shadow`)
@@ -316,7 +316,7 @@ stat -c 'owner=%U group=%G mode=%a' /opt/dev-project
 
 ## Screenshots
 
-All proofs live inline in Tasks 1-8 above. Index of files in `screenshots/`:
+All proofs live inline in Tasks 1-8 above. Index of files in `images/`:
 
 | File | Proves |
 |------|--------|
