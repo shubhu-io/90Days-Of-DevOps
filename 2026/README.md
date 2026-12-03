@@ -7,6 +7,11 @@ in order with the concept, the screenshot evidence, and the result. Assets are s
 [`book/`](book/): screenshots in [`book/images/`](book/images/), code in [`book/code/`](book/code/),
 captured output in [`book/output/`](book/output/).
 
+**Day folder layout:** each `day-NN/` folder keeps its README and notes at the top level, with
+runnable files in `code/`, screenshots in `images/`, and captured command output in `output/`.
+Run day commands from inside `code/` (for example, `cd code && terraform init`) or prefix the
+file paths.
+
 ---
 
 ## Linux Fundamentals (Days 1-13)

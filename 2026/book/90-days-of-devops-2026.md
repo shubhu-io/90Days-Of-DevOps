@@ -236,7 +236,7 @@ Anti-burnout rules:
 | Rule | Why |
 |------|-----|
 | One rest evening per week with only the 60-min minimum | Prevents the Week-3 crash |
-| Tired days = docs/screenshots/readme polish, not new K8s concepts | Keeps streak without frying |
+| Tired days = docs/images/readme polish, not new K8s concepts | Keeps streak without frying |
 | "Two-day rule": never skip twice in a row | One miss is life; two is a new habit |
 | Phone away during lab blocks; terminal full-screen | Context-switching is the real time thief |
 | Sick/travel plan: read-only day (review notes, write postmortem) | Streak survives reality |
@@ -1784,7 +1784,7 @@ Browser Docker phase me: `http://<public-ip>` -> "Day 08/90 - Cloud Deployment /
 
 *Figure 08.13 — nginx-log-commands*
 
-Deliverables in this folder: `day-08-cloud-deployment.md` (this file), `nginx-logs.txt`, `screenshots/`.
+Deliverables in this folder: `day-08-cloud-deployment.md` (this file), `nginx-logs.txt`, `images/`.
 
 ![nginx-log-collection](images/day-08/nginx-log-collection.png)
 
@@ -6187,7 +6187,7 @@ Create the repo that has real material:
 
 Populate it while preserving the day folders (the duplicate `greet.sh` names are why a flat copy is a bad idea):
 
-The 29 scripts include `day-10/script.sh`, `day-15/net-check.sh`, `day-16/hello.sh`, `day-17/for_loop.sh`, `day-18/disk_check.sh`, `day-19/backup.sh`, `day-19/log_rotate.sh`, and `day-20/scripts/log_analyzer_report.sh`.
+The 29 scripts include `day-10/code/script.sh`, `day-15/code/net-check.sh`, `day-16/code/hello.sh`, `day-17/code/for_loop.sh`, `day-18/code/disk_check.sh`, `day-19/code/backup.sh`, `day-19/code/log_rotate.sh`, and `day-20/code/scripts/log_analyzer_report.sh`.
 
 README skeleton:
 
@@ -6280,16 +6280,16 @@ The current state is captured as the “before” set. There is no “after” s
 
 Before screenshots:
 
-- `screenshots/01-profile-before.png` — public profile top, signed out
-- `screenshots/02-pinned-repos-before.png` — four pins, including a fork
-- `screenshots/03-repositories-before.png` — repositories tab with missing descriptions
-- `screenshots/04-profile-readme-repo.png` — profile README repo with empty description/topics
+- `images/01-profile-before.png` — public profile top, signed out
+- `images/02-pinned-repos-before.png` — four pins, including a fork
+- `images/03-repositories-before.png` — repositories tab with missing descriptions
+- `images/04-profile-readme-repo.png` — profile README repo with empty description/topics
 
 After screenshots to capture once the cleanup is done:
 
-- `screenshots/05-profile-after.png` — same signed-out profile view
-- `screenshots/06-pinned-repos-after.png` — six curated pins
-- `screenshots/07-repositories-after.png` — descriptions/topics visible
+- `images/05-profile-after.png` — same signed-out profile view
+- `images/06-pinned-repos-after.png` — six curated pins
+- `images/07-repositories-after.png` — descriptions/topics visible
 
 Repeatable capture script:
 
@@ -8564,7 +8564,7 @@ Minimal mapping example (foreshadows Day 40):
 
 Scenario: developer pushes to GitHub; app is tested, built into a Docker image, deployed to staging.
 
-Text diagram (photograph a hand-drawn version into `screenshots/` too — rough is fine):
+Text diagram (photograph a hand-drawn version into `images/` too — rough is fine):
 
 ![FastAPI test.yml](images/day-39/03-fastapi-workflow.png)
 
@@ -16230,7 +16230,7 @@ Handoff: scores below 3 in the inventory map to exact folders to redo; the portf
 - Top 5 aha moments, hardest stretch, next steps, Day 1 advice, and LinkedIn draft all present.
 - No new tools, configs, credentials, or fabricated outputs introduced.
 - `git log --oneline -15` shows the journal commits; `git status --short` is clean after committing this file.
-- Each `2026/day-NN/screenshots/` folder plan lists concrete filenames with no invented image links outside fenced blocks.
+- Each `2026/day-NN/images/` folder plan lists concrete filenames with no invented image links outside fenced blocks.
 
 ### Key Learnings
 
