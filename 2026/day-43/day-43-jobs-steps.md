@@ -358,12 +358,12 @@ gh run list --workflow=smart-pipeline.yml --limit 5
 All images below come from real runs in
 [`shubhu-io/github-actions-practice`](https://github.com/shubhu-io/github-actions-practice).
 
-![Multi-job dependency graph](screenshots/actions-multi-job-graph.png)
-![Env vars logs](screenshots/logs-env-vars.png)
-![Job outputs logs](screenshots/logs-job-outputs.png)
-![Smart pipeline parallel jobs](screenshots/actions-smart-pipeline.png)
-![Conditional steps logs](screenshots/logs-conditionals.png)
-![Needs YAML](screenshots/workflow-yaml-needs.png)
+![Multi-job dependency graph](images/actions-multi-job-graph.png)
+![Env vars logs](images/logs-env-vars.png)
+![Job outputs logs](images/logs-job-outputs.png)
+![Smart pipeline parallel jobs](images/actions-smart-pipeline.png)
+![Conditional steps logs](images/logs-conditionals.png)
+![Needs YAML](images/workflow-yaml-needs.png)
 
 What each image shows:
 
