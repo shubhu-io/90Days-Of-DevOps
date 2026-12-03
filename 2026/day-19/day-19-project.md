@@ -83,9 +83,9 @@ Deleted: 1 file(s)
 
 After the run: `old-app.log` became `old-app.log.gz`, `ancient.log.gz` is gone, `fresh.log` untouched.
 
-![Writing log_rotate.sh in nano - usage check, directory guard and the two find loops](screenshots/01-log-rotate-nano.png)
+![Writing log_rotate.sh in nano - usage check, directory guard and the two find loops](images/01-log-rotate-nano.png)
 
-![Creating the old-app.log and ancient.log.gz fixtures in /tmp/fakelogs and the first run attempt](screenshots/02-log-rotate-setup.png)
+![Creating the old-app.log and ancient.log.gz fixtures in /tmp/fakelogs and the first run attempt](images/02-log-rotate-setup.png)
 
 Concept table — the `find` flags doing the work:
 
@@ -156,9 +156,9 @@ Size: 4.0K
 Old backups (>14 days) removed.
 ```
 
-![Writing backup.sh in nano - argument checks, timestamped tar, verify and prune](screenshots/03-backup-nano.png)
+![Writing backup.sh in nano - argument checks, timestamped tar, verify and prune](images/03-backup-nano.png)
 
-![Running backup.sh on /tmp/myapp - backup created, size printed and archive verified with tar -tzf](screenshots/04-backup-run-verify.png)
+![Running backup.sh on /tmp/myapp - backup created, size printed and archive verified with tar -tzf](images/04-backup-run-verify.png)
 
 Concept table — `tar` flags:
 
@@ -206,7 +206,7 @@ Entries for this day (write in markdown; apply with `crontab -e` only when sure)
 */5 * * * * /home/user/scripts/health_check.sh >> /var/log/health-cron.log 2>&1
 ```
 
-![crontab -l is empty, cron is active, man 5 crontab explains the syntax and the redirect attempt is denied](screenshots/06-crontab-syntax.png)
+![crontab -l is empty, cron is active, man 5 crontab explains the syntax and the redirect attempt is denied](images/06-crontab-syntax.png)
 
 Concept table — common schedules:
 
@@ -254,7 +254,7 @@ echo "$(timestamp) - Running backup" >> "$MAINT_LOG"
 echo "$(timestamp) - Maintenance finished" >> "$MAINT_LOG"
 ```
 
-![Writing maintenance.sh in nano - timestamp function plus log rotation and backup stages](screenshots/05-maintenance-nano.png)
+![Writing maintenance.sh in nano - timestamp function plus log rotation and backup stages](images/05-maintenance-nano.png)
 
 Cron entry — daily at 1 AM:
 
@@ -287,7 +287,7 @@ Old backups (>14 days) removed.
 2026-10-04 01:00:03 - Maintenance finished
 ```
 
-![maintenance.sh denied on /var/log, then the safe /tmp test run creating a backup and listing files](screenshots/07-maintenance-test-run.png)
+![maintenance.sh denied on /var/log, then the safe /tmp test run creating a backup and listing files](images/07-maintenance-test-run.png)
 
 ## Commands Used
 ```bash
@@ -365,10 +365,10 @@ for f in log_rotate.sh backup.sh maintenance.sh; do bash -n "$f" && echo "$f: sy
 
 | # | File | Shows |
 |---|------|-------|
-| 01 | `screenshots/01-log-rotate-nano.png` | `log_rotate.sh` being written in nano - usage check, directory guard and both `find` loops |
-| 02 | `screenshots/02-log-rotate-setup.png` | `/tmp/fakelogs` fixtures created with `touch -d`, first run attempt fails on the wrong relative path |
-| 03 | `screenshots/03-backup-nano.png` | `backup.sh` being written in nano - arg checks, timestamped `tar`, verify and prune |
-| 04 | `screenshots/04-backup-run-verify.png` | `./backup.sh` creates `backup-2026-10-22.tar.gz` (Size 4.0K) and `tar -tzf` lists `myapp/index.html` |
-| 05 | `screenshots/05-maintenance-nano.png` | `maintenance.sh` being written - `timestamp()` plus rotation and backup stages |
-| 06 | `screenshots/06-crontab-syntax.png` | `crontab -l` empty, `systemctl is-active cron`, `man 5 crontab` syntax, redirect attempt denied |
-| 07 | `screenshots/07-maintenance-test-run.png` | `./maintenance.sh` denied on `/var/log`, then the safe `/tmp/maint-test` run - backup created and files listed |
+| 01 | `images/01-log-rotate-nano.png` | `log_rotate.sh` being written in nano - usage check, directory guard and both `find` loops |
+| 02 | `images/02-log-rotate-setup.png` | `/tmp/fakelogs` fixtures created with `touch -d`, first run attempt fails on the wrong relative path |
+| 03 | `images/03-backup-nano.png` | `backup.sh` being written in nano - arg checks, timestamped `tar`, verify and prune |
+| 04 | `images/04-backup-run-verify.png` | `./backup.sh` creates `backup-2026-10-22.tar.gz` (Size 4.0K) and `tar -tzf` lists `myapp/index.html` |
+| 05 | `images/05-maintenance-nano.png` | `maintenance.sh` being written - `timestamp()` plus rotation and backup stages |
+| 06 | `images/06-crontab-syntax.png` | `crontab -l` empty, `systemctl is-active cron`, `man 5 crontab` syntax, redirect attempt denied |
+| 07 | `images/07-maintenance-test-run.png` | `./maintenance.sh` denied on `/var/log`, then the safe `/tmp/maint-test` run - backup created and files listed |
