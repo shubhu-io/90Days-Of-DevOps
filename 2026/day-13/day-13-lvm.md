@@ -49,9 +49,9 @@ apt update && apt install -y lvm2
 command -v pvcreate vgcreate lvcreate lvextend resize2fs mkfs.ext4
 ```
 
-![WSL2 environment and the initial `lsblk -f` disk layout - ext4 on sda/sdb/sdd, swap on sdc, no LVM yet](screenshots/01-environment-lsblk-layout.png)
+![WSL2 environment and the initial `lsblk -f` disk layout - ext4 on sda/sdb/sdd, swap on sdc, no LVM yet](images/01-environment-lsblk-layout.png)
 
-![`pvs` not found, then `apt install -y lvm2` pulling in the LVM userland](screenshots/02-install-lvm2.png)
+![`pvs` not found, then `apt install -y lvm2` pulling in the LVM userland](images/02-install-lvm2.png)
 
 ### Task 1: Check Current Storage
 **Why:** Never create a PV before knowing what is already on the disk. This step is what stops you from
@@ -71,9 +71,9 @@ findmnt                # full mount table, one entry per line
 `lsblk -f` marks LVM objects as `TYPE=lvm` and `lvm`, and shows `dm-0` style device-mapper names
 (`/dev/mapper/devops-vg-app-data`) next to the friendly `/dev/devops-vg/app-data` path.
 
-![`pvs`, `vgs`, `lvs` empty before anything is created, with `df -h` and `df -hT` for the same disks](screenshots/03-pvs-vgs-lvs-empty.png)
+![`pvs`, `vgs`, `lvs` empty before anything is created, with `df -h` and `df -hT` for the same disks](images/03-pvs-vgs-lvs-empty.png)
 
-![`findmnt` - the full mount table, one line per mount, before the new filesystem exists](screenshots/04-findmnt-mount-table.png)
+![`findmnt` - the full mount table, one line per mount, before the new filesystem exists](images/04-findmnt-mount-table.png)
 
 ### Task 2: Create Physical Volume
 **Why:** You need unallocated block storage. Use a real spare disk if you have one, otherwise create a
@@ -91,7 +91,7 @@ In this lab `/dev/sdb` was **not** empty: `blkid` reported an `ext4` signature, 
 `Can't open /dev/sdb exclusively` / `device has a signature`. That is the safe outcome - LVM stopping you
 from clobbering data - and it is why Option B exists.
 
-![`/dev/sdb` inspection with `lsblk`/`blkid`/`fdisk -l`, then `pvcreate` refusing because the disk already carries a signature (and `-z y` rejected on this lvm2 build)](screenshots/05-sdb-inspect-pvcreate-refused.png)
+![`/dev/sdb` inspection with `lsblk`/`blkid`/`fdisk -l`, then `pvcreate` refusing because the disk already carries a signature (and `-z y` rejected on this lvm2 build)](images/05-sdb-inspect-pvcreate-refused.png)
 
 Option B - a 1 GiB loop file (no hardware needed, safe on a laptop):
 
@@ -113,7 +113,7 @@ Because `/dev/sdb` was already signed, `vgcreate` on it failed the same way and 
 file: `wipefs -n /dev/sdb` (read-only inspection) confirms the signature, then `dd` creates `/root/disk1.img`
 and `losetup -fP` attaches it as `/dev/loop0`.
 
-![`vgcreate` on `/dev/sdb` refused, `wipefs -n`/`blkid` confirm the signature, then `dd` builds the 1 GiB loop file `/root/disk1.img`](screenshots/06-vgcreate-refused-loop-file-dd.png)
+![`vgcreate` on `/dev/sdb` refused, `wipefs -n`/`blkid` confirm the signature, then `dd` builds the 1 GiB loop file `/root/disk1.img`](images/06-vgcreate-refused-loop-file-dd.png)
 
 For the rest of the day, set the device in one variable so you can switch between option A and B:
 
@@ -237,7 +237,7 @@ blkid /dev/devops-vg/app-data
 lsblk -f
 ```
 
-![`mkfs.ext4 -L appdata` on the LVM LV, then `mount`, and `df -h`/`findmnt`/`lsblk -f`/`vgs`/`lvs` proving `/dev/mapper/devops-vg-app-data` is live at `/mnt/app-data`](screenshots/07-mkfs-mount-lvm-loop.png)
+![`mkfs.ext4 -L appdata` on the LVM LV, then `mount`, and `df -h`/`findmnt`/`lsblk -f`/`vgs`/`lvs` proving `/dev/mapper/devops-vg-app-data` is live at `/mnt/app-data`](images/07-mkfs-mount-lvm-loop.png)
 
 Expected shape of the `df` line:
 
@@ -275,7 +275,7 @@ mount -a
 findmnt /mnt/app-data
 ```
 
-![Persisting the mount: `blkid` yields the UUID, the `UUID=...` line is appended to `/etc/fstab`, then `mount -a` + `findmnt` re-resolve `/mnt/app-data` from the UUID](screenshots/09-fstab-uuid-persist-mount.png)
+![Persisting the mount: `blkid` yields the UUID, the `UUID=...` line is appended to `/etc/fstab`, then `mount -a` + `findmnt` re-resolve `/mnt/app-data` from the UUID](images/09-fstab-uuid-persist-mount.png)
 
 Field meanings for that line: `UUID=...` source, mount point, filesystem type, options, `dump` (0 for
 non-root), `fsck` pass order (2 for ext2/3/4, 0 for swap/xfs-btrfs).
@@ -303,7 +303,7 @@ lvextend -r -L +200M /dev/devops-vg/app-data      # -r = resize the filesystem t
 df -h /mnt/app-data
 ```
 
-![`vgs`/`lvs`/`df` before the grow, then `lvextend -r -L +200M` extending the LV and the filesystem online: `df` goes 452M -> 637M](screenshots/08-lvextend-resize2fs-online.png)
+![`vgs`/`lvs`/`df` before the grow, then `lvextend -r -L +200M` extending the LV and the filesystem online: `df` goes 452M -> 637M](images/08-lvextend-resize2fs-online.png)
 
 Consume everything left in the VG:
 
@@ -569,7 +569,7 @@ pvremove -ff -y "$DEV" ; wipefs -a "$DEV" ; losetup -d /dev/loop0
 
 ## Screenshots
 
-All proofs live inline in the sections above. Index of files in `screenshots/`:
+All proofs live inline in the sections above. Index of files in `images/`:
 
 | File | Section | Proves |
 |------|---------|--------|
