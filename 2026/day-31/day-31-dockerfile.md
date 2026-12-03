@@ -91,7 +91,7 @@ docker run --rm my-ubuntu:v1 curl --version | head -1
 # curl 7.81.0 ... (example)
 ```
 
-![my-ubuntu build, run and curl inside the container](screenshots/task1-build-curl-inside.png)
+![my-ubuntu build, run and curl inside the container](images/task1-build-curl-inside.png)
 
 Push it to Docker Hub — the tag must start with your Hub username or the push is denied:
 
@@ -174,7 +174,7 @@ Python HTTP Server running on port 8000
 <h1>Directory listing for /</h1>
 ```
 
-![python-server build, run and curl](screenshots/task2-python-server-curl.png)
+![python-server build, run and curl](images/task2-python-server-curl.png)
 
 **WHY it matters:** `WORKDIR` + `COPY` + `EXPOSE` + `CMD` is the skeleton of every app Dockerfile. The single most common beginner bug is thinking `EXPOSE` publishes the port — only `-p host:container` does.
 
@@ -221,7 +221,7 @@ Result table:
 
 `docker run cmd-demo goodbye` (without the `echo`) fails with `exec: "goodbye": executable file not found` — proof that the whole CMD is replaced.
 
-![cmd vs entrypoint](screenshots/task3-cmd-vs-entrypoint.png)
+![cmd vs entrypoint](images/task3-cmd-vs-entrypoint.png)
 
 Best practice — use both together:
 
@@ -283,9 +283,9 @@ Expected output (example — your values will differ):
 <p>My first custom Docker web application.</p>
 ```
 
-![my-website build, run and curl](screenshots/task4-my-website-run.png)
+![my-website build, run and curl](images/task4-my-website-run.png)
 
-![my-website rendered in the browser at 52.66.253.252:8080](screenshots/task4-my-website-browser.png)
+![my-website rendered in the browser at 52.66.253.252:8080](images/task4-my-website-browser.png)
 
 | Item | Value |
 |---|---|
@@ -336,7 +336,7 @@ docker run --rm ignore-demo ls -a /app
 
 The host folder holds `.dockerignore`, `.env`, `Dockerfile`, `app.txt`, `node_modules/` and `notes.md`; the container's `/app` shows only `.dockerignore`, `Dockerfile` and `app.txt`.
 
-![ignore demo ls](screenshots/task5-ignore-demo-ls.png)
+![ignore demo ls](images/task5-ignore-demo-ls.png)
 
 Also compare context size in build output — with big dirs ignored the `transferring context` line shrinks from MBs to KBs.
 
@@ -369,7 +369,7 @@ Expected output (example — your values will differ):
 => exporting to image
 ```
 
-![cache rebuild](screenshots/task6-cache-rebuild.png)
+![cache rebuild](images/task6-cache-rebuild.png)
 
 Only layers **after** the changed file re-ran. Now the optimization rule — slow-changing first, volatile last:
 
@@ -471,7 +471,7 @@ docker images
 
 ## Screenshots
 
-All screenshots were captured on the Amazon Linux EC2 instance and are embedded in the task sections above. Files live in `screenshots/`:
+All screenshots were captured on the Amazon Linux EC2 instance and are embedded in the task sections above. Files live in `images/`:
 
 | File | Shows |
 |---|---|
