@@ -41,7 +41,7 @@ hello-world    latest    c567b231f656   25.9kB   # left over from Day 29
 ubuntu         latest    6a06111c3b0a   163MB
 ```
 
-![docker images showing nginx, ubuntu, alpine, and the Day 29 hello-world image](screenshots/docker-images.png)
+![docker images showing nginx, ubuntu, alpine, and the Day 29 hello-world image](images/docker-images.png)
 
 | Image | Why this size |
 |-------|---------------|
@@ -91,7 +91,7 @@ Why Docker uses layers:
 docker inspect -f '{{json .RootFS.Layers}}' nginx | tr ',' '\n' | head
 ```
 
-![docker image history with sized build steps and 0B metadata layers](screenshots/image-history.png)
+![docker image history with sized build steps and 0B metadata layers](images/image-history.png)
 
 ### Task 3: Container Lifecycle
 
@@ -136,7 +136,7 @@ State map observed via `docker ps -a` after each step:
 | `kill` | `Exited (137)` |
 | `rm` | Row disappears |
 
-![docker ps -a STATUS after each lifecycle step: Created, Up, Paused, Exited, 137, gone](screenshots/lifecycle-states.png)
+![docker ps -a STATUS after each lifecycle step: Created, Up, Paused, Exited, 137, gone](images/lifecycle-states.png)
 
 ```bash
 docker stop -t 30 lifecycle   # extend grace period to 30s before SIGKILL
@@ -164,7 +164,7 @@ docker inspect web | grep -A5 '"IPAddress"'
 docker inspect -f 'IP={{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}} PORTS={{json .NetworkSettings.Ports}} MOUNTS={{json .Mounts}}' web
 ```
 
-![docker inspect reporting bridge IP 172.17.0.2, host-to-container port map, and empty mounts](screenshots/inspect-ip.png)
+![docker inspect reporting bridge IP 172.17.0.2, host-to-container port map, and empty mounts](images/inspect-ip.png)
 
 Inspect reveals: internal bridge IP (e.g. `172.17.0.2`), host→container port table (`80/tcp → 0.0.0.0:8080`), and volume mounts (empty unless `-v` used). Prefer the `-f` template over raw JSON grep — stable across daemon versions.
 
@@ -188,7 +188,7 @@ docker system prune                # broader sweep (stopped containers, unused n
 docker system prune -a --volumes   # nuclear: also unused volumes (DATA LOSS — confirm first)
 ```
 
-![docker system df before and after removing the nginx and ubuntu images](screenshots/system-df.png)
+![docker system df before and after removing the nginx and ubuntu images](images/system-df.png)
 
 Observed numbers from this machine (build cache belongs to other projects):
 
@@ -307,7 +307,7 @@ docker system prune
 
 ## Screenshots
 
-The five screenshots are embedded in the task sections above. Files live in `screenshots/`:
+The five screenshots are embedded in the task sections above. Files live in `images/`:
 
 | File | Shows |
 |------|-------|
