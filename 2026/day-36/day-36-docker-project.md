@@ -175,7 +175,7 @@ docker run --rm notes-app:test python -c "import flask, psycopg2; print('deps ok
 
 **WHY it matters:** base choice + layer order + non-root + ignore file is the complete "production Dockerfile" checklist in four lines.
 
-![Build and slim image size](screenshots/04-image-size.png)
+![Build and slim image size](images/04-image-size.png)
 
 ### Task 3: Add Docker Compose
 
@@ -262,13 +262,13 @@ Notes app running. POST /notes with {title, body}, GET /notes to list.
 [{"body":"hello","id":1,"title":"first"}]
 ```
 
-![compose up + ps](screenshots/01-compose-up.png)
+![compose up + ps](images/01-compose-up.png)
 
-![POST + GET notes](screenshots/02-notes-crud.png)
+![POST + GET notes](images/02-notes-crud.png)
 
 Persistence check: `docker compose down && docker compose up -d`, then `GET /notes` still returns the note (volume `notes-app_pgdata`).
 
-![note survives restart](screenshots/03-persist-restart.png)
+![note survives restart](images/03-persist-restart.png)
 
 **WHY it matters:** this file is deployable infrastructure — anyone with Docker runs your stack with one command. That portability is the Docker promise.
 
@@ -283,7 +283,7 @@ docker push yourusername/notes-app:1.0.0
 
 Docker Hub link: [TODO - your Docker Hub username/repo link]
 
-![push to Docker Hub](screenshots/05-hub-push.png)
+![push to Docker Hub](images/05-hub-push.png)
 
 Project README (`notes-app/README.md` in this folder) covers:
 
@@ -324,7 +324,7 @@ Restore `build: .` afterwards so local development keeps working. If the fresh r
 | pull from Hub | image is self-contained |
 | `up` with compose only | compose file + `.env` docs are enough |
 
-![fresh pull and up](screenshots/06-fresh-pull.png)
+![fresh pull and up](images/06-fresh-pull.png)
 
 **WHY it matters:** this is the release acceptance test. If a stranger can't `pull` + `up` your stack, it isn't shipped.
 
@@ -389,7 +389,7 @@ docker volume ls
 
 ## Screenshots
 
-Screenshots are embedded in the task sections above and saved in `2026/day-36/screenshots/`:
+Screenshots are embedded in the task sections above and saved in `2026/day-36/images/`:
 
 | File | Shows | Embedded in |
 |---|---|---|
