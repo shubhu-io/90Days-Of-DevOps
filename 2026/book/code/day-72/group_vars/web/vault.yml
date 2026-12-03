@@ -1,5 +1,0 @@
----
-# PLACEHOLDER - encrypt with: ansible-vault encrypt group_vars/web/vault.yml
-# Never commit real credentials. Replace with your Docker Hub token, then encrypt.
-vault_docker_username: CHANGEME-dockerhub-user
-vault_docker_password: CHANGEME-dockerhub-token

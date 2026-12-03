@@ -1,16 +1,12 @@
 # 90 Days of DevOps -- 2026 Cohort
 
 A day-by-day index of the complete 90-day DevOps challenge. Click any day to jump to its tasks.
+Each `day-NN/` folder is a complete standalone note for that day.
 
-**Read it as one book:** [`90-days-of-devops-2026.md`](book/90-days-of-devops-2026.md) — every day
-in order with the concept, the screenshot evidence, and the result. Assets are split by kind inside
-[`book/`](book/): screenshots in [`book/images/`](book/images/), code in [`book/code/`](book/code/),
-captured output in [`book/output/`](book/output/).
-
-**Day folder layout:** each `day-NN/` folder keeps its README and notes at the top level, with
-runnable files in `code/`, screenshots in `images/`, and captured command output in `output/`.
-Run day commands from inside `code/` (for example, `cd code && terraform init`) or prefix the
-file paths.
+**Day folder layout:** each `day-NN/` folder keeps its README, day write-up, and `book-notes.md`
+at the top level, with runnable files in `code/`, screenshots in `images/`, and captured command
+output in `output/`. Run day commands from inside `code/` (for example, `cd code && terraform init`)
+or prefix the file paths.
 
 ---
 

@@ -1,8 +1,0 @@
----
-# PLACEHOLDER - encrypt with: ansible-vault encrypt group_vars/db/vault.yml
-# Never commit real secrets. Values below are dummy and must be replaced.
-vault_db_password: CHANGEME-db-password
-vault_db_root_password: CHANGEME-root-password
-vault_api_key: CHANGEME-api-key
-vault_docker_username: CHANGEME-dockerhub-user
-vault_docker_password: CHANGEME-dockerhub-token
