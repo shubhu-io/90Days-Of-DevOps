@@ -14,7 +14,7 @@
 |---|---|
 | Research/diagram day — no local tooling required | n/a |
 | GitHub free account + browser | `github.com` → [TODO - use your own GitHub account] |
-| Optional: paper/whiteboard or Excalidraw for hand-drawn diagram | photo → `screenshots/` |
+| Optional: paper/whiteboard or Excalidraw for hand-drawn diagram | photo → `images/` |
 | Reference repo explored | `fastapi/fastapi` `.github/workflows/test.yml` (as of 2026) |
 | Your own repo exploration | [TODO - your repo, e.g. `kubernetes/kubernetes` workflow] |
 
@@ -103,7 +103,7 @@ jobs:                 # jobs container
 
 Scenario: developer pushes to GitHub; app is tested, built into a Docker image, deployed to staging.
 
-Text diagram (photograph a hand-drawn version into `screenshots/` too — rough is fine):
+Text diagram (photograph a hand-drawn version into `images/` too — rough is fine):
 
 ```text
 [Developer: git push / open PR]
@@ -134,7 +134,7 @@ Text diagram (photograph a hand-drawn version into `screenshots/` too — rough 
 +----------------------------------------------------------+
 ```
 
-![four-stage pipeline diagram](screenshots/01-pipeline-diagram.png)
+![four-stage pipeline diagram](images/01-pipeline-diagram.png)
 
 Same pipeline as Mermaid (renders on GitHub):
 
@@ -165,7 +165,7 @@ flowchart LR
     smoke -->|pass| done[Staging ready for QA]
 ```
 
-![Mermaid rendering of the pipeline](screenshots/02-mermaid-render.png)
+![Mermaid rendering of the pipeline](images/02-mermaid-render.png)
 
 Design decisions (say these out loud in an interview):
 
@@ -192,7 +192,7 @@ Repo checked: `fastapi/fastapi`, file `.github/workflows/test.yml` (content as o
   - `test-alls-green` — aggregate gate (`re-actors/alls-green`) that branch protection watches: one required check reflecting all others.
 - **Impression:** pure CI half — gates merges with tests/benchmarks/coverage, doesn't deploy. Releases live in separate workflows (`prepare-release.yml`, `publish.yml`): typical CI + controlled-delivery split.
 
-![FastAPI test.yml](screenshots/03-fastapi-workflow.png)
+![FastAPI test.yml](images/03-fastapi-workflow.png)
 
 Now do one repo you know:
 
@@ -205,7 +205,7 @@ Now do one repo you know:
 
 How to read any workflow fast: `on:` → triggers; `jobs:` keys → count; each job's `runs-on` + `steps` (`uses:` = actions, `run:` = commands); `needs:` → ordering.
 
-![triggers and six jobs](screenshots/04-triggers-jobs.png)
+![triggers and six jobs](images/04-triggers-jobs.png)
 
 **WHY it matters:** reading real pipelines is how abstractions become concrete. FastAPI's split (CI gates merges, separate release workflows) is the industry-normal shape.
 
@@ -299,7 +299,7 @@ grep -A5 '^on:' test.yml
 
 ## Screenshots
 
-Screenshots are embedded in the task sections above and saved in `2026/day-39/screenshots/`:
+Screenshots are embedded in the task sections above and saved in `2026/day-39/images/`:
 
 | File | Shows | Embedded in |
 |---|---|---|
