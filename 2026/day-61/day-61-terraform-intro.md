@@ -84,14 +84,13 @@ aws sts get-caller-identity
 ```
 
 ### Task 3: Your First Terraform Config -- Create an S3 Bucket
-Why: the `terraform` + `provider` blocks tell Terraform which API to talk to; the `resource` block declares one real object. Full file is saved alongside these notes as `main.tf`.
+Why: the `terraform` + `provider` blocks tell Terraform which API to talk to; the `resource` block declares one real object. Full file is saved alongside these notes as `code/main.tf`.
 
 ```bash
-mkdir -p terraform-basics
-cd terraform-basics
+cd code   # this day's Terraform working directory
 ```
 
-See `main.tf` in this folder for the complete file. Key parts:
+See `code/main.tf` in this folder for the complete file. Key parts:
 
 ```hcl
 terraform {
@@ -187,9 +186,9 @@ EOF
 Why: shows the day-to-day loop (edit -> plan -> apply) and safe cleanup to avoid charges.
 
 ```bash
-# In main.tf change:
+# In code/main.tf change:
 #   Name = "TerraWeek-Day1"  ->  Name = "TerraWeek-Modified"
-# (for the aws_instance; the committed main.tf in this folder already shows the modified value)
+# (for the aws_instance; the committed code/main.tf already shows the modified value)
 
 terraform plan
 # Symbols: + create, - destroy, ~ update in-place, -/+ destroy then recreate (replacement), <= read data
@@ -262,12 +261,12 @@ terraform destroy
 
 ## Screenshots
 
-All 4 screenshots are embedded below; the files live in `screenshots/`.
+All 4 screenshots are embedded below; the files live in `images/`.
 
-![terminal showing terraform apply creating S3 bucket + EC2 instance (showing + lines and Apply complete!)](screenshots/terraform-apply.png)
-![AWS S3 console listing the bucket and EC2 console showing TerraWeek-Modified instance running](screenshots/aws-console-s3-ec2.png)
-![terminal showing terraform plan with ~ in-place tag update](screenshots/terraform-plan-tag-change.png)
-![terminal showing terraform state list with both resources](screenshots/terraform-state-list.png)
+![terminal showing terraform apply creating S3 bucket + EC2 instance (showing + lines and Apply complete!)](images/terraform-apply.png)
+![AWS S3 console listing the bucket and EC2 console showing TerraWeek-Modified instance running](images/aws-console-s3-ec2.png)
+![terminal showing terraform plan with ~ in-place tag update](images/terraform-plan-tag-change.png)
+![terminal showing terraform state list with both resources](images/terraform-state-list.png)
 
 What each image shows:
 

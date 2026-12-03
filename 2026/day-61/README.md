@@ -66,13 +66,13 @@ You should see your AWS account ID and ARN.
 ---
 
 ### Task 3: Your First Terraform Config -- Create an S3 Bucket
-Create a project directory and write your first Terraform config:
+Write your first Terraform config inside the `code/` folder:
 
 ```bash
-mkdir terraform-basics && cd terraform-basics
+cd code
 ```
 
-Create a file called `main.tf` with:
+Create a file called `code/main.tf` with:
 1. A `terraform` block with `required_providers` specifying the `aws` provider
 2. A `provider "aws"` block with your region
 3. A `resource "aws_s3_bucket"` that creates a bucket with a globally unique name
@@ -91,7 +91,7 @@ Go to the AWS S3 console and verify your bucket exists.
 ---
 
 ### Task 4: Add an EC2 Instance
-In the same `main.tf`, add:
+In the same `code/main.tf`, add:
 1. A `resource "aws_instance"` using AMI `ami-0f5ee92e2d63afc18` (Amazon Linux 2 in ap-south-1 -- use the correct AMI for your region)
 2. Set instance type to `t2.micro`
 3. Add a tag: `Name = "TerraWeek-Day1"`
@@ -128,7 +128,7 @@ terraform state show aws_instance.<name>
 ---
 
 ### Task 6: Modify, Plan, and Destroy
-1. Change the EC2 instance tag from `"TerraWeek-Day1"` to `"TerraWeek-Modified"` in your `main.tf`
+1. Change the EC2 instance tag from `"TerraWeek-Day1"` to `"TerraWeek-Modified"` in your `code/main.tf`
 2. Run `terraform plan` and read the output carefully:
    - What do the `~`, `+`, and `-` symbols mean?
    - Is this an in-place update or a destroy-and-recreate?
