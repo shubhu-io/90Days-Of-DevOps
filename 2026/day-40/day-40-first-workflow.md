@@ -90,7 +90,7 @@ Expected log (example — your values will differ):
 ✓ Complete job
 ```
 
-![first green Actions run](screenshots/01-actions-green.png)
+![first green Actions run](images/01-actions-green.png)
 
 Trigger table:
 
@@ -153,7 +153,7 @@ jobs:
         run: 'echo "Runner OS: ${{ runner.os }}"'
 ```
 
-![hello.yml with every step](screenshots/03-hello-yml.png)
+![hello.yml with every step](images/03-hello-yml.png)
 
 Step purpose table:
 
@@ -183,7 +183,7 @@ drwxr-xr-x ... .github
 Runner OS: Linux
 ```
 
-![greet job logs with all six steps](screenshots/02-greet-logs.png)
+![greet job logs with all six steps](images/02-greet-logs.png)
 
 Quoting note: single-quoted `'echo "Branch: ${{ … }}"'` prevents local shell expansion confusion and keeps the `${{ }}` expression intact for GitHub's parser.
 
@@ -210,7 +210,7 @@ Observe in the Actions tab: commit gets a **red X**, run shows a failed `greet` 
 Error: Process completed with exit code 1.
 ```
 
-![red run from the failing step](screenshots/04-red-run.png)
+![red run from the failing step](images/04-red-run.png)
 
 How to read a failure (top-to-bottom drill):
 
@@ -229,7 +229,7 @@ git push origin main
 # next run green again — red → green arc complete
 ```
 
-![green again after the fix](screenshots/05-green-again.png)
+![green again after the fix](images/05-green-again.png)
 
 Failure-reading table:
 
@@ -304,7 +304,7 @@ echo "Branch: master"
 
 ## Screenshots
 
-Screenshots are embedded in the task sections above and saved in `2026/day-40/screenshots/`:
+Screenshots are embedded in the task sections above and saved in `2026/day-40/images/`:
 
 | File | Shows | Embedded in |
 |---|---|---|
