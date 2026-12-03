@@ -6,11 +6,11 @@ blocks a release when it finds something serious.
 
 - **Repo:** [github-actions-capstone](https://github.com/shubhu-io/github-actions-capstone)
 - **Runs:** [Actions](https://github.com/shubhu-io/github-actions-capstone/actions)
-- **Trivy report from the failed run:** [`trivy-report.txt`](./trivy-report.txt)
+- **Trivy report from the failed run:** [`trivy-report.txt`](output/trivy-report.txt)
 
 ## Basic steps (in order)
 
-These are the minimum changes. The full files are in [`workflows/`](./workflows).
+These are the minimum changes. The full files are in [`workflows/`](code/workflows).
 
 **1. Add an image scan job** to `main-pipeline.yml`, after `docker`:
 
@@ -120,7 +120,7 @@ zlib1g  CVE-2026-85091  HIGH  fixed
 zlib: heap buffer overflow in gz_vacate() allows arbitrary code execution
 ```
 
-![Scan failed and deploy was skipped](./screenshots/actions-scan-blocked-deploy.png)
+![Scan failed and deploy was skipped](./images/actions-scan-blocked-deploy.png)
 
 **Fix:** upgrade the base packages in the Dockerfile, then rebuild:
 
@@ -132,11 +132,11 @@ RUN apt-get update \
 
 The next run passed and the deploy was approved:
 
-![Secure main pipeline, all four jobs green](./screenshots/actions-main-pipeline-secure.png)
+![Secure main pipeline, all four jobs green](./images/actions-main-pipeline-secure.png)
 
-The full report is saved in [`trivy-report.txt`](./trivy-report.txt).
+The full report is saved in [`trivy-report.txt`](output/trivy-report.txt).
 
-**Workflow:** [`workflows/main-pipeline.yml`](./workflows/main-pipeline.yml)
+**Workflow:** [`workflows/main-pipeline.yml`](code/workflows/main-pipeline.yml)
 
 ---
 
@@ -172,18 +172,18 @@ security-demo/requirements.txt » pyyaml@5.3 - Improper Input Validation in PyYA
 Dependency review detected vulnerable packages.
 ```
 
-![Dependency review failed on a critical advisory](./screenshots/pr-dependency-review-failed.png)
+![Dependency review failed on a critical advisory](./images/pr-dependency-review-failed.png)
 
 Removing the package made the same PR pass:
 
-![Dependency review passed after the package was removed](./screenshots/pr-dependency-review-passed.png)
+![Dependency review passed after the package was removed](./images/pr-dependency-review-passed.png)
 
 > **Gotcha:** the first attempt failed with `Forbidden` from the dependency review API.
 > The repo's dependency graph had no data. Enabling alerts with
 > `gh api -X PUT repos/<owner>/<repo>/vulnerability-alerts` populated it (11 packages)
 > and the check started working.
 
-**Workflow:** [`workflows/pr-pipeline.yml`](./workflows/pr-pipeline.yml)
+**Workflow:** [`workflows/pr-pipeline.yml`](code/workflows/pr-pipeline.yml)
 
 ---
 
