@@ -189,63 +189,63 @@ All screenshots taken on Amazon Linux EC2 (`ip-172-31-9-230.ap-south-1.compute.i
 
 `ps aux | head -15` — PID 1 is `systemd`, low CPU across kernel workers:
 
-![ps aux head-15](screenshots/01-ps-aux.png)
+![ps aux head-15](images/01-ps-aux.png)
 
 `ps aux --sort=-%cpu | head -10` — top CPU: `systemd` (0.2%), `amazon-ssm-agent` (0.1%):
 
-![ps sort by cpu](screenshots/02-ps-sort-cpu.png)
+![ps sort by cpu](images/02-ps-sort-cpu.png)
 
 `pstree -p | head -20` — shows `systemd(1)` as ancestor (note: initial typo `postree` → fixed to `pstree`):
 
-![pstree](screenshots/03-pstree.png)
+![pstree](images/03-pstree.png)
 
 `pgrep -a sshd` — listener PID 1908 + session PIDs 2052, 2069:
 
-![pgrep sshd](screenshots/04-pgrep-sshd.png)
+![pgrep sshd](images/04-pgrep-sshd.png)
 
 `pidof sshd` → `1908`:
 
-![pidof sshd](screenshots/05-pidof-sshd.png)
+![pidof sshd](images/05-pidof-sshd.png)
 
 `ps -o pid,ppid,comm -p $(pgrep -x sshd | head -n 1)` — confirms PPID 1 (`sshd` child of `systemd`):
 
-![ps pid hierarchy](screenshots/14-ps-pid-hierarchy.png)
+![ps pid hierarchy](images/14-ps-pid-hierarchy.png)
 
 ### Service Checks
 
 `systemctl status ssh` fails (wrong name) → `sudo systemctl is-active sshd` = `active`, `systemctl status sshd` = `active (running)`, Main PID 1908, `enabled`:
 
-![systemctl status sshd](screenshots/06-systemctl-status-sshd.png)
+![systemctl status sshd](images/06-systemctl-status-sshd.png)
 
 `sudo systemctl status sshd -l --no-pager` — full output, listening on `0.0.0.0:22` and `:::22`:
 
-![systemctl status sshd full](screenshots/07-systemctl-status-sshd-full.png)
+![systemctl status sshd full](images/07-systemctl-status-sshd-full.png)
 
 `systemctl list-units --type=service --state=running | head -15` + `--state=failed` (0 units — healthy):
 
-![list-units running](screenshots/08-list-units-running.png)
+![list-units running](images/08-list-units-running.png)
 
 ### Logs, Port & Config Checks
 
 `systemctl list-units --state=failed` (empty) + `sudo ss -tlnp | grep ':22'` (LISTEN on IPv4 + IPv6, PID 1908) + `journalctl -u sshd -n 30`:
 
-![ss listen journalctl](screenshots/09-ss-listen-journalctl.png)
+![ss listen journalctl](images/09-ss-listen-journalctl.png)
 
 `journalctl -u sshd --since -1h | tail -30`, plus proof `/var/log/secure` does not exist on Amazon Linux (use journal instead):
 
-![journalctl secure missing](screenshots/10-journalctl-secure-missing.png)
+![journalctl secure missing](images/10-journalctl-secure-missing.png)
 
 `sudo journalctl -u sshd -n 50 -l --no-pager` — `Starting sshd`, `Server listening on 0.0.0.0 port 22`, `Accepted publickey for ec2-user`:
 
-![journalctl sshd 50](screenshots/11-journalctl-sshd-50.png)
+![journalctl sshd 50](images/11-journalctl-sshd-50.png)
 
 `sudo journalctl -u sshd --since -1h --no-pager | tail -30`:
 
-![journalctl since 1h](screenshots/12-journalctl-since-1h.png)
+![journalctl since 1h](images/12-journalctl-since-1h.png)
 
 `journalctl | grep -iE "failed|invalid|refused"` (no output = no failures) + `sudo sshd -t` (no output = config OK) + `pstree -p` re-check:
 
-![auth grep sshd config test](screenshots/13-auth-grep-sshd-config-test.png)
+![auth grep sshd config test](images/13-auth-grep-sshd-config-test.png)
 
 ## Verification
 
