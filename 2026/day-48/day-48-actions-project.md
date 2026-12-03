@@ -24,7 +24,7 @@ I built a new Flask app instead of reusing an older project:
 **Verification:** locally, `python -m unittest -v` ran 2 tests with `OK`, and
 `curl http://127.0.0.1:8000/health` returned `{"status":"ok"}`.
 
-**Files:** [`app/app.py`](./app/app.py) · [`app/test_app.py`](./app/test_app.py) · [`app/Dockerfile`](./app/Dockerfile) · [`app/requirements.txt`](./app/requirements.txt)
+**Files:** [`app/app.py`](code/app/app.py) · [`app/test_app.py`](code/app/test_app.py) · [`app/Dockerfile`](code/app/Dockerfile) · [`app/requirements.txt`](code/app/requirements.txt)
 
 The folder mirrors the live repo, grouped so the notes stay readable:
 
@@ -34,7 +34,7 @@ day-48/
 ├── README.md                   task brief
 ├── app/                        application code and container files
 ├── workflows/                  the five GitHub Actions files
-├── screenshots/                run evidence
+├── images/                run evidence
 └── trivy-report.txt            scan output
 ```
 
@@ -50,7 +50,7 @@ and returns `test_result` to the caller.
 
 **Verification:** every call finished green in about 15-20 seconds.
 
-**Workflow:** [`reusable-build-test.yml`](./workflows/reusable-build-test.yml)
+**Workflow:** [`reusable-build-test.yml`](code/workflows/reusable-build-test.yml)
 
 ---
 
@@ -67,7 +67,7 @@ ghcr.io/shubhu-io/github-actions-capstone:latest
 ghcr.io/shubhu-io/github-actions-capstone:sha-6b42050
 ```
 
-**Workflow:** [`reusable-docker.yml`](./workflows/reusable-docker.yml)
+**Workflow:** [`reusable-docker.yml`](code/workflows/reusable-docker.yml)
 
 ---
 
@@ -80,11 +80,11 @@ and no registry credentials in this file.
 **Verification:** PR [#1](https://github.com/shubhu-io/github-actions-capstone/pull/1)
 ran only `build-test` and `pr-comment`, finished in 20s, and published no image.
 
-![PR run with only build-test and pr-comment](./screenshots/actions-pr-pipeline.png)
+![PR run with only build-test and pr-comment](./images/actions-pr-pipeline.png)
 
-![PR merged with both checks passing](./screenshots/actions-pr-merged.png)
+![PR merged with both checks passing](./images/actions-pr-merged.png)
 
-**Workflow:** [`pr-pipeline.yml`](./workflows/pr-pipeline.yml)
+**Workflow:** [`pr-pipeline.yml`](code/workflows/pr-pipeline.yml)
 
 ---
 
@@ -101,17 +101,17 @@ then printed:
 Deploying image: ghcr.io/shubhu-io/github-actions-capstone:latest to production
 ```
 
-![Main pipeline: build-test, docker, scan, deploy - approved](screenshots/actions-main-pipeline.png)
+![Main pipeline: build-test, docker, scan, deploy - approved](images/actions-main-pipeline.png)
 
 While waiting, the run page shows the gate clearly:
 
-![Production requires an approval before deploy starts](screenshots/actions-production-approval.png)
+![Production requires an approval before deploy starts](images/actions-production-approval.png)
 
-![Deploy job, all steps green](./screenshots/actions-deploy-job.png)
+![Deploy job, all steps green](./images/actions-deploy-job.png)
 
-![Package versions: latest and sha-*](./screenshots/ghcr-package-versions.png)
+![Package versions: latest and sha-*](./images/ghcr-package-versions.png)
 
-**Workflow:** [`main-pipeline.yml`](./workflows/main-pipeline.yml)
+**Workflow:** [`main-pipeline.yml`](code/workflows/main-pipeline.yml)
 
 ---
 
@@ -128,9 +128,9 @@ Health check PASSED (HTTP 200)
 
 The result is also written to the run summary with `$GITHUB_STEP_SUMMARY`.
 
-![Health check run, all steps green](./screenshots/actions-health-check.png)
+![Health check run, all steps green](./images/actions-health-check.png)
 
-**Workflow:** [`health-check.yml`](./workflows/health-check.yml)
+**Workflow:** [`health-check.yml`](code/workflows/health-check.yml)
 
 ---
 
@@ -138,7 +138,7 @@ The result is also written to the run summary with `$GITHUB_STEP_SUMMARY`.
 
 The repo README shows live badges for the two workflows that run on `main`:
 
-![README with passing badges](./screenshots/readme-badges.png)
+![README with passing badges](./images/readme-badges.png)
 
 ### Pipeline Architecture
 
@@ -180,9 +180,9 @@ The `scan` job runs after the image is pushed and before the deploy starts:
 Real report from the latest run: **0 critical findings** across Debian 13.7 and the
 Python packages (`flask 3.1.3`, `jinja2 3.1.6`, `werkzeug 3.1.9`).
 
-The full report is saved at [`trivy-report.txt`](./trivy-report.txt).
+The full report is saved at [`trivy-report.txt`](output/trivy-report.txt).
 
-**Workflow:** [`main-pipeline.yml`](./workflows/main-pipeline.yml)
+**Workflow:** [`main-pipeline.yml`](code/workflows/main-pipeline.yml)
 
 ---
 
