@@ -66,7 +66,7 @@ Client 29.9.2 | Server 29.9.2
 ServerVersion=29.9.2 Storage=overlayfs Arch=x86_64 CPUs=8
 ```
 
-![Docker client and server versions with daemon info](screenshots/docker-version.png)
+![Docker client and server versions with daemon info](images/docker-version.png)
 
 ### Task 2: Install Docker
 
@@ -108,7 +108,7 @@ This message shows that your installation appears to be working correctly.
 
 Reading the output: client → daemon → (pull image if missing) → create container → run entrypoint → stream logs → container exits (its job is done).
 
-![hello-world container output proving client and daemon communication](screenshots/hello-world.png)
+![hello-world container output proving client and daemon communication](images/hello-world.png)
 
 ### Task 3: Run Real Containers
 
@@ -129,7 +129,7 @@ a1b2c3d4e5f6   nginx   ...       Up 10 seconds  0.0.0.0:8080->80/tcp   my-nginx
 # (illustrative — ID differs; title proves the port map works)
 ```
 
-![Nginx welcome page reached through host port 8080](screenshots/nginx-browser.png)
+![Nginx welcome page reached through host port 8080](images/nginx-browser.png)
 
 Ubuntu as a mini Linux machine:
 
@@ -143,7 +143,7 @@ curl -I https://example.com
 exit
 ```
 
-![Ubuntu container filesystem, OS release, and curl install check](screenshots/ubuntu-exec.png)
+![Ubuntu container filesystem, OS release, and curl install check](images/ubuntu-exec.png)
 
 Back on the host — running vs all containers, then stop/remove:
 
@@ -189,7 +189,7 @@ docker stop web nginx-det && docker rm web nginx-det
 | `docker logs [-f]` | Container stdout/stderr; `-f` streams like `tail -f` |
 | `docker exec` | Runs a command in an ALREADY-running container (debug without restart) |
 
-![docker ps and docker logs showing the running Nginx container and its access log](screenshots/ps-logs.png)
+![docker ps and docker logs showing the running Nginx container and its access log](images/ps-logs.png)
 
 WHY it matters for DevOps: `-d + --name + -p + logs + exec` is the deploy-debug loop — start it detached, expose the port, tail logs, exec in to inspect, stop cleanly.
 
@@ -293,7 +293,7 @@ curl http://localhost:8080
 
 ## Screenshots
 
-The five screenshots are embedded in the task sections above. Files live in `screenshots/`:
+The five screenshots are embedded in the task sections above. Files live in `images/`:
 
 | File | Shows |
 |------|-------|
