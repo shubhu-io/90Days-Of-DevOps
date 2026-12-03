@@ -38,7 +38,7 @@ Check that the provided generator and challenge file are present:
 ls README.md sample_logs_generator.sh
 ```
 
-![Scripts folder](screenshots/10-scripts-folder.png)
+![Scripts folder](images/10-scripts-folder.png)
 
 If `nano` is missing, install it once:
 
@@ -63,7 +63,7 @@ chmod +x sample_logs_generator.sh
 Log file created at: sample_log.log with 200 lines.
 ```
 
-![Generate the sample log](screenshots/01-generate-sample-log.png)
+![Generate the sample log](images/01-generate-sample-log.png)
 
 ### 2. Create and run the input validation script
 
@@ -102,7 +102,7 @@ chmod +x scripts/input_valid.sh
 Log file found: sample_log.log
 ```
 
-![Create input_valid.sh](screenshots/02-create-input-valid.png)
+![Create input_valid.sh](images/02-create-input-valid.png)
 
 ### 3. Create and run the error count script
 
@@ -143,9 +143,9 @@ chmod +x scripts/error_count.sh
 Total Error Count: 50
 ```
 
-![Create error_count.sh](screenshots/03-create-error-count.png)
+![Create error_count.sh](images/03-create-error-count.png)
 
-![Inspect input_valid.sh and error_count.sh](screenshots/07-view-scripts.png)
+![Inspect input_valid.sh and error_count.sh](images/07-view-scripts.png)
 
 ### 4. Create and run the critical events script
 
@@ -188,9 +188,9 @@ chmod +x scripts/critical.sh
 ./scripts/critical.sh sample_log.log
 ```
 
-![Create critical.sh](screenshots/04-create-critical.png)
+![Create critical.sh](images/04-create-critical.png)
 
-![Run critical.sh](screenshots/08-run-critical.png)
+![Run critical.sh](images/08-run-critical.png)
 
 ### 5. Create and run the top errors script
 
@@ -236,9 +236,9 @@ chmod +x scripts/top_error.sh
 ./scripts/top_error.sh sample_log.log
 ```
 
-![Create top_error.sh](screenshots/05-create-top-error.png)
+![Create top_error.sh](images/05-create-top-error.png)
 
-![Run top_error.sh](screenshots/09-run-top-error.png)
+![Run top_error.sh](images/09-run-top-error.png)
 
 ### 6. Create and run the full report script
 
@@ -336,7 +336,7 @@ Summary report generated: log_report_2026-10-23.txt
 Log analysis completed.
 ```
 
-![Create log_analyzer_report.sh](screenshots/06-create-report.png)
+![Create log_analyzer_report.sh](images/06-create-report.png)
 
 ### 7. Read the generated report
 
@@ -355,7 +355,7 @@ cp sample_log.log sample_copy.log
 
 ## Task 1: Input and Validation
 
-[`scripts/input_valid.sh`](scripts/input_valid.sh) accepts one log path and fails
+[`scripts/input_valid.sh`](code/scripts/input_valid.sh) accepts one log path and fails
 fast when the argument is missing or the file does not exist.
 
 ```bash
@@ -384,7 +384,7 @@ $ echo $?
 
 ## Task 2: Error Count
 
-[`scripts/error_count.sh`](scripts/error_count.sh) counts lines matching either
+[`scripts/error_count.sh`](code/scripts/error_count.sh) counts lines matching either
 `ERROR` or `Failed`.
 
 ```bash
@@ -402,7 +402,7 @@ alive when a clean log has zero matches.
 
 ## Task 3: Critical Events
 
-[`scripts/critical.sh`](scripts/critical.sh) prints every `CRITICAL` line with its
+[`scripts/critical.sh`](code/scripts/critical.sh) prints every `CRITICAL` line with its
 line number in the required `Line N:` format.
 
 ```bash
@@ -425,7 +425,7 @@ The fixture contains 35 critical events in total.
 
 ## Task 4: Top Error Messages
 
-[`scripts/top_error.sh`](scripts/top_error.sh) normalizes each `ERROR` line,
+[`scripts/top_error.sh`](code/scripts/top_error.sh) normalizes each `ERROR` line,
 counts duplicates, and keeps the top five.
 
 ```bash
@@ -449,7 +449,7 @@ The pipeline is always `sort | uniq -c | sort -rn | head -5`.
 
 ## Task 5: Summary Report
 
-[`scripts/log_analyzer_report.sh`](scripts/log_analyzer_report.sh) runs the full
+[`scripts/log_analyzer_report.sh`](code/scripts/log_analyzer_report.sh) runs the full
 analysis and writes a dated report.
 
 ```bash
@@ -463,7 +463,7 @@ Log analysis completed.
 ```
 
 
-Generated report: [`log_report_2026-10-23.txt`](log_report_2026-10-23.txt)
+Generated report: [`log_report_2026-10-23.txt`](output/log_report_2026-10-23.txt)
 
 ```text
 ========== LOG ANALYSIS REPORT ==========
