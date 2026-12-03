@@ -331,27 +331,27 @@ git log --oneline --graph --all
 
 ## Screenshots
 
-![Fast-forward merge](screenshots/ff-merge.png)
+![Fast-forward merge](images/ff-merge.png)
 
 _Fast-forward: `master` slides to `feature-login`; no merge commit._
 
-![Merge commit](screenshots/merge-commit.png)
+![Merge commit](images/merge-commit.png)
 
 _Divergent `feature-signup` merge: fork + join graph with a merge commit._
 
-![Rebased linear history](screenshots/rebase-linear.png)
+![Rebased linear history](images/rebase-linear.png)
 
 _`feature-dashboard` rebased onto `master`: straight line, rewritten hashes._
 
-![Squash merge](screenshots/squash-merge.png)
+![Squash merge](images/squash-merge.png)
 
 _`git merge --squash feature-profile`: staged changes squash into one commit._
 
-![Stash list](screenshots/stash-list.png)
+![Stash list](images/stash-list.png)
 
 _`git stash list`, `git stash show`, and `git stash show -p stash@{0}`._
 
-![Cherry-picked commit](screenshots/cherry-pick-log.png)
+![Cherry-picked commit](images/cherry-pick-log.png)
 
 _`git cherry-pick --continue` followed by `git log --oneline --graph --all` showing the picked commit._
 
