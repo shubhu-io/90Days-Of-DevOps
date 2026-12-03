@@ -457,19 +457,19 @@ file /home/user/backup.sh
 
 ## Screenshots
 
-Captured 2026-10-10 on Ubuntu (`Shubh`, WSL2) — 14 screenshots in `2026/day-07/screenshots/`, ordered chronologically (filesystem walkthrough → hands-on trio → Scenario 1–4).
+Captured 2026-10-10 on Ubuntu (`Shubh`, WSL2) — 14 screenshots in `2026/day-07/images/`, ordered chronologically (filesystem walkthrough → hands-on trio → Scenario 1–4).
 
-![01 terminal session start](screenshots/01-100256.png)
-![02 filesystem check](screenshots/02-100612.png)
-![03 filesystem check](screenshots/03-100622.png)
-![04 filesystem check](screenshots/04-100636.png)
-![05 hands-on log and config checks](screenshots/05-100645.png)
-![06 hands-on log and config checks](screenshots/06-100651.png)
-![07 scenario practice](screenshots/07-100657.png)
-![08 scenario practice](screenshots/08-100705.png)
-![09 scenario practice](screenshots/09-100713.png)
-![10 scenario practice](screenshots/10-100724.png)
-![11 scenario practice](screenshots/11-100734.png)
-![12 scenario practice](screenshots/12-100749.png)
-![13 scenario practice](screenshots/13-100756.png)
-![14 scenario practice](screenshots/14-100809.png)
+![01 terminal session start](images/01-100256.png)
+![02 filesystem check](images/02-100612.png)
+![03 filesystem check](images/03-100622.png)
+![04 filesystem check](images/04-100636.png)
+![05 hands-on log and config checks](images/05-100645.png)
+![06 hands-on log and config checks](images/06-100651.png)
+![07 scenario practice](images/07-100657.png)
+![08 scenario practice](images/08-100705.png)
+![09 scenario practice](images/09-100713.png)
+![10 scenario practice](images/10-100724.png)
+![11 scenario practice](images/11-100734.png)
+![12 scenario practice](images/12-100749.png)
+![13 scenario practice](images/13-100756.png)
+![14 scenario practice](images/14-100809.png)
