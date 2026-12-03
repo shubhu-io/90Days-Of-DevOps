@@ -298,34 +298,34 @@ All screenshots taken on Ubuntu 24.04.4 LTS (WSL2, `Shubh`) on 2026-10-09 in `/t
 
 `mkdir -p /tmp/file-io-practice`, `touch notes.txt`, `ls -l notes.txt` (0 bytes), `stat` — size=0 mode=644:
 
-![touch create](screenshots/01-touch-create.png)
+![touch create](images/01-touch-create.png)
 
 ### 2) First write (`>`) and append (`>>`)
 
 `echo "Line 1" > notes.txt` then `echo "Line 2" >> notes.txt`, verified with `cat` after each step:
 
-![echo write append](screenshots/02-echo-write-append.png)
+![echo write append](images/02-echo-write-append.png)
 
 ### 3) Write and display with `tee -a`
 
 `echo "Line 3" | tee -a notes.txt` — terminal echo + file growth in one shot, then `cat` and `cat -n`:
 
-![tee append](screenshots/03-tee-append.png)
+![tee append](images/03-tee-append.png)
 
 ### 4) Count and read edges with `wc`, `head`, `tail`
 
 `wc -l notes.txt` (3 lines at this stage), `head -n 2` (Line 1–2), `tail -n 2` (Line 2–3):
 
-![wc head tail](screenshots/04-wc-head-tail.png)
+![wc head tail](images/04-wc-head-tail.png)
 
 ### 5) Extend to 10 lines
 
 `for` loop appending Lines 4–10 with `>>`, then `cat notes.txt` showing the full 10 lines:
 
-![extend 10 lines](screenshots/05-extend-10-lines.png)
+![extend 10 lines](images/05-extend-10-lines.png)
 
 ### 6) Split-stream demo (`>`, `2>`)
 
 `ls /etc/passwd /etc/does-not-exist > ok.txt 2> err.txt` (`exit=2`), `cat ok.txt` / `cat err.txt`, plus `echo "hello" | tee run.log` live-save demo:
 
-![stderr redirect](screenshots/06-stderr-redirect.png)
+![stderr redirect](images/06-stderr-redirect.png)
