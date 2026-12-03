@@ -653,14 +653,14 @@ kubectl get namespaces
 
 ## Screenshots
 
-All 6 screenshots are embedded below; the files live in `screenshots/`.
+All 6 screenshots are embedded below; the files live in `images/`.
 
-![kubectl get all -n capstone with pods, Services, Deployment, StatefulSet and HPA](screenshots/01-get-all.png)
-![mysql SHOW DATABASES listing the wordpress database and 12 tables](screenshots/02-mysql-showdb.png)
-![WordPress installation wizard on NodePort 30080](screenshots/03-wordpress-site.png)
-![kubectl get pods -w during pod deletion and the wp_posts count after MySQL restarts](screenshots/04-self-healing.png)
-![kubectl get hpa and describe hpa showing 12%/50%, min 2, max 10](screenshots/05-hpa.png)
-![object count for the hand-written stack versus the Bitnami chart](screenshots/06-helm-compare.png)
+![kubectl get all -n capstone with pods, Services, Deployment, StatefulSet and HPA](images/01-get-all.png)
+![mysql SHOW DATABASES listing the wordpress database and 12 tables](images/02-mysql-showdb.png)
+![WordPress installation wizard on NodePort 30080](images/03-wordpress-site.png)
+![kubectl get pods -w during pod deletion and the wp_posts count after MySQL restarts](images/04-self-healing.png)
+![kubectl get hpa and describe hpa showing 12%/50%, min 2, max 10](images/05-hpa.png)
+![object count for the hand-written stack versus the Bitnami chart](images/06-helm-compare.png)
 
 What each image shows:
 
