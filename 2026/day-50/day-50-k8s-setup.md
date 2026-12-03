@@ -119,7 +119,7 @@ Client Version: v1.30.2
 Kustomize Version: v5.0.4-0.20230601165947-6ce0bf390ce3
 ```
 
-![kubectl client and server versions](screenshots/terminal-kubectl-version.png)
+![kubectl client and server versions](images/terminal-kubectl-version.png)
 
 No cluster needed for `--client` — it only proves the binary works. Full `kubectl version` also contacts the server.
 
@@ -164,7 +164,7 @@ NAME                            STATUS   ROLES           AGE   VERSION
 devops-cluster-control-plane    Ready    control-plane   90s   v1.30.0
 ```
 
-![kind creating the devops-cluster with all checks green](screenshots/terminal-kind-create.png)
+![kind creating the devops-cluster with all checks green](images/terminal-kind-create.png)
 
 | Tool | Provisioning | Best when |
 |---|---|---|
@@ -186,9 +186,9 @@ kubectl get pods -n kube-system
 kubectl get pods -n kube-system -o wide
 ```
 
-![Node Ready and control-plane role](screenshots/kubectl-get-nodes.png)
+![Node Ready and control-plane role](images/kubectl-get-nodes.png)
 
-![Cluster info and the active kind context](screenshots/kubectl-cluster-info.png)
+![Cluster info and the active kind context](images/kubectl-cluster-info.png)
 
 Expected `kube-system` listing on kind (example):
 
@@ -203,7 +203,7 @@ kube-scheduler-devops-cluster-control-plane            1/1     Running   0      
 kindnet-abc12                                          1/1     Running   0          2m
 ```
 
-![Control-plane components running as pods in kube-system](screenshots/kubectl-kube-system.png)
+![Control-plane components running as pods in kube-system](images/kubectl-kube-system.png)
 
 Pod → diagram mapping:
 
@@ -249,7 +249,7 @@ CURRENT   NAME                   CLUSTER                AUTHINFO
 *         kind-devops-cluster    kind-devops-cluster    kind-devops-cluster
 ```
 
-![Deleting and recreating the cluster, then verifying the context](screenshots/terminal-lifecycle.png)
+![Deleting and recreating the cluster, then verifying the context](images/terminal-lifecycle.png)
 
 What is kubeconfig: the YAML file (default `~/.kube/config`, Windows `%USERPROFILE%\.kube\config`, override via `$KUBECONFIG`) holding **clusters** (server URLs + CA), **users** (client certs/tokens), and **contexts** (cluster + user + namespace bundles). `kubectl` acts as `current-context`; `kubectl config use-context <name>` switches clusters; `kind`/`minikube`/`cloud CLIs` all just edit this file. Deleting a kind cluster removes its containers *and* its etcd — everything in it is gone, which is why managed K8s backs etcd up.
 
@@ -328,7 +328,7 @@ kubectl get nodes
 
 ## Screenshots
 
-All screenshots are embedded above, directly under the task they prove. Files live in `screenshots/`:
+All screenshots are embedded above, directly under the task they prove. Files live in `images/`:
 
 - `terminal-kubectl-version.png` — Task 3
 - `terminal-kind-create.png` — Task 4
