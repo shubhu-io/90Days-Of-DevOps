@@ -313,34 +313,34 @@ All screenshots taken on Ubuntu 24.04.4 LTS (WSL2, `Shubh`, kernel `6.18.33.2-mi
 
 `uname -a` + `cat /etc/os-release` — Ubuntu 24.04.4 LTS (Noble), x86_64 WSL2 kernel:
 
-![system-info](screenshots/01-system-info.png)
+![system-info](images/01-system-info.png)
 
 ### Filesystem sanity
 
 `mkdir -p /tmp/runbook-demo`, `cp /etc/hosts` → `hosts-copy` (407 bytes), `df -h /tmp` — Use% 2% on `/dev/sdd`:
 
-![filesystem-sanity](screenshots/02-filesystem-sanity.png)
+![filesystem-sanity](images/02-filesystem-sanity.png)
 
 ### CPU / Memory
 
 `pgrep -a sshd` (PID 235), `ps -o pid,ppid,pcpu,pmem,etime,comm`, `ps aux --sort=-%cpu | head -10`, `top -b -n 1 | head -15`, `free -h` (11Gi total, 9.4Gi free), `vmstat 1 3`:
 
-![cpu-memory](screenshots/03-cpu-memory.png)
+![cpu-memory](images/03-cpu-memory.png)
 
 ### Disk / IO
 
 `vmstat 1 3` + `df -h` — `/` Use% 2%, WSL mounts healthy:
 
-![disk-io](screenshots/04-disk-io.png)
+![disk-io](images/04-disk-io.png)
 
 ### Network + Service logs
 
 `du -sh /var/log/* | sort -h | tail -5`, `ss -tulpn | grep -i ssh`, `ss -tlnp | head -15`, `curl -I http://127.0.0.1/` (HTTP/1.1 200 OK, nginx/1.24.0), `ping -c 2 8.8.8.8` (0% loss), `journalctl -u ssh -n 50 --no-pager | tail -30` (listening on 0.0.0.0:22 + :::22):
 
-![network-service](screenshots/05-network-service.png)
+![network-service](images/05-network-service.png)
 
 ### Log evidence
 
 `journalctl -u ssh --since -1h -p warning` (No entries), `-p err` (No entries), `tail -n 50 /var/log/auth.log` — clean idle, `Server listening on port 22`:
 
-![log-evidence](screenshots/06-log-evidence.png)
+![log-evidence](images/06-log-evidence.png)
