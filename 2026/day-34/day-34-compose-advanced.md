@@ -260,9 +260,9 @@ Hello World - DB: PostgreSQL 16.3 on x86_64-pc-linux-gnu | Redis hits: 2
 
 Also open `http://<ec2-public-ip>:5000` in a browser — security group must allow port 5000.
 
-![stack up](screenshots/01-stack-up.png)
+![stack up](images/01-stack-up.png)
 
-![curl hits](screenshots/03-curl-hits.png)
+![curl hits](images/03-curl-hits.png)
 
 **WHY it matters for DevOps:** app + database + cache is the standard 3-tier web topology. Getting all three up with one command is the compose value proposition.
 
@@ -456,7 +456,7 @@ docker compose logs web | head -20
 curl http://localhost:5000
 ```
 
-![healthy ps](screenshots/02-healthy-ps.png)
+![healthy ps](images/02-healthy-ps.png)
 
 With plain `depends_on`, `web` starts immediately and relies on `wait_for_db()` retries; with `service_healthy`, Compose holds `web` until `pg_isready` passes.
 
@@ -521,7 +521,7 @@ docker compose ps        # SIGKILL is non-zero → restarted
 
 3. Restore `restart: unless-stopped` on `web`.
 
-![restart kill](screenshots/04-restart-kill.png)
+![restart kill](images/04-restart-kill.png)
 
 #### Step 3.5 — Know when to use each policy
 
@@ -613,7 +613,7 @@ Expected: `Status: Downloaded newer image for mrteddyb/flask-stack-web:1.0.0`.
 
 You can also open `https://hub.docker.com/r/mrteddyb/flask-stack-web/tags` and confirm both tags exist.
 
-![docker hub push](screenshots/07-dockerhub-push.png)
+![docker hub push](images/07-dockerhub-push.png)
 
 #### Step 4.7 — Know the rebuild shortcuts
 
@@ -699,7 +699,7 @@ docker compose exec db psql -U appuser -d appdb -c "SELECT count(*) FROM demo;"
 
 Expected: `count = 1` — the named volume kept the data. `docker compose down -v` would delete it.
 
-![labels filter](screenshots/06-labels-filter.png)
+![labels filter](images/06-labels-filter.png)
 
 **WHY it matters:** explicit networks are network segmentation in miniature — the same isolation idea behind K8s NetworkPolicies and cloud security groups.
 
@@ -753,7 +753,7 @@ docker compose up -d --scale web=1
 docker compose ps
 ```
 
-![scale fail](screenshots/05-scale-fail.png)
+![scale fail](images/05-scale-fail.png)
 
 **WHY it matters:** this failure teaches the load-balancer pattern — scaling stateless tiers requires a front door, not more port mappings.
 
@@ -854,7 +854,7 @@ docker compose down
 
 ## Screenshots
 
-Screenshots are embedded in the task sections above and saved in `2026/day-34/screenshots/`:
+Screenshots are embedded in the task sections above and saved in `2026/day-34/images/`:
 
 | File | Shows | Embedded in |
 |---|---|---|
