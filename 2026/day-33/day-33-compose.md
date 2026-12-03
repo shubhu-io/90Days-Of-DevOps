@@ -61,7 +61,7 @@ Expected output (example — your values will differ):
 Docker Compose version v2.27.0   # [TODO - run on your machine]
 ```
 
-![compose version](screenshots/01-compose-version.png)
+![compose version](images/01-compose-version.png)
 
 Notes: Compose v2 is `docker compose` (space, plugin) not the old `docker-compose` (hyphen, Python). No `version:` top key needed — Compose v2 ignores it with a warning. On Amazon Linux install the Compose v2 plugin binary as shown above (or `docker-compose-plugin` if your repo provides it).
 
@@ -103,7 +103,7 @@ Expected output (example — your values will differ):
  ✔ Network compose-basics_default  Removed
 ```
 
-![nginx compose up and browser check](screenshots/02-nginx-compose-up.png)
+![nginx compose up and browser check](images/02-nginx-compose-up.png)
 
 What Compose did automatically: created network `compose-basics_default`, one container `compose-basics-web-1`, attached it, published `8080:80`. `down` removed containers + network but there were no volumes to worry about.
 
@@ -173,11 +173,11 @@ wordpress-wordpress-1 wordpress:latest  Up
 # volume: wordpress_db_data   [TODO - run on your machine]
 ```
 
-![wordpress setup wizard](screenshots/03-wordpress-wizard.png)
+![wordpress setup wizard](images/03-wordpress-wizard.png)
 
 Persistence proof: after `down` (without `-v`) + `up`, the wizard does not reappear because `db_data` survived. `down -v` would wipe it — the destructive variant.
 
-![configured wordpress site after down and up](screenshots/04-wordpress-persist.png)
+![configured wordpress site after down and up](images/04-wordpress-persist.png)
 
 **WHY it matters:** this is the canonical stateful compose pattern — app + database, DNS by service name, data on a named volume. Days 34/36 reuse it with Flask/Postgres.
 
@@ -208,7 +208,7 @@ Command cheat table:
 | `down -v` | removed | removed | **removed** |
 | `up --build` | rebuilt + restarted | kept/created | kept |
 
-![compose ps and logs](screenshots/05-compose-ps-logs.png)
+![compose ps and logs](images/05-compose-ps-logs.png)
 
 **WHY it matters:** knowing `stop` vs `down` vs `down -v` prevents the classic "where did my database go" incident. `config` is the fastest YAML debugger.
 
@@ -259,7 +259,7 @@ docker compose exec wordpress env | grep WORDPRESS
 # MYSQL_ROOT_PASSWORD=rootpw ...
 ```
 
-![env substituted in compose config](screenshots/06-env-config.png)
+![env substituted in compose config](images/06-env-config.png)
 
 | Mechanism | Scope | Committed? |
 |---|---|---|
@@ -338,7 +338,7 @@ docker volume ls
 
 ## Screenshots
 
-Screenshots are embedded in the task sections above and saved in `2026/day-33/screenshots/`:
+Screenshots are embedded in the task sections above and saved in `2026/day-33/images/`:
 
 | File | Shows | Embedded in |
 |---|---|---|
