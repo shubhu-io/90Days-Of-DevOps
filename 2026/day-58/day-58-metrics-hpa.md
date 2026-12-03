@@ -438,13 +438,13 @@ kubectl get hpa,pods,services
 
 ## Screenshots
 
-All 5 screenshots are embedded below; the files live in `screenshots/`.
+All 5 screenshots are embedded below; the files live in `images/`.
 
-![kubectl top nodes after installing metrics-server](screenshots/01-top-nodes.png)
-![kubectl top pods -A --sort-by=cpu showing metrics-server as the top consumer](screenshots/02-top-pods.png)
-![kubectl get hpa with TARGETS resolved at 2%/50% plus describe hpa conditions](screenshots/03-hpa-targets.png)
-![kubectl get hpa --watch and kubectl get pods showing 1 -> 4 -> 5 replicas under load](screenshots/04-scale-up.png)
-![kubectl describe hpa showing autoscaling/v2 and the behavior block](screenshots/05-hpa-v2.png)
+![kubectl top nodes after installing metrics-server](images/01-top-nodes.png)
+![kubectl top pods -A --sort-by=cpu showing metrics-server as the top consumer](images/02-top-pods.png)
+![kubectl get hpa with TARGETS resolved at 2%/50% plus describe hpa conditions](images/03-hpa-targets.png)
+![kubectl get hpa --watch and kubectl get pods showing 1 -> 4 -> 5 replicas under load](images/04-scale-up.png)
+![kubectl describe hpa showing autoscaling/v2 and the behavior block](images/05-hpa-v2.png)
 
 What each image shows:
 
