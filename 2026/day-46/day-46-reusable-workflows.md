@@ -387,12 +387,12 @@ Images from the `Call Build` run on `master` and a manual `Greet With Composite 
 (`workflow_dispatch`). Run numbers, timestamps and the short SHA are illustrative — substitute your
 own run details when you capture yours.
 
-![Caller triggering the reusable workflow](screenshots/actions-call-build-green.png)
-![Inputs, secret check and output logs](screenshots/logs-inputs-outputs.png)
-![Composite action greeting run](screenshots/actions-greet-green.png)
-![Reusable workflow YAML](screenshots/workflow-yaml-reusable.png)
-![Caller workflow YAML](screenshots/workflow-yaml-caller.png)
-![Composite action YAML](screenshots/action-yaml-composite.png)
+![Caller triggering the reusable workflow](images/actions-call-build-green.png)
+![Inputs, secret check and output logs](images/logs-inputs-outputs.png)
+![Composite action greeting run](images/actions-greet-green.png)
+![Reusable workflow YAML](images/workflow-yaml-reusable.png)
+![Caller workflow YAML](images/workflow-yaml-caller.png)
+![Composite action YAML](images/action-yaml-composite.png)
 
 What each image shows:
 
