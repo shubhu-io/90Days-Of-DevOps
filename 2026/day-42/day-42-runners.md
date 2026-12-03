@@ -319,12 +319,12 @@ All images below come from real runs in
 The self-hosted runner was a Linux container registered as `local-linux-runner`
 with the custom label `my-linux-runner`.
 
-![Self-hosted runner online and idle](screenshots/runners-idle-green.png)
-![Multi-OS parallel jobs](screenshots/actions-multi-os-parallel.png)
-![Self-hosted job green](screenshots/actions-selfhosted-green.png)
-![Hostname and marker logs](screenshots/logs-hostname-marker.png)
-![Marker file on the runner](screenshots/vm-marker-file.png)
-![Pre-installed tool versions](screenshots/logs-tool-versions.png)
+![Self-hosted runner online and idle](images/runners-idle-green.png)
+![Multi-OS parallel jobs](images/actions-multi-os-parallel.png)
+![Self-hosted job green](images/actions-selfhosted-green.png)
+![Hostname and marker logs](images/logs-hostname-marker.png)
+![Marker file on the runner](images/vm-marker-file.png)
+![Pre-installed tool versions](images/logs-tool-versions.png)
 
 What each image shows:
 
