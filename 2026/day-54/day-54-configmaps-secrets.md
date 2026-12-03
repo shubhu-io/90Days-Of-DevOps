@@ -121,7 +121,7 @@ metadata:
 
 `describe` prints the values in the clear, and `APP_PORT` is a **string** (`"8080"`) even though it looks numeric — ConfigMap data is always string-to-string. This is exactly why ConfigMaps must never hold credentials.
 
-![describing the app-config ConfigMap with its three keys](screenshots/01-app-config.png)
+![describing the app-config ConfigMap with its three keys](images/01-app-config.png)
 
 **Verify:** all three key-value pairs were visible, as plaintext, in both `describe` and `-o yaml`.
 
@@ -183,7 +183,7 @@ metadata:
 
 The entire file sits under `data.default.conf` — one ConfigMap key can hold a whole config file, newlines included.
 
-![nginx-config ConfigMap holding default.conf as a single key](screenshots/02-nginx-config.png)
+![nginx-config ConfigMap holding default.conf as a single key](images/02-nginx-config.png)
 
 **Verify:** `-o yaml` showed the full `default.conf` contents under the `default.conf` key.
 
@@ -223,7 +223,7 @@ APP_PORT=8080
 APP_ENV=production
 ```
 
-![envFrom injecting every ConfigMap key into the pod environment](screenshots/03-env-pod-logs.png)
+![envFrom injecting every ConfigMap key into the pod environment](images/03-env-pod-logs.png)
 
 **Pod 2 — the config file mounted into nginx** with a volume (`nginx-config-pod.yaml`):
 
@@ -269,7 +269,7 @@ healthy
 
 The mounted key appears as `/etc/nginx/conf.d/default.conf`, and nginx serves `healthy` from the new `/health` route — proof the mounted file, not an image-baked config, is in use. `nginx:1.25` already contains `curl` at `/usr/bin/curl`, so the in-pod test works without installing anything.
 
-![Mounted nginx config serving the /health endpoint](screenshots/04-health-endpoint.png)
+![Mounted nginx config serving the /health endpoint](images/04-health-endpoint.png)
 
 **Verify:** the env Pod logged all three `APP_*` variables, and `curl` inside the nginx Pod returned `healthy`.
 
@@ -309,7 +309,7 @@ The stored value `czNjdXJlUEBzc3cwcmQ=` decodes back to `s3cureP@ssw0rd`, and re
 
 base64 is **encoding**: anyone who can read the Secret can decode it in one command. The real protections are RBAC (who may `get` Secrets), tmpfs on the node (so it is not written to disk), and optional encryption-at-rest in etcd. For production, enable a KMS provider and never commit Secret manifests with real values.
 
-![Secret data in base64 and decoding DB_PASSWORD back to plaintext](screenshots/05-secret-decode.png)
+![Secret data in base64 and decoding DB_PASSWORD back to plaintext](images/05-secret-decode.png)
 
 **Verify:** the password decoded back to `s3cureP@ssw0rd` and `echo -n ... | base64` reproduced the stored value.
 
@@ -445,7 +445,7 @@ APP_ENV=production
 
 The ConfigMap says `staging`; the Pod still says `production`. Environment variables are set once when the container starts — picking up a change requires recreating the Pod (or `kubectl rollout restart deployment/...`).
 
-![Mounted ConfigMap values changing from hello to world without a restart](screenshots/06-live-update.png)
+![Mounted ConfigMap values changing from hello to world without a restart](images/06-live-update.png)
 
 **Verify:** the volume-mounted value changed to `world` without a restart, while the env-var consumer stayed on the old value.
 
@@ -557,7 +557,7 @@ kubectl get secrets
 
 ## Screenshots
 
-All screenshots are embedded above, directly under the task they prove. Files live in `screenshots/`:
+All screenshots are embedded above, directly under the task they prove. Files live in `images/`:
 
 - `01-app-config.png` — Task 1: `describe` showing the three plaintext keys
 - `02-nginx-config.png` — Task 2: `default.conf` stored as one ConfigMap key
