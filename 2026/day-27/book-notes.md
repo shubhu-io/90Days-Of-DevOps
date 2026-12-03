@@ -1,0 +1,237 @@
+## Day 27 — GitHub Profile Makeover: Build Your Developer Identity
+
+**Task**
+
+- Task 1 — Audit Your Current GitHub Profile: view as a stranger; check photo, bio, pins, descriptions, recruiter clarity
+- Task 2 — Create Your Profile README: special repo named exactly `username/username` with intro, current work, skills, key repos, contact; keep it clean (15–20 lines)
+- Task 3 — Organize Your Repositories: `90-days-of-devops`, `shell-scripts`, `python-scripts`, `devops-notes` — each with a hyphenated name, one-line description, README, `.gitignore`
+- Task 4 — Pin Your Best Repos: choose 6 representative pins, each with a description + README
+- Task 5 — Clean Up: delete/archive dead repos, rename unclear names, scan for leaked secrets (`.env`, keys, passwords) including history
+- Task 6 — Before & After: `before` + `after` screenshots in notes + 3 improvements with why
+
+![Current public profile — signed-out stranger view](images/01-profile-before.png)
+
+*Figure 27.1 — Current public profile — signed-out stranger view*
+
+### Solution
+
+#### Task 1: Audit Your Current GitHub Profile
+
+Hiring managers and OSS maintainers triage a GitHub profile in about 30 seconds. The audit below uses the signed-out view, so it shows what a stranger sees rather than the personalised owner view.
+
+| Check | Actual finding | Verdict |
+|-------|----------------|---------|
+| Profile picture | Professional headshot is present | Pass |
+| Bio | “Software Developer exploring Full Stack, Cloud, DevOps & AI \| Building. Learning. Shipping.” | Pass |
+| Pinned repos | 4 pins, not 6; one pin is a fork (`90Days-Of-DevOps`) | Needs work |
+| Descriptions | 30 of 92 repos have no description; 28 of those are originals | Needs work |
+| Topics | 90 of 92 repos have no topics | Needs work |
+| Profile README | Exists, but is 904 lines / 41,695 characters / 73 shields / 1,202 HTML tags | Too long |
+| Recruiter clarity | Strong hero, role targets, contact links; weakened by a 9,064 px README and a pinned fork | Mixed |
+
+Audit commands:
+
+Observed totals:
+
+`gh api user` reports 87 public repos while `user/repos` returns 88 public entries. The one-repo difference is not material to the audit; use the repo-level list for cleanup counts because it includes the per-repo metadata.
+
+Among the 28 original repos without a description are all 18 `devops-*` repos, `python_projects_300`, `MERN-stack-project`, `Store-Rating-App`, `microservices-kubernetes-project`, `Shubham-Mane`, `shubhu-io`, `To-do-app-`, `Leetcode`, and `github-practises-cloud` — plus one private repo whose name is omitted from this public write-up.
+
+#### Task 2: Profile README — Already Exists, Needs Trimming
+
+The special profile repo already exists, so **do not run `gh repo create` again**.
+
+Actual state of `shubhu-io/shubhu-io`:
+
+| Field | Value |
+|-------|-------|
+| Visibility | Public |
+| Default branch | `main` |
+| Files | `.github/workflows`, `assets`, `README.md` |
+| Description | Empty |
+| Topics | None |
+| README size | 904 lines, 41,695 characters |
+| Visual weight | 73 shields, 1,202 HTML tags |
+| Rendered height | About 9,064 px at 1920 px wide |
+
+The README has a strong visual identity: header SVG, typing SVG, portfolio/LinkedIn/email/GitHub/Credly badges, a terminal mock, target-role chips, and skill sections. The problem is length. It violates the task’s 15–20 line guidance and the 4-badge guideline used in this write-up, and a recruiter will not scroll through nine thousand pixels of content.
+
+A trimmed version that keeps the identity but fits the 30-second scan:
+
+| Do | Don't |
+|----|-------|
+| 15–20 lines, what you are doing now | Life-story paragraphs |
+| 3–6 skill keywords tied to repos | 73-badge “Christmas tree” |
+| Links to 3–4 pinned projects | Dead links to empty repos |
+| One contact row | Personal phone/address |
+
+![Current pinned repositories — four pins, including one fork](images/02-pinned-repos-before.png)
+
+*Figure 27.2 — Current pinned repositories — four pins, including one fork*
+
+If the short version is approved, edit it with:
+
+Also fill the empty repo metadata:
+
+These commands are documented for the cleanup pass; they were not executed while improving the notes.
+
+#### Task 3: Organize Your Repositories
+
+The course template lists four repos, but the real account does not match it exactly:
+
+| Intended repo | Actual state | Gap / next action |
+|---------------|--------------|-------------------|
+| `90-days-of-devops` | `90Days-Of-DevOps` — fork, `master`, has a description | Name is camelCase; it is a fork, so pinning it shows “forked from” |
+| `shell-scripts` | Does not exist | 29 `.sh` files are ready in days 7–21 (27 of them in days 16–21) |
+| `python-scripts` | Does not exist | Days 7–15 contain **zero** `.py` files; Python work lives in `devops-python`, `python_projects_300`, `To-do-app-`, and later days |
+| `devops-notes` | `shubhu-io/devops-notes` — public, `main`, description “Devops notes” | Add topics and polish the README |
+
+The important correction: **do not create an empty `python-scripts` repo from days 7–15**. Those days are Linux/Git/shell work in this repository. Python submissions start later (days 31–48 and 87–88), and separate Python repos already exist.
+
+Create the repo that has real material:
+
+Populate it while preserving the day folders (the duplicate `greet.sh` names are why a flat copy is a bad idea):
+
+The 29 scripts include `day-10/code/script.sh`, `day-15/code/net-check.sh`, `day-16/code/hello.sh`, `day-17/code/for_loop.sh`, `day-18/code/disk_check.sh`, `day-19/code/backup.sh`, `day-19/code/log_rotate.sh`, and `day-20/code/scripts/log_analyzer_report.sh`.
+
+README skeleton:
+
+GitHub does not provide a `Shell` gitignore template, so `--gitignore Shell` fails. Create a small `.gitignore` suited to scripts instead:
+
+If a Python repo is created later, use the real source and the Python template:
+
+![Profile README repository — description and topics are empty](images/04-profile-readme-repo.png)
+
+*Figure 27.3 — Profile README repository — description and topics are empty*
+
+Rename the challenge fork only if the URL change is acceptable:
+
+Add topics to the existing notes repo:
+
+#### Task 4: Pin Your Best Repos
+
+Current pins (4 of 6):
+
+| Pin | Type | Why it is there | Issue |
+|-----|------|-----------------|-------|
+| `90Days-Of-DevOps` | Fork | Shows challenge consistency | “Forked from TrainWithShubham/90DaysOfDevOps”; not your original |
+| `secure-3-tier-aws-web-application` | Original | Strongest AWS/Terraform/CI-CD project | None |
+| `ansible-server-configuration` | Original | Configuration management with Ansible | None |
+| `daily-devops-365` | Original | Daily practice and curriculum | None |
+
+A stronger six-pin set, all originals:
+
+1. `secure-3-tier-aws-web-application` — AWS, Terraform, Docker, CI/CD
+2. `ansible-server-configuration` — Ansible, idempotent server config
+3. `daily-devops-365` — consistency and long-running practice
+4. `devops-notes` — documentation and reference discipline
+5. `microservices-kubernetes-project` — Node.js microservices on Docker/Kubernetes
+6. `python_projects_300` — Python breadth and project volume
+
+`90Days-Of-DevOps` can stay pinned if the challenge itself is the strongest signal, but then drop `python_projects_300` and accept that one pin displays as a fork. Prefer six originals when the goal is to show ownership.
+
+Pinning is a web-UI operation: profile → **Customize your pins** → select six → **Save pins**. GitHub’s GraphQL API exposes `pinEnvironment`, `pinIssue`, and `pinIssueComment`, but not a profile-pin mutation.
+
+Verify the current pins:
+
+#### Task 5: Clean Up
+
+Audit findings:
+
+| Finding | Count / examples | Recommended action |
+|---------|------------------|--------------------|
+| Forks | 19 | Archive or delete unused forks; never pin them |
+| Archived | 2 archived repos; one public example is `Countries` (the other is private and not named here) | Review; keep only if links matter |
+| No description | 30 repos; 28 originals | Add one-line descriptions |
+| No topics | 90 repos | Add 2–3 relevant topics per repo |
+| Naming | `To-do-app-`, `github-practises-cloud`, `90Days-Of-DevOps` | Rename to lowercase-hyphen names |
+| Test repo | `my-test-repo` from Day 26 | Delete, or keep private |
+| Duplicate forks | `90-Days-Of-DevOps` and `90Days-Of-DevOps` | Archive one |
+| Private repos | 4 | Names intentionally omitted from this public file |
+
+Suggested descriptions for the highest-value repos:
+
+| Repo | Suggested description | Suggested topics |
+|------|-----------------------|------------------|
+| `devops-ansible` | Ansible automation labs from 90 Days of DevOps | `ansible`, `devops`, `automation` |
+| `devops-docker` | Docker labs and container practice | `docker`, `containers`, `devops` |
+| `devops-kubernetes` | Kubernetes manifests and cluster labs | `kubernetes`, `k8s`, `devops` |
+| `devops-terraform` | Terraform infrastructure-as-code labs | `terraform`, `iac`, `aws` |
+| `devops-jenkins` | Jenkins CI/CD pipeline labs | `jenkins`, `cicd`, `devops` |
+| `devops-python` | Python automation for DevOps tasks | `python`, `devops`, `automation` |
+| `python_projects_300` | 300 self-contained Python projects from beginner to advanced | `python`, `learning`, `projects` |
+| `microservices-kubernetes-project` | Node.js microservices deployed with Docker and Kubernetes | `microservices`, `kubernetes`, `docker` |
+| `Store-Rating-App` | Full-stack store rating platform with React, NestJS, MySQL, TypeORM | `react`, `nestjs`, `mysql` |
+| `Shubham-Mane` | Personal portfolio built with React, TypeScript, Vite, Tailwind | `portfolio`, `react`, `typescript` |
+| `shubhu-io` | Profile README — cloud & DevOps portfolio | `profile-readme`, `devops` |
+
+Bulk-edit example:
+
+Rename examples:
+
+Archive/delete are destructive and were **not** run. `gh repo delete` also needs the `delete_repo` scope:
+
+![Repositories tab — many repos show no description](images/03-repositories-before.png)
+
+*Figure 27.4 — Repositories tab — many repos show no description*
+
+Secret scan (run per cloned repo, not only this one):
+
+If a secret is found: rotate the key first, remove it in a new commit, then scrub history with `git filter-repo` or BFG and coordinate force-pushes. Deletion alone does not revoke a leaked credential.
+
+#### Task 6: Before & After
+
+The current state is captured as the “before” set. There is no “after” set yet because the profile changes above have not been applied.
+
+Before screenshots:
+
+- `images/01-profile-before.png` — public profile top, signed out
+- `images/02-pinned-repos-before.png` — four pins, including a fork
+- `images/03-repositories-before.png` — repositories tab with missing descriptions
+- `images/04-profile-readme-repo.png` — profile README repo with empty description/topics
+
+After screenshots to capture once the cleanup is done:
+
+- `images/05-profile-after.png` — same signed-out profile view
+- `images/06-pinned-repos-after.png` — six curated pins
+- `images/07-repositories-after.png` — descriptions/topics visible
+
+Repeatable capture script:
+
+Three improvements to make, with why:
+
+1. **Shorten the profile README from 904 lines / 73 badges to about 20 lines / 4 badges.** The current page is 9,064 px tall; a short README improves the 30-second recruiter scan and mobile load time while keeping the header and contact links.
+2. **Replace the pinned fork and add two pins to reach six originals.** Pins are the 30-second resume; originals show ownership, while a fork card leads with “forked from”. A six-pin set covering AWS, Ansible, Kubernetes, Python, documentation, and consistency shows range.
+3. **Add descriptions and topics to the 28 original repos that lack them.** Repo cards and search results currently show blank descriptions and no topics; one-line descriptions plus 2–3 topics make the profile scannable and searchable.
+
+### Key Learnings
+
+- Audit the live account before editing; the generic task template did not match the actual profile.
+- `gh api user` plus `gh api "user/repos?per_page=100"` gives a one-shot profile/repo audit for accounts under 100 repos.
+- A profile README can be polished and still be too long: 904 lines is a wall, not a 30-second summary.
+- Pins are a web-UI feature; GraphQL exposes pin mutations for environments/issues/comments, not profile pins.
+- One fork among four pins is a visible ownership gap, especially when the card says “forked from”.
+- The days 7–15 Python assumption is wrong for this repo; copying scripts blindly would create an empty `python-scripts` repo.
+- Private repo names should not be pasted into a public notes file.
+- Headless Edge via Playwright produces repeatable stranger-view screenshots without exposing the logged-in session.
+
+### Troubleshooting / Gotchas
+
+- `gh repo list ... -q` can fail behind the RTK wrapper (`accepts at most 1 arg(s), received 2`); use `gh api ... --jq` instead.
+- Piping `gh` JSON into Python on Windows can include a UTF-8 BOM; decode with `utf-8-sig`.
+- Headless Edge logs renderer/sync errors but still writes the screenshot; check the output file.
+- Do not screenshot the entire profile README element: it is over 9,000 px tall. Capture the profile viewport and the `.js-pinned-items-reorder-container` element separately.
+- Profile pins cannot be changed through the REST or GraphQL API; use **Customize your pins** in the browser.
+- `gh repo edit --add-topic` accepts repeated flags, not a comma-separated `--topics` list.
+- `gh repo create --gitignore Shell` fails: GitHub’s template list has `Python` and `Node` but no `Shell`; add a custom `.gitignore` after creation.
+- `gh repo delete` fails without the `delete_repo` scope; run `gh auth refresh -s delete_repo` first. Archive does not need that scope.
+- Renaming a repo changes its URL; update every local remote and CI checkout URL afterward.
+- `python-scripts` created from days 7–15 would be empty; define its scope from days 31+, 87–88, or the existing Python repos.
+
+**Code for this day:** none — notes, planning or terminal-only practice.
+
+
+---
+
+
+<a id="day-28-revision-day-everything-from-day-1-to-day-27"></a>
