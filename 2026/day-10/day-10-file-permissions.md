@@ -44,13 +44,13 @@ vim script.sh
 #   press  Esc        -> back to normal mode
 #   type  :wq  Enter  -> write and quit
 ```
-![`touch` + `cat > notes.txt` + `vim script.sh` + `ls -l` verify](screenshots/create-files-ls-before.png)
+![`touch` + `cat > notes.txt` + `vim script.sh` + `ls -l` verify](images/create-files-ls-before.png)
 Contents of `script.sh` (typed inside vim):
 ```bash
 #!/bin/bash
 echo "Hello DevOps"
 ```
-![`vim script.sh` - typing shebang + echo in vim](screenshots/vim-script-creation.png)
+![`vim script.sh` - typing shebang + echo in vim](images/vim-script-creation.png)
 The shebang line is added on purpose: without it, `./script.sh` depends on the caller's `PATH` finding `bash`. With it, the kernel knows which interpreter to use.
 
 Non-interactive equivalents (same result, useful in scripts/CI):
@@ -88,7 +88,7 @@ vim -R notes.txt
 
 head -n 5 /etc/passwd      # first 5 lines
 ```
-![`cat notes.txt` + `cat -n` + `vim -R` + `head -n 5 /etc/passwd`](screenshots/read-files-cat-head.png)
+![`cat notes.txt` + `cat -n` + `vim -R` + `head -n 5 /etc/passwd`](images/read-files-cat-head.png)
 
 ```bash
 tail -n 5 /etc/passwd      # last 5 lines
@@ -102,7 +102,7 @@ Live-follow variant (nice for a screenshot):
 ```bash
 tail -n 5 -f /var/log/auth.log     # Ctrl+C to exit
 ```
-![`tail -n 5` + `wc -l` + `head/tail -n 1` + `tail -f auth.log`](screenshots/read-files-tail-passwd.png)
+![`tail -n 5` + `wc -l` + `head/tail -n 1` + `tail -f auth.log`](images/read-files-tail-passwd.png)
 
 ### Task 3 - Understand the current permissions
 **Why:** Read `ls -l` output right-to-left in the bits: owner, group, others.
@@ -146,7 +146,7 @@ chmod a-w devops.txt
 ls -l devops.txt                 # -r--r--r--  (644 -> 444)
 chmod u+w devops.txt             # how to undo it later
 ```
-![`chmod +x script.sh` + `./script.sh` -> Hello DevOps + `u+x/g+x/o-x/a+r/a-w`](screenshots/chmod-executable-script-output.png)
+![`chmod +x script.sh` + `./script.sh` -> Hello DevOps + `u+x/g+x/o-x/a+r/a-w`](images/chmod-executable-script-output.png)
 > **Lab note:** the screenshot shows `la -l` (typed 3x) instead of `ls -l`. On Ubuntu `la` is an alias for `ls -A`, so the output is still a valid `ls` listing — the canonical command is `ls -l`. Also note `chmod o-x` leaves `script.sh` at `754` (`-rwxr-xr--`), not `755`; Task 6 restores the final `755`.
 
 ```bash
@@ -159,7 +159,7 @@ mkdir -p project
 chmod 755 project
 ls -ld project                   # drwxr-xr-x
 ```
-![`chmod 640 notes.txt` + `mkdir project` + `chmod 755` + `umask`](screenshots/chmod-640-project-755.png)
+![`chmod 640 notes.txt` + `mkdir project` + `chmod 755` + `umask`](images/chmod-640-project-755.png)
 Before/after table for the write-up:
 
 | File | Before | Command | After |
@@ -226,7 +226,7 @@ chmod -x script.sh && ./script.sh
 # bash: ./script.sh: Permission denied
 chmod +x script.sh && ./script.sh      # Hello DevOps
 ```
-![`echo >> devops.txt` + `./notes.txt: Permission denied` + `bash notes.txt` + `chmod -x` retest](screenshots/permission-denied-tests.png)
+![`echo >> devops.txt` + `./notes.txt: Permission denied` + `bash notes.txt` + `chmod -x` retest](images/permission-denied-tests.png)
 
 ```bash
 # 5. directory permission failures (the ones that actually bite in DevOps)
@@ -244,7 +244,7 @@ rm -f extra shared-file.txt
 chmod u+w devops.txt           # make sure devops.txt survived the read-only test
 ls -l devops.txt               # must still exist (0 bytes)
 ```
-![`sudo -u nobody ls` denied + `cd` into 600 dir denied + cleanup + final `ls -l`](screenshots/final-state-ls.png)
+![`sudo -u nobody ls` denied + `cd` into 600 dir denied + cleanup + final `ls -l`](images/final-state-ls.png)
 > **Lab note (honest mistake, kept as evidence):** this run typed `rm -f devops.txt extra shared-file.txt`, deleting the lab file — so `final-state-ls.png` shows `chmod: cannot access 'devops.txt': No such file` and `ls: cannot access 'devops.txt'`. The fix (already applied to this repo) is `touch devops.txt && chmod 444 devops.txt`. Never `rm` a file you then `chmod`; the sequence above is the corrected one.
 Error-message cheat sheet for the write-up:
 
@@ -344,7 +344,7 @@ chmod a-w devops.txt && echo x >> devops.txt ; python3 -c "open('devops.txt','a'
 
 ## Screenshots
 
-All proofs live inline in Tasks 1-6 above. Index of files in `screenshots/`:
+All proofs live inline in Tasks 1-6 above. Index of files in `images/`:
 
 | File | Proves |
 |------|--------|
