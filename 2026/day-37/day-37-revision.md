@@ -51,7 +51,7 @@ Honest first pass (change any mark before submitting — the value is in the hon
 
 Weak spots to redo today: **named volumes / bind mounts** (#7, #8) and **Compose environment variables / `.env`** (#11). Both redos are fully worked below.
 
-![self-assessment checklist](screenshots/01-checklist.png)
+![self-assessment checklist](images/01-checklist.png)
 
 **WHY it matters for DevOps:** senior engineers schedule revision deliberately. A 60-minute consolidation pass converts tutorial-following into durable, interview-ready skill.
 
@@ -73,7 +73,7 @@ Weak spots to redo today: **named volumes / bind mounts** (#7, #8) and **Compose
 
 8. **Docker disk usage** — `docker system df` summarizes images, containers, volumes, and build cache with a reclaimable column; `docker system df -v` breaks it down per object. Reclaim with `docker system prune` (safe-ish) or `prune -a --volumes` (destructive).
 
-![docker system df](screenshots/05-system-df.png)
+![docker system df](images/05-system-df.png)
 
 Concept linkage table:
 
@@ -104,7 +104,7 @@ docker system df                                 # what Docker is eating
 
 Verify the sheet against the CLI as you read it: `docker <cmd> --help` for any flag you don't trust. Fix the sheet, not your memory.
 
-![enriched cheat sheet](screenshots/06-cheatsheet.png)
+![enriched cheat sheet](images/06-cheatsheet.png)
 
 ### Interview Rapid-Fire (say each in under 60 seconds)
 
@@ -178,9 +178,9 @@ docker rm -f redo-bind
 
 What clicked: named volume = Docker-managed storage outliving containers (databases); bind mount = exact host path mapping, ideal for dev because host edits appear live. `:ro` makes the mount read-only inside the container — good hygiene for served content.
 
-![named volume persistence](screenshots/02-redo-volume.png)
+![named volume persistence](images/02-redo-volume.png)
 
-![bind mount live edit](screenshots/03-redo-bind.png)
+![bind mount live edit](images/03-redo-bind.png)
 
 ### Redo 2: Compose Env Vars and `.env` (Weak Spot #11)
 
@@ -234,7 +234,7 @@ Notes that stuck:
 
 **WHY these redos matter:** volumes/mounts and env handling are the two areas where "shaky" becomes a production incident (lost data, leaked secrets). Redoing them under no tutorial pressure is the fix.
 
-![compose env substitution](screenshots/04-redo-compose-env.png)
+![compose env substitution](images/04-redo-compose-env.png)
 
 ## Commands Used
 
@@ -306,7 +306,7 @@ docker volume ls
 
 ## Screenshots
 
-Screenshots are embedded in the task sections above and saved in `2026/day-37/screenshots/`:
+Screenshots are embedded in the task sections above and saved in `2026/day-37/images/`:
 
 | File | Shows | Embedded in |
 |---|---|---|
