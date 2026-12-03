@@ -54,9 +54,9 @@ Fruit: orange
 Fruit: grapes
 ```
 
-![Writing for_loop.sh in nano - the fruits array and the for loop](screenshots/01-for-loop-nano.png)
+![Writing for_loop.sh in nano - the fruits array and the for loop](images/01-for-loop-nano.png)
 
-![./for_loop.sh printing all five fruits](screenshots/02-for-loop-run.png)
+![./for_loop.sh printing all five fruits](images/02-for-loop-run.png)
 
 ```bash
 cat count.sh
@@ -75,9 +75,9 @@ done
 
 Expected output (example — your values will differ): numbers `1` through `10`, one per line.
 
-![Writing count.sh in nano - brace expansion 1..10](screenshots/03-count-nano.png)
+![Writing count.sh in nano - brace expansion 1..10](images/03-count-nano.png)
 
-![./count.sh printing 1 through 10](screenshots/04-count-run.png)
+![./count.sh printing 1 through 10](images/04-count-run.png)
 
 Concept table — the three for-loop forms you will actually use:
 
@@ -127,9 +127,9 @@ Non-interactive test (for CI / screenshots):
 printf '3\n' | ./countdown.sh
 ```
 
-![Writing countdown.sh in nano - read, while test and decrement](screenshots/05-countdown-nano.png)
+![Writing countdown.sh in nano - read, while test and decrement](images/05-countdown-nano.png)
 
-![./countdown.sh with input 3 printing 3, 2, 1, Done!](screenshots/06-countdown-run.png)
+![./countdown.sh with input 3 printing 3, 2, 1, Done!](images/06-countdown-run.png)
 
 Concept table — loop control:
 
@@ -173,7 +173,7 @@ $ ./greet.sh
 Usage: ./greet.sh <name>     # exit status 1
 ```
 
-![Writing greet.sh in nano - the $# check and usage line](screenshots/07-greet-nano.png)
+![Writing greet.sh in nano - the $# check and usage line](images/07-greet-nano.png)
 
 ```bash
 cat args_demo.sh
@@ -198,9 +198,9 @@ Total arguments: 3
 All arguments: one two three
 ```
 
-![Writing args_demo.sh in nano - $0, $# and $@](screenshots/08-args-demo-nano.png)
+![Writing args_demo.sh in nano - $0, $# and $@](images/08-args-demo-nano.png)
 
-![./greet.sh with and without an argument, then ./args_demo.sh one two three](screenshots/09-greet-args-run.png)
+![./greet.sh with and without an argument, then ./args_demo.sh one two three](images/09-greet-args-run.png)
 
 Concept table — positional parameters:
 
@@ -257,7 +257,7 @@ curl: already installed, skipping.
 wget: already installed, skipping.
 ```
 
-![sudo ./install_packages.sh - status line per package](screenshots/10-install-packages-run.png)
+![sudo ./install_packages.sh - status line per package](images/10-install-packages-run.png)
 
 Concept table — package checks:
 
@@ -308,9 +308,9 @@ Done. Contents:
 Hello from safe_script
 ```
 
-![Writing safe_script.sh in nano - set -e and || fallbacks](screenshots/11-safe-script-nano.png)
+![Writing safe_script.sh in nano - set -e and || fallbacks](images/11-safe-script-nano.png)
 
-![./safe_script.sh run, then cat /tmp/devops-test/file.txt](screenshots/12-safe-script-run.png)
+![./safe_script.sh run, then cat /tmp/devops-test/file.txt](images/12-safe-script-run.png)
 
 Concept table — error handling primitives:
 
@@ -400,15 +400,15 @@ for f in for_loop.sh count.sh countdown.sh greet.sh args_demo.sh install_package
 
 | # | File | Shows |
 |---|------|-------|
-| 01 | `screenshots/01-for-loop-nano.png` | `for_loop.sh` being written in nano - fruits array + for loop |
-| 02 | `screenshots/02-for-loop-run.png` | setup, `chmod +x for_loop.sh` then `./for_loop.sh` -> all 5 fruits |
-| 03 | `screenshots/03-count-nano.png` | `count.sh` being written - brace expansion `{1..10}` |
-| 04 | `screenshots/04-count-run.png` | `./count.sh` printing `1` through `10` |
-| 05 | `screenshots/05-countdown-nano.png` | `countdown.sh` being written - read, while test, decrement |
-| 06 | `screenshots/06-countdown-run.png` | `./countdown.sh` with input `3` -> `3 2 1 Done!` |
-| 07 | `screenshots/07-greet-nano.png` | `greet.sh` being written - the `$#` check and usage line |
-| 08 | `screenshots/08-args-demo-nano.png` | `args_demo.sh` being written - `$0`, `$#`, `$@` |
-| 09 | `screenshots/09-greet-args-run.png` | `./greet.sh` with and without an argument, then `./args_demo.sh one two three` |
-| 10 | `screenshots/10-install-packages-run.png` | `sudo ./install_packages.sh` -> one status line per package |
-| 11 | `screenshots/11-safe-script-nano.png` | `safe_script.sh` being written - `set -e` and `\|\|` fallbacks |
-| 12 | `screenshots/12-safe-script-run.png` | `./safe_script.sh` run, then `cat /tmp/devops-test/file.txt` |
+| 01 | `images/01-for-loop-nano.png` | `for_loop.sh` being written in nano - fruits array + for loop |
+| 02 | `images/02-for-loop-run.png` | setup, `chmod +x for_loop.sh` then `./for_loop.sh` -> all 5 fruits |
+| 03 | `images/03-count-nano.png` | `count.sh` being written - brace expansion `{1..10}` |
+| 04 | `images/04-count-run.png` | `./count.sh` printing `1` through `10` |
+| 05 | `images/05-countdown-nano.png` | `countdown.sh` being written - read, while test, decrement |
+| 06 | `images/06-countdown-run.png` | `./countdown.sh` with input `3` -> `3 2 1 Done!` |
+| 07 | `images/07-greet-nano.png` | `greet.sh` being written - the `$#` check and usage line |
+| 08 | `images/08-args-demo-nano.png` | `args_demo.sh` being written - `$0`, `$#`, `$@` |
+| 09 | `images/09-greet-args-run.png` | `./greet.sh` with and without an argument, then `./args_demo.sh one two three` |
+| 10 | `images/10-install-packages-run.png` | `sudo ./install_packages.sh` -> one status line per package |
+| 11 | `images/11-safe-script-nano.png` | `safe_script.sh` being written - `set -e` and `\|\|` fallbacks |
+| 12 | `images/12-safe-script-run.png` | `./safe_script.sh` run, then `cat /tmp/devops-test/file.txt` |
