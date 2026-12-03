@@ -494,15 +494,15 @@ helm list -a
 
 ## Screenshots
 
-All 7 screenshots are embedded below; the files live in `screenshots/`.
+All 7 screenshots are embedded below; the files live in `images/`.
 
-![helm version and helm env output](screenshots/01-helm-version.png)
-![helm repo add/update and helm search repo nginx](screenshots/02-search.png)
-![helm install my-nginx plus kubectl get all](screenshots/03-install.png)
-![helm get values my-nginx-file and kubectl get deployment/svc (3 replicas, NodePort 30080)](screenshots/04-values.png)
-![helm upgrade my-nginx to 5 replicas, history, rollback to revision 1](screenshots/05-history.png)
-![helm create my-app, lint, template, and 3 -> 5 replicas](screenshots/06-myapp.png)
-![helm uninstall of all releases and empty helm list](screenshots/07-cleanup.png)
+![helm version and helm env output](images/01-helm-version.png)
+![helm repo add/update and helm search repo nginx](images/02-search.png)
+![helm install my-nginx plus kubectl get all](images/03-install.png)
+![helm get values my-nginx-file and kubectl get deployment/svc (3 replicas, NodePort 30080)](images/04-values.png)
+![helm upgrade my-nginx to 5 replicas, history, rollback to revision 1](images/05-history.png)
+![helm create my-app, lint, template, and 3 -> 5 replicas](images/06-myapp.png)
+![helm uninstall of all releases and empty helm list](images/07-cleanup.png)
 
 What each image shows:
 
