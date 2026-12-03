@@ -16,7 +16,7 @@
 | Web root | `/var/www/html` (Ubuntu) / `/usr/share/nginx/html` (Amazon Linux 2023) |
 | Page file | `index.nginx-debian.html` (Ubuntu default) |
 | Deployed by | Shubham Mane |
-| Screenshots | `screenshots/` me EC2 launch, SSH, Nginx install aur logs ke proofs hain (zyadatar Amazon Linux 2023 run se) |
+| Screenshots | `images/` me EC2 launch, SSH, Nginx install aur logs ke proofs hain (zyadatar Amazon Linux 2023 run se) |
 
 ## Solution (detailed)
 
@@ -29,16 +29,16 @@ Connected securely to my Ubuntu EC2 instance using SSH.
 
 PEM Downloads folder me thi, isliye pehle `cd ~/Downloads` karna pada - warna SCP/SSH `No such file` deta hai.
 
-![ec2-launch-instance](screenshots/ec2-launch-instance.png)
-![ec2-ami-selection](screenshots/ec2-ami-selection.png)
-![ec2-instance-type](screenshots/ec2-instance-type.png)
-![ec2-security-group](screenshots/ec2-security-group.png)
-![ec2-instances-list-1](screenshots/ec2-instances-list-1.png)
-![ec2-instances-list-2](screenshots/ec2-instances-list-2.png)
-![ssh-connection](screenshots/ssh-connection.png)
-![ssh-hostkey-prompt](screenshots/ssh-hostkey-prompt.png)
-![ssh-hostkey-dialog](screenshots/ssh-hostkey-dialog.png)
-![ssh-verify-os](screenshots/ssh-verify-os.png)
+![ec2-launch-instance](images/ec2-launch-instance.png)
+![ec2-ami-selection](images/ec2-ami-selection.png)
+![ec2-instance-type](images/ec2-instance-type.png)
+![ec2-security-group](images/ec2-security-group.png)
+![ec2-instances-list-1](images/ec2-instances-list-1.png)
+![ec2-instances-list-2](images/ec2-instances-list-2.png)
+![ssh-connection](images/ssh-connection.png)
+![ssh-hostkey-prompt](images/ssh-hostkey-prompt.png)
+![ssh-hostkey-dialog](images/ssh-hostkey-dialog.png)
+![ssh-verify-os](images/ssh-verify-os.png)
 
 ### Step 2 - Update packages
 ```bash
@@ -47,7 +47,7 @@ sudo apt update -y
 Updated package information from Ubuntu repositories.
 > Amazon Linux par: `sudo dnf update -y`
 
-![dnf-update](screenshots/dnf-update.png)
+![dnf-update](images/dnf-update.png)
 
 ### Step 3 - Install Nginx
 ```bash
@@ -56,7 +56,7 @@ sudo apt install nginx -y
 Installed the Nginx web server.
 > Amazon Linux par: `sudo dnf install -y nginx && sudo systemctl enable --now nginx`
 
-![nginx-install](screenshots/nginx-install.png)
+![nginx-install](images/nginx-install.png)
 
 ### Step 4 - Verify Nginx is running
 ```bash
@@ -116,9 +116,9 @@ sudo journalctl -u nginx -n 20
 Viewed the latest 20 Nginx log entries (systemd journal se).
 > Note: native package install par logs do jagah milte hain - `journalctl -u nginx` (service log) aur `/var/log/nginx/access.log` + `error.log` (request log). Docker wale nginx me `sudo docker logs nginx-web`.
 
-![nginx-log-commands](screenshots/nginx-log-commands.png)
-![nginx-log-collection](screenshots/nginx-log-collection.png)
-![nginx-access-log](screenshots/nginx-access-log.png)
+![nginx-log-commands](images/nginx-log-commands.png)
+![nginx-log-collection](images/nginx-log-collection.png)
+![nginx-access-log](images/nginx-access-log.png)
 
 ### Step 9 - Save logs to file
 ```bash
@@ -204,8 +204,8 @@ sudo docker ps
 curl -s http://localhost | grep -i "Cloud Deployment"
 ```
 
-![docker-nginx](screenshots/docker-nginx.png)
-![nginx-webpage](screenshots/nginx-webpage.png)
+![docker-nginx](images/docker-nginx.png)
+![nginx-webpage](images/nginx-webpage.png)
 
 ## Commands Used
 
@@ -250,7 +250,7 @@ $ ls -l ~/nginx-logs.txt
 Browser native phase me: `http://<public-ip>` -> "Shubham Mane" wali page.
 Browser Docker phase me: `http://<public-ip>` -> "Day 08/90 - Cloud Deployment / Nginx Running in Docker" wali page.
 
-Deliverables in this folder: `day-08-cloud-deployment.md` (this file), `nginx-logs.txt`, `screenshots/`.
+Deliverables in this folder: `day-08-cloud-deployment.md` (this file), `nginx-logs.txt`, `images/`.
 
 ## Challenges Faced
 
