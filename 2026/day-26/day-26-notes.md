@@ -54,7 +54,7 @@ github.com
 # (token redacted; re-run `gh auth status` to see your exact scopes)
 ```
 
-![gh version, login, and auth status](screenshots/01-gh-version-auth-status.png)
+![gh version, login, and auth status](images/01-gh-version-auth-status.png)
 
 Answers — supported authentication methods:
 
@@ -115,9 +115,9 @@ shubhu-io/my-test-repo
 # (your star/fork counts and timestamps will differ)
 ```
 
-![Create a repository with gh](screenshots/02-gh-repo-create.png)
-![View and list repositories with gh](screenshots/03-gh-repo-view-list.png)
-![my-test-repo on GitHub](screenshots/13-github-repo-page.png)
+![Create a repository with gh](images/02-gh-repo-create.png)
+![View and list repositories with gh](images/03-gh-repo-view-list.png)
+![my-test-repo on GitHub](images/13-github-repo-page.png)
 
 | Flag | Effect |
 |------|--------|
@@ -188,9 +188,9 @@ Showing 1 of 1 open issue in shubhu-io/devops-notes
 # (timestamps will differ; if the issue is already closed, reopen it first)
 ```
 
-![Create and list issues with gh](screenshots/04-gh-issue-create-list.png)
-![Issue #1 on GitHub](screenshots/14-github-issue-page.png)
-![View issue comments and open in the browser](screenshots/05-gh-issue-view-comments.png)
+![Create and list issues with gh](images/04-gh-issue-create-list.png)
+![Issue #1 on GitHub](images/14-github-issue-page.png)
+![View issue comments and open in the browser](images/05-gh-issue-view-comments.png)
 
 The captures include two real errors: `gh issue create` before `devops-notes` existed (fixed by creating the repo first) and `view 3` / `comment 2` when only #1 exists (issue numbers are per repo).
 
@@ -260,7 +260,7 @@ cd ..
 gh repo delete shubhu-io/my-test-repo --yes   # Task 2 step 6, after the merge
 ```
 
-![Close the issue, then branch, commit, and push](screenshots/06-gh-issue-close-branch-push.png)
+![Close the issue, then branch, commit, and push](images/06-gh-issue-close-branch-push.png)
 
 Expected output after recreating the branch from `main` (the first attempt failed with the unrelated-history error covered below):
 
@@ -274,7 +274,7 @@ Creating pull request for feature-gh-notes into main in shubhu-io/my-test-repo
 
 If `gh pr create` says "No commits between main and feature-gh-notes" or the compare page shows no common ancestor, the branch was created from the wrong folder. Recreate it from `main` (this deletes only the throwaway branch):
 
-![PR create fails when the branch has no common history with main](screenshots/07-gh-pr-create-error.png)
+![PR create fails when the branch has no common history with main](images/07-gh-pr-create-error.png)
 
 ```bash
 # from the folder containing the clone; if missing: gh repo clone shubhu-io/my-test-repo && cd my-test-repo
@@ -347,9 +347,9 @@ Code Scanning	active	1208059
 # (run ids and timings change; copy a fresh id from `gh run list`)
 ```
 
-![List and inspect workflow runs](screenshots/08-gh-run-list-view.png)
-![List and view workflows](screenshots/09-gh-workflow-list-view.png)
-![Show a workflow's YAML](screenshots/10-gh-workflow-yaml.png)
+![List and inspect workflow runs](images/08-gh-run-list-view.png)
+![List and view workflows](images/09-gh-workflow-list-view.png)
+![Show a workflow's YAML](images/10-gh-workflow-yaml.png)
 
 Answer — CI/CD uses:
 
@@ -377,8 +377,8 @@ gh search repos "org:kubernetes stars:>1000" --limit 5
 gh browse "$REPO"                                          # open in browser (like --web)
 ```
 
-![gh api and gist](screenshots/11-gh-api-gist.png)
-![gh release and alias](screenshots/12-gh-release-alias.png)
+![gh api and gist](images/11-gh-api-gist.png)
+![gh release and alias](images/12-gh-release-alias.png)
 
 | Trick | DevOps use |
 |-------|------------|
@@ -511,7 +511,7 @@ gh browse "$REPO"
 
 ## Screenshots
 
-All screenshots are from the real `shubhu-io` session and are embedded in the task sections above. Files live in `screenshots/`:
+All screenshots are from the real `shubhu-io` session and are embedded in the task sections above. Files live in `images/`:
 
 | File | Captured step |
 |------|---------------|
