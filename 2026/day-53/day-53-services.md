@@ -121,7 +121,7 @@ web-app-fb95cd5b7-hz79z   1/1     Running   0          2m3s   10.244.0.2   devop
 web-app-fb95cd5b7-qcg4g   1/1     Running   0          2m3s   10.244.0.4   devops-cluster-control-plane   <none>           <none>
 ```
 
-![Three web-app pods and their per-pod IPs](screenshots/01-pods-wide.png)
+![Three web-app pods and their per-pod IPs](images/01-pods-wide.png)
 
 Delete any one of these Pods and its replacement comes back with a different IP — the Deployment hash (`fb95cd5b7`) stays, the Pod suffix and IP do not. Those addresses are exactly what a client must never hardcode.
 
@@ -183,7 +183,7 @@ Internal Traffic Policy:  Cluster
 Events:                   <none>
 ```
 
-![kubectl get services listing ClusterIP, NodePort and LoadBalancer types](screenshots/02-services.png)
+![kubectl get services listing ClusterIP, NodePort and LoadBalancer types](images/02-services.png)
 
 The **Endpoints** object is the bridge between the Service and the Pods: the Service selector is resolved into the list of Pod IPs, and kube-proxy load-balances across exactly those. Empty endpoints = the Service matches nothing (usually a label typo).
 
@@ -212,7 +212,7 @@ Actual output:
 pod "test-client" deleted from default namespace
 ```
 
-![wget against the ClusterIP from a busybox pod](screenshots/03-clusterip-wget.png)
+![wget against the ClusterIP from a busybox pod](images/03-clusterip-wget.png)
 
 **Verify:** the Service responded with the nginx welcome page. Both requests hit `10.96.207.25:80` and were forwarded to a Ready Pod — never to the Pod IP directly.
 
@@ -237,7 +237,7 @@ Address: 10.96.207.25
 pod "dns-test" deleted from default namespace
 ```
 
-![nslookup resolving the Service name to its ClusterIP](screenshots/04-dns-nslookup.png)
+![nslookup resolving the Service name to its ClusterIP](images/04-dns-nslookup.png)
 
 `10.96.0.10` is the CoreDNS Service (`kube-dns`), and the answer `10.96.207.25` is exactly the CLUSTER-IP from `kubectl get services`.
 
@@ -293,7 +293,7 @@ devops-cluster-control-plane   Ready    control-plane   96s    v1.34.0   172.19.
 <style>
 ```
 
-![Reaching nginx through the node port with curl](screenshots/05-nodeport-browser.png)
+![Reaching nginx through the node port with curl](images/05-nodeport-browser.png)
 
 On kind, `localhost:30080` only works because `kind-config.yaml` publishes `hostPort 30080 -> containerPort 30080` on the node container. Without that mapping the port exists only **inside** the kind node, and `curl localhost:30080` from the host fails even though the Service is healthy. (Day 50's plain `kind create cluster` had no mapping, which is why the cluster was recreated for today's task.)
 
@@ -371,7 +371,7 @@ web-app-nodeport       10.244.0.2:80,10.244.0.4:80,10.244.0.5:80   22s
 web-app-loadbalancer   10.244.0.2:80,10.244.0.4:80,10.244.0.5:80   0s
 ```
 
-![LoadBalancer describe showing the shared three endpoints across all Service types](screenshots/06-describe-endpoints.png)
+![LoadBalancer describe showing the shared three endpoints across all Service types](images/06-describe-endpoints.png)
 
 | Type | Accessible From | Use Case | What it adds |
 |---|---|---|---|
@@ -479,7 +479,7 @@ kubectl get services
 
 ## Screenshots
 
-All screenshots are embedded above, directly under the task they prove. Files live in `screenshots/`:
+All screenshots are embedded above, directly under the task they prove. Files live in `images/`:
 
 - `01-pods-wide.png` — Task 1: three web-app pods and their IPs
 - `02-services.png` — Task 2: ClusterIP created, endpoints, and all Service types
