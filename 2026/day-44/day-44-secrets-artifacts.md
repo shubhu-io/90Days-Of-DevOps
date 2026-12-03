@@ -414,14 +414,14 @@ Get-Content .\downloaded-report\report.txt
 All images below come from real runs in
 [`shubhu-io/github-actions-practice`](https://github.com/shubhu-io/github-actions-practice).
 
-![Secrets run green](screenshots/actions-secrets-green.png)
-![Masked secret log](screenshots/logs-masked-secret.png)
-![Artifact download](screenshots/actions-artifact-download.png)
-![Downloaded artifact contents](screenshots/logs-artifact-report.png)
-![Artifact between jobs](screenshots/logs-artifact-between-jobs.png)
-![Tests green](screenshots/actions-tests-green.png)
-![Tests red then green](screenshots/actions-tests-red.png)
-![Cache hit](screenshots/logs-cache-hit.png)
+![Secrets run green](images/actions-secrets-green.png)
+![Masked secret log](images/logs-masked-secret.png)
+![Artifact download](images/actions-artifact-download.png)
+![Downloaded artifact contents](images/logs-artifact-report.png)
+![Artifact between jobs](images/logs-artifact-between-jobs.png)
+![Tests green](images/actions-tests-green.png)
+![Tests red then green](images/actions-tests-red.png)
+![Cache hit](images/logs-cache-hit.png)
 
 What each image shows:
 
