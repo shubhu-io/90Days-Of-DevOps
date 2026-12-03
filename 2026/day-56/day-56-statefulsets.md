@@ -120,7 +120,7 @@ stateless-demo-7c8bdbbd6c-fgsr8   1/1     Running   0          8s
 deployment.apps "stateless-demo" deleted from default namespace
 ```
 
-![Deployment pods return with new random names](screenshots/01-deployment-random-names.png)
+![Deployment pods return with new random names](images/01-deployment-random-names.png)
 
 **Verify:** none of the three replacements (`bhrk6`, `cwfhj`, `fgsr8`) matches the deleted names (`4d8pp`, `phghc`, `s77t9`). A database replica cannot rely on "find the other nodes and rejoin" if its own hostname changes every restart, and it cannot tell which disk held its data.
 
@@ -172,7 +172,7 @@ TargetPort:               80/TCP
 Session Affinity:         None
 ```
 
-![Headless Service reports CLUSTER-IP None](screenshots/02-headless-service.png)
+![Headless Service reports CLUSTER-IP None](images/02-headless-service.png)
 
 **Verify:** `CLUSTER-IP` and `IP` both show `None`. The selector `app: web` must match the StatefulSet pod labels, otherwise no DNS records are created. `Endpoints` is empty until the pods exist.
 
@@ -259,9 +259,9 @@ web-data-web-1   Bound    pvc-bc60d528-8c0d-4a4d-af77-5983aeb1dcd0   100Mi      
 web-data-web-2   Bound    pvc-11f5ac39-b18c-4bf8-b247-c45a72467aea   100Mi      RWO            standard       44s
 ```
 
-![StatefulSet creates web-0, web-1, web-2 in order](screenshots/03-statefulset-ordered.png)
+![StatefulSet creates web-0, web-1, web-2 in order](images/03-statefulset-ordered.png)
 
-![One PersistentVolumeClaim per replica](screenshots/04-pvcs.png)
+![One PersistentVolumeClaim per replica](images/04-pvcs.png)
 
 **Verify:** `web-1` does not appear until `web-0` is `Running`, and `web-2` waits for `web-1`. The PVC names follow `<template-name>-<pod-name>`: `web-data-web-0/1/2`, each `Bound` at 100Mi. A Deployment would have created all three at once with a shared claim.
 
@@ -317,7 +317,7 @@ Name:	web-headless.default.svc.cluster.local
 Address: 10.244.0.16
 ```
 
-![Per-pod DNS resolves to each pod IP](screenshots/05-dns-nslookup.png)
+![Per-pod DNS resolves to each pod IP](images/05-dns-nslookup.png)
 
 **Verify:** `10.244.0.12/14/16` from `nslookup` match the `IP` column of `kubectl get pods -o wide` exactly. That is the address a replica uses to reach `web-0` specifically - the basis of primary/replica topologies.
 
@@ -360,7 +360,7 @@ The UID changed (`d425bc4f...` -> `1830f71d...`) and the pod IP changed (`.12` -
 | Deployment pod | New random name | New/empty | Lost |
 | StatefulSet `web-0` | Same `web-0` | Same `web-data-web-0` | Preserved |
 
-![web-0 keeps its data after deletion](screenshots/06-data-survives.png)
+![web-0 keeps its data after deletion](images/06-data-survives.png)
 
 **Verify:** `cat` returns `Data from web-0` before and after deletion. The pod was recreated (new UID, new IP) but its PVC was not - the ordinal is the link between them.
 
@@ -432,7 +432,7 @@ web-data-web-3   Bound    pvc-f383b7ad-d093-479c-9507-312211f902d1   100Mi      
 web-data-web-4   Bound    pvc-8656febb-d591-4df6-b62b-2ed6ac4fb36f   100Mi      RWO            standard       71s
 ```
 
-![Scale to 5, back to 3 - PVCs remain](screenshots/07-scaling.png)
+![Scale to 5, back to 3 - PVCs remain](images/07-scaling.png)
 
 **Verify:** after scaling down to 3, only three pods remain but **five PVCs** still exist (`web-data-web-0` through `web-data-web-4`). Scaling back to 5 would put `web-3` and `web-4` on those exact claims, data included.
 
@@ -570,7 +570,7 @@ kubectl get pv
 
 ## Screenshots
 
-All screenshots are embedded above, directly under the task they prove. Files live in `screenshots/`:
+All screenshots are embedded above, directly under the task they prove. Files live in `images/`:
 
 - `01-deployment-random-names.png` - Task 1
 - `02-headless-service.png` - Task 2
