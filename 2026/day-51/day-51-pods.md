@@ -155,11 +155,11 @@ Events:
 <style>
 ```
 
-![kubectl get pods and -o wide showing the pod Running](screenshots/01-get-pods.png)
+![kubectl get pods and -o wide showing the pod Running](images/01-get-pods.png)
 
-![kubectl describe pod nginx-pod with Events and container state](screenshots/02-describe-nginx.png)
+![kubectl describe pod nginx-pod with Events and container state](images/02-describe-nginx.png)
 
-![Exec into nginx and curl localhost:80 returning the welcome page](screenshots/04-exec-curl.png)
+![Exec into nginx and curl localhost:80 returning the welcome page](images/04-exec-curl.png)
 
 - `apply` creates the Pod; `-o wide` adds node + pod IP.
 - `describe` shows Events - the debugging timeline (Scheduled, Pulled, Created, Started).
@@ -201,7 +201,7 @@ Hello from BusyBox
 
 BusyBox has no long-lived server, so without the `command` that keeps it alive, the container exits immediately and the pod enters `CrashLoopBackOff`. The `command` field overrides the image `ENTRYPOINT` - `sleep 3600` keeps PID 1 alive.
 
-![kubectl logs busybox-pod printing Hello from BusyBox](screenshots/03-logs-busybox.png)
+![kubectl logs busybox-pod printing Hello from BusyBox](images/03-logs-busybox.png)
 
 **WHY it matters:** one-off/debug tools (busybox, curl images) always need a sleep/loop command; servers (nginx, redis) do not.
 
@@ -381,7 +381,7 @@ webapp-pod   1/1     Running   0          48s   app=webapp,environment=staging,t
 
 Selectors are case-sensitive and exact-match; `--show-labels` is how you debug a filter that returns nothing.
 
-![kubectl get pods --show-labels and filtering by team=payments](screenshots/05-labels-filter.png)
+![kubectl get pods --show-labels and filtering by team=payments](images/05-labels-filter.png)
 
 ### Task 6: Clean Up
 
@@ -403,7 +403,7 @@ pod "webapp-pod" deleted from default namespace
 No resources found in default namespace.
 ```
 
-![Deleting every pod and confirming the namespace is empty](screenshots/06-cleanup.png)
+![Deleting every pod and confirming the namespace is empty](images/06-cleanup.png)
 
 Deleting a standalone Pod removes it forever - nothing recreates it. That is why production uses Deployments (Day 52) which keep the desired replica count via a controller.
 
@@ -487,7 +487,7 @@ kubectl get pods
 
 ## Screenshots
 
-All screenshots are embedded above, directly under the task they prove. Files live in `screenshots/`:
+All screenshots are embedded above, directly under the task they prove. Files live in `images/`:
 
 - `01-get-pods.png`, `02-describe-nginx.png`, `04-exec-curl.png` - Task 1
 - `03-logs-busybox.png` - Task 2
