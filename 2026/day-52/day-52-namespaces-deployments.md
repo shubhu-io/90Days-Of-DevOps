@@ -131,7 +131,7 @@ production           Active   22s
 staging              Active   35s
 ```
 
-![Default, dev, staging, production and kube-system namespaces](screenshots/01-namespaces.png)
+![Default, dev, staging, production and kube-system namespaces](images/01-namespaces.png)
 
 `namespace.yaml` (matches the file in this folder):
 
@@ -174,7 +174,7 @@ local-path-storage   local-path-provisioner-7b8c8ddbd6-rmf7r                1/1 
 staging              nginx-staging                                          1/1     Running   0               39s
 ```
 
-![kubectl get pods hides other namespaces while -A shows everything](screenshots/02-pods-all-namespaces.png)
+![kubectl get pods hides other namespaces while -A shows everything](images/02-pods-all-namespaces.png)
 
 `kubectl get pods` without `-n` only shows `default` — use `-n <ns>` or `-A` for everything else. This is the #1 beginner confusion; always check your namespace first.
 
@@ -241,7 +241,7 @@ NAME                          DESIRED   CURRENT   READY   AGE
 nginx-deployment-6d8cd7bf4b   3         3         3       33s
 ```
 
-![Deployment reporting 3/3 ready and its three managed pods](screenshots/03-deployment-pods.png)
+![Deployment reporting 3/3 ready and its three managed pods](images/03-deployment-pods.png)
 
 How the object chain works:
 
@@ -314,7 +314,7 @@ nginx-deployment-6d8cd7bf4b-x8vh2   1/1     Running   0          7s
 nginx-dev                           1/1     Running   0          102s
 ```
 
-![Replacement pod created after deleting one of the three replicas](screenshots/04-self-healing.png)
+![Replacement pod created after deleting one of the three replicas](images/04-self-healing.png)
 
 The ReplicaSet controller notices only 2 of 3 replicas exist and immediately creates a replacement. The new pod gets a **different name** (new random suffix, `x8vh2` instead of `8n7kc`) and a new IP, unlike a standalone pod which is gone forever.
 
@@ -368,7 +368,7 @@ NAME               READY   UP-TO-DATE   AVAILABLE   AGE
 nginx-deployment   2/2     2            2           79s
 ```
 
-![Scaling to 5 replicas then back down to 2](screenshots/05-scale.png)
+![Scaling to 5 replicas then back down to 2](images/05-scale.png)
 
 Declarative alternative: edit `replicas:` in `nginx-deployment.yaml` and run `kubectl apply -f nginx-deployment.yaml` again. The Deployment spec is the source of truth — `kubectl scale` just patches that one field.
 
@@ -418,7 +418,7 @@ REVISION  CHANGE-CAUSE
 3         <none>
 ```
 
-![Rolling update to nginx:1.25 and rollback to nginx:1.24](screenshots/06-rollout.png)
+![Rolling update to nginx:1.25 and rollback to nginx:1.24](images/06-rollout.png)
 
 What happened:
 
@@ -551,7 +551,7 @@ kubectl get pods -A
 
 ## Screenshots
 
-All screenshots are embedded above, directly under the task they prove. Files live in `screenshots/`:
+All screenshots are embedded above, directly under the task they prove. Files live in `images/`:
 
 - `01-namespaces.png` — Task 2: default + custom namespaces
 - `02-pods-all-namespaces.png` — Task 2: `get pods` vs `get pods -A`
