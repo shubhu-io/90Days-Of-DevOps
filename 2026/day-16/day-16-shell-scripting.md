@@ -51,9 +51,9 @@ Output:
 Hello, DevOps!
 ```
 
-![Writing hello.sh in nano - the shebang line plus a single echo](screenshots/01-hello-script-nano.png)
+![Writing hello.sh in nano - the shebang line plus a single echo](images/01-hello-script-nano.png)
 
-![./hello.sh printing "Hello, DevOps!"](screenshots/02-hello-script-run.png)
+![./hello.sh printing "Hello, DevOps!"](images/02-hello-script-run.png)
 
 Line by line:
 
@@ -164,9 +164,9 @@ Enter your favourite tool: Devops
 Hello shubham, your favourite tool is Devops
 ```
 
-![Writing greet.sh in nano - two read prompts](screenshots/03-greet-script-nano.png)
+![Writing greet.sh in nano - two read prompts](images/03-greet-script-nano.png)
 
-![Running greet.sh - greetings with the entered name and tool](screenshots/04-greet-script-run.png)
+![Running greet.sh - greetings with the entered name and tool](images/04-greet-script-run.png)
 
 `read` options worth knowing:
 
@@ -216,9 +216,9 @@ Enter a number: 4
 4 is positive.
 ```
 
-![Writing check_number.sh in nano - if/elif/else](screenshots/05-check-number-script-nano.png)
+![Writing check_number.sh in nano - if/elif/else](images/05-check-number-script-nano.png)
 
-![Running check_number.sh with 4 - "4 is positive."](screenshots/06-check-number-script-run.png)
+![Running check_number.sh with 4 - "4 is positive."](images/06-check-number-script-run.png)
 
 How `if` really works here:
 
@@ -260,9 +260,9 @@ Enter file name: greet.sh
 greet.sh exists.
 ```
 
-![Writing file_check.sh in nano - the -f test](screenshots/07-file-check-script-nano.png)
+![Writing file_check.sh in nano - the -f test](images/07-file-check-script-nano.png)
 
-![Running file_check.sh with greet.sh - "greet.sh exists."](screenshots/08-file-check-script-run.png)
+![Running file_check.sh with greet.sh - "greet.sh exists."](images/08-file-check-script-run.png)
 
 The file test operators you actually use:
 
@@ -323,9 +323,9 @@ Do you want to check the status? (y/n) y
 
 (`...` marks lines the terminal wrapped/truncated. Answer anything other than a lowercase `y` and the script prints `Skipped.`)
 
-![Writing server_check.sh in nano - SERVICE variable, read, if-else](screenshots/09-server-check-script-nano.png)
+![Writing server_check.sh in nano - SERVICE variable, read, if-else](images/09-server-check-script-nano.png)
 
-![Running server_check.sh - systemctl status nginx shows Active: active (running)](screenshots/10-server-check-nginx-active.png)
+![Running server_check.sh - systemctl status nginx shows Active: active (running)](images/10-server-check-nginx-active.png)
 
 Reading `systemctl status` output:
 
@@ -409,7 +409,7 @@ Do you want to check the status? (y/n) y
 ubuntu@Shubh:~/day16$
 ```
 
-![The complete session - all five scripts written, chmodded and run in order](screenshots/11-all-scripts-full-session.png)
+![The complete session - all five scripts written, chmodded and run in order](images/11-all-scripts-full-session.png)
 
 ---
 
@@ -500,14 +500,14 @@ for f in *.sh; do bash -n "$f" && echo "$f: syntax OK"; done
 
 | # | File | Shows |
 |---|------|-------|
-| 01 | `screenshots/01-hello-script-nano.png` | `hello.sh` being written in nano - shebang + echo |
-| 02 | `screenshots/02-hello-script-run.png` | `chmod +x hello.sh` then `./hello.sh` -> `Hello, DevOps!` |
-| 03 | `screenshots/03-greet-script-nano.png` | `greet.sh` being written - two `read` prompts |
-| 04 | `screenshots/04-greet-script-run.png` | `./greet.sh` run with name and favourite tool |
-| 05 | `screenshots/05-check-number-script-nano.png` | `check_number.sh` being written - if/elif/else |
-| 06 | `screenshots/06-check-number-script-run.png` | `./check_number.sh` with `4` -> `4 is positive.` |
-| 07 | `screenshots/07-file-check-script-nano.png` | `file_check.sh` being written - the `-f` test |
-| 08 | `screenshots/08-file-check-script-run.png` | `./file_check.sh` with `greet.sh` -> exists |
-| 09 | `screenshots/09-server-check-script-nano.png` | `server_check.sh` being written - SERVICE, read, if-else |
-| 10 | `screenshots/10-server-check-nginx-active.png` | `systemctl status nginx` showing `Active: active (running)` |
-| 11 | `screenshots/11-all-scripts-full-session.png` | The complete session: all five scripts written and run in order |
+| 01 | `images/01-hello-script-nano.png` | `hello.sh` being written in nano - shebang + echo |
+| 02 | `images/02-hello-script-run.png` | `chmod +x hello.sh` then `./hello.sh` -> `Hello, DevOps!` |
+| 03 | `images/03-greet-script-nano.png` | `greet.sh` being written - two `read` prompts |
+| 04 | `images/04-greet-script-run.png` | `./greet.sh` run with name and favourite tool |
+| 05 | `images/05-check-number-script-nano.png` | `check_number.sh` being written - if/elif/else |
+| 06 | `images/06-check-number-script-run.png` | `./check_number.sh` with `4` -> `4 is positive.` |
+| 07 | `images/07-file-check-script-nano.png` | `file_check.sh` being written - the `-f` test |
+| 08 | `images/08-file-check-script-run.png` | `./file_check.sh` with `greet.sh` -> exists |
+| 09 | `images/09-server-check-script-nano.png` | `server_check.sh` being written - SERVICE, read, if-else |
+| 10 | `images/10-server-check-nginx-active.png` | `systemctl status nginx` showing `Active: active (running)` |
+| 11 | `images/11-all-scripts-full-session.png` | The complete session: all five scripts written and run in order |
