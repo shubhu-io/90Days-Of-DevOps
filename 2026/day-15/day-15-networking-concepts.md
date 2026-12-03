@@ -120,11 +120,11 @@ Recorded on my machine (Ubuntu 24.04 VM):
 | AAAA record present? | **yes** - six `2404:6800:4000:1006::` addresses |
 | `dig @1.1.1.1` returned the same IP? | no - `142.251.106.139` with TTL `18`; Google rotates addresses across resolver caches |
 
-![dig google.com - ANSWER SECTION, six A records, TTL](screenshots/01-dig-google-a-record.png)
+![dig google.com - ANSWER SECTION, six A records, TTL](images/01-dig-google-a-record.png)
 
-![dig A +noall +answer (TTL 300) and AAAA records](screenshots/02-dig-a-aaaa-records.png)
+![dig A +noall +answer (TTL 300) and AAAA records](images/02-dig-a-aaaa-records.png)
 
-![dig @1.1.1.1 - Cloudflare's fresher cache, TTL 18](screenshots/03-dig-public-resolver.png)
+![dig @1.1.1.1 - Cloudflare's fresher cache, TTL 18](images/03-dig-public-resolver.png)
 
 Reading it properly: `status: NOERROR` with an answer = success. `status: NXDOMAIN` = the name
 authoritatively does not exist (a typo, or a zone misconfiguration). `status: SERVFAIL` = the resolver
@@ -220,7 +220,7 @@ Recorded on my machine:
 | `eth0` | `172.22.42.221/20` | /20 | **private** (`172.16.0.0/12`) - the VM's only routable address |
 | `eth0` | `fe80::215:5dff:fe76:8297/64` | /64 | link-local IPv6 |
 
-![ip -br addr show - every address private or reserved](screenshots/04-ip-addr-ipcalc.png)
+![ip -br addr show - every address private or reserved](images/04-ip-addr-ipcalc.png)
 
 **Rule of thumb**: on a normal workstation or VM every address you see is private or reserved. You will
 only ever see a public IP via `curl ifconfig.me`, on the interface of a public cloud VM, or on an elastic
@@ -346,7 +346,7 @@ Confirming the private ranges from Task 2 with the same tool - note `172.32.4.1`
 
 The same math verified with `ipcalc` instead of by hand - the `/26` split:
 
-![ipcalc 192.168.1.64/26 - mask, network, hosts, broadcast, 62 usable](screenshots/05-ipcalc-26-ss-ports.png)
+![ipcalc 192.168.1.64/26 - mask, network, hosts, broadcast, 62 usable](images/05-ipcalc-26-ss-ports.png)
 
 `Hosts/Net: 62` for the `/26`, network `.64`, first host `.65`, last host `.126`, broadcast `.127` - exactly the table above. (The `ipcalc 192.168.1.0/24` run is in the screenshot above it: mask `255.255.255.0`, `Hosts/Net: 254`, `Class C, Private Internet`.)
 
@@ -432,7 +432,7 @@ My matches (from `sudo ss -tulpn`):
 | `*:3000` | tcp | Grafana UI | `grafana` | all interfaces | **yes** - fine for a lab, a finding in production |
 | `10.255.255.254:53` | tcp+udp | DNS (proxy) | `systemd-resolve` | the proxy address | only from the local network |
 
-![sudo ss -tulpn - ports matched to processes](screenshots/06-ss-ports-processes.png)
+![sudo ss -tulpn - ports matched to processes](images/06-ss-ports-processes.png)
 
 Reading the "bound to" column is the whole exercise: `127.0.0.1:53` means the resolver is intentionally
 local-only; `0.0.0.0:80` means anyone who can route to this host can reach the web server. Note that DNS
