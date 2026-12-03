@@ -43,7 +43,7 @@ experience_years: 1
 learning: true
 ```
 
-![person.yaml](screenshots/01-person-cat.png)
+![person.yaml](images/01-person-cat.png)
 
 How it parses (verify yourself):
 
@@ -52,7 +52,7 @@ python3 -c "import yaml; d=yaml.safe_load(open('person.yaml')); print([(k, type(
 # [('name', 'str', 'Your Name'), ('role', 'str', ...), ('experience_years', 'int', 1), ('learning', 'bool', True)]  (example)
 ```
 
-![safe_load parse check](screenshots/02-parse-check.png)
+![safe_load parse check](images/02-parse-check.png)
 
 | Key | YAML type | Gotcha |
 |---|---|---|
@@ -160,7 +160,7 @@ python3 -c "import yaml; d=yaml.safe_load(open('server.yaml')); print(repr(d['st
 # 'Install nginx from apt, keep it enabled at boot, and start it right away so the app server responds as soon as the machine finishes booting.\n'
 ```
 
-![literal vs folded repr](screenshots/04-multiline-repr.png)
+![literal vs folded repr](images/04-multiline-repr.png)
 
 When to use which:
 
@@ -205,9 +205,9 @@ Missing `---` is only a warning — fix it anyway for clean default config:
 
 Fix the tab back to two spaces, re-run `yamllint person.yaml server.yaml` → exit 0, no output.
 
-![tab syntax error](screenshots/03-tab-error.png)
+![tab syntax error](images/03-tab-error.png)
 
-![yamllint clean run](screenshots/05-yamllint-clean.png)
+![yamllint clean run](images/05-yamllint-clean.png)
 
 No-yamllint fallback (pure Python parse check, no style rules):
 
@@ -253,7 +253,7 @@ broken.yaml
   3:1       error    wrong indentation: expected at least 1  (indentation)
 ```
 
-![broken block merged into one item](screenshots/06-block2-merge.png)
+![broken block merged into one item](images/06-block2-merge.png)
 
 Fix: every `-` of one sequence at the same column, two spaces under the parent key:
 
@@ -320,7 +320,7 @@ yamllint broken.yaml || true
 
 ## Screenshots
 
-Screenshots are embedded in the task sections above and saved in `2026/day-38/screenshots/`:
+Screenshots are embedded in the task sections above and saved in `2026/day-38/images/`:
 
 | File | Shows | Embedded in |
 |---|---|---|
