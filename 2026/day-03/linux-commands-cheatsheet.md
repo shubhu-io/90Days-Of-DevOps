@@ -297,9 +297,9 @@ Kiska screenshot (4 captures):
 - `logs-monitor.png` — `tail -f /var/log/syslog` ya `journalctl -u <svc>` ka output
 
 Kaha dalna hai:
-1. PNG files is folder me save karo: `2026/day-03/screenshots/`
+1. PNG files is folder me save karo: `2026/day-03/images/`
 2. Is md file me dikhane ke liye is section ke neeche ye lines add karo:
-   `![process-commands](screenshots/process-commands.png)`
-   `![network-commands](screenshots/network-commands.png)`
+   `![process-commands](images/process-commands.png)`
+   `![network-commands](images/network-commands.png)`
 
-_Add images to `screenshots/` in this folder and run `.\update-screenshots.ps1` from `My_DevOps_journey` to embed them in `README.md`._
+_Add images to `images/` in this folder and run `.\update-screenshots.ps1` from `My_DevOps_journey` to embed them in `README.md`._
