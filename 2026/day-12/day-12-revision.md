@@ -507,7 +507,7 @@ rm -rf ~/day12-revision /opt/dev-project
 
 ## Screenshots
 
-Suggested filenames (save each PNG to `2026/day-12/screenshots/`):
+Suggested filenames (save each PNG to `2026/day-12/images/`):
 
 | File | Task | Proves |
 |------|------|--------|
@@ -520,11 +520,11 @@ Suggested filenames (save each PNG to `2026/day-12/screenshots/`):
 Embed them inline in the matching section above with one line per image, for example:
 
 ```markdown
-![systemctl and journalctl side by side](screenshots/01-systemctl-journal-side-by-side.png)
-![chmod 640 then 644 proof](screenshots/02-chmod-640-644.png)
-![ownership scenario proof](screenshots/03-stat-ownership-proof.png)
-![process triage output](screenshots/04-ps-top-triage.png)
-![setgid shared directory proof](screenshots/05-setgid-shared-dir.png)
+![systemctl and journalctl side by side](images/01-systemctl-journal-side-by-side.png)
+![chmod 640 then 644 proof](images/02-chmod-640-644.png)
+![ownership scenario proof](images/03-stat-ownership-proof.png)
+![process triage output](images/04-ps-top-triage.png)
+![setgid shared directory proof](images/05-setgid-shared-dir.png)
 ```
 
 > **Lab note:** the PNGs are captured by the trainee and renamed from their
