@@ -357,10 +357,10 @@ path is documented but not green yet. The workflow gates login/push behind
 `if: github.ref == 'refs/heads/master' && github.event_name == 'push'`, which is why the
 feature-branch run shows them as `skipped`.
 
-![Docker Publish build green on a feature branch](screenshots/actions-feature-skipped.png)
-![Docker build logs with Docker Hub steps gated](screenshots/logs-docker-build.png)
-![docker-publish.yml with push and secret gates highlighted](screenshots/workflow-yaml-docker.png)
-![Local build and run](screenshots/terminal-local-run.png)
+![Docker Publish build green on a feature branch](images/actions-feature-skipped.png)
+![Docker build logs with Docker Hub steps gated](images/logs-docker-build.png)
+![docker-publish.yml with push and secret gates highlighted](images/workflow-yaml-docker.png)
+![Local build and run](images/terminal-local-run.png)
 
 What each image shows:
 
