@@ -116,7 +116,7 @@ pod/emptydir-demo condition met
 hello 2026-11-27T07:12:08Z
 ```
 
-![emptyDir message lost after deleting and recreating the same Pod](screenshots/01-emptydir-lost.png)
+![emptyDir message lost after deleting and recreating the same Pod](images/01-emptydir-lost.png)
 
 **Verify:** the timestamp changed from `07:11:32Z` to `07:12:08Z` and the second Pod started with an empty `/data` — the first message is gone.
 
@@ -165,7 +165,7 @@ Path:            /tmp/k8s-pv-data
 HostPathType:    DirectoryOrCreate
 ```
 
-![Static PV pv-manual in Available state](screenshots/02-pv-available.png)
+![Static PV pv-manual in Available state](images/02-pv-available.png)
 
 **Verify:** `STATUS` is `Available` — the PV exists but no claim has taken it yet.
 
@@ -214,7 +214,7 @@ Access Modes:  RWO
 Used By:       <none>
 ```
 
-![PVC bound to pv-manual and the PV showing the claim](screenshots/03-pvc-bound.png)
+![PVC bound to pv-manual and the PV showing the claim](images/03-pvc-bound.png)
 
 **Verify:** the `VOLUME` column shows `pv-manual`, and the PV's `CLAIM` shows `default/pvc-manual`. Note the PVC reports 1Gi, not 500Mi: the claim asks for at least 500Mi, and the bound PV is exposed at its full size.
 
@@ -278,7 +278,7 @@ write 2026-11-27T07:12:28Z from pvc-pod
 write 2026-11-27T07:13:04Z from pvc-pod
 ```
 
-![Both write lines still present after recreating the Pod](screenshots/04-data-survives.png)
+![Both write lines still present after recreating the Pod](images/04-data-survives.png)
 
 **Verify:** after recreation the file contains both lines — the first Pod's `07:12:28Z` line and the second Pod's `07:13:04Z` line. Storage survived because it lives on the PV, not in the Pod.
 
@@ -305,7 +305,7 @@ VolumeBindingMode:     WaitForFirstConsumer
 AllowVolumeExpansion:  <unset>
 ```
 
-![Default StorageClass and its provisioner, reclaim policy and binding mode](screenshots/05-storageclass.png)
+![Default StorageClass and its provisioner, reclaim policy and binding mode](images/05-storageclass.png)
 
 Two details worth remembering:
 
@@ -383,7 +383,7 @@ pvc-4f053dc5-8e5c-4897-b971-9b239a9437aa   1Gi        RWO            Delete     
 dynamic-ok
 ```
 
-![Dynamic PV appearing for the PVC, then cleanup with Retain leaving pv-manual Released](screenshots/06-dynamic-pv.png)
+![Dynamic PV appearing for the PVC, then cleanup with Retain leaving pv-manual Released](images/06-dynamic-pv.png)
 
 The `Pending` state is expected here: `WaitForFirstConsumer` means no PV is created until `pod-dynamic` is scheduled. The moment the Pod lands, the provisioner creates `pvc-<uuid>` and the claim binds. There are now two PVs: `pv-manual` (static, `Retain`) and `pvc-4f05...` (dynamic, `Delete`).
 
@@ -500,7 +500,7 @@ kubectl get pv,pvc,pods
 
 ## Screenshots
 
-All screenshots are embedded above, directly under the task they prove. Files live in `screenshots/`:
+All screenshots are embedded above, directly under the task they prove. Files live in `images/`:
 
 - `01-emptydir-lost.png` — Task 1
 - `02-pv-available.png` — Task 2
