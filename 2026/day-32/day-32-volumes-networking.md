@@ -68,7 +68,7 @@ Did not find any relations.
 # data is GONE
 ```
 
-![data lost after removing the container](screenshots/01-ephemeral-data-loss.png)
+![data lost after removing the container](images/01-ephemeral-data-loss.png)
 
 | Item | Value |
 |---|---|
@@ -112,7 +112,7 @@ Expected output (example — your values will differ):
 ]
 ```
 
-![data survived after recreating the container with the same volume](screenshots/02-volume-persist.png)
+![data survived after recreating the container with the same volume](images/02-volume-persist.png)
 
 The volume is a Docker-managed directory independent of any container; mounting it at the DB's data path carries data across replacements.
 
@@ -145,7 +145,7 @@ Expected output (example — your values will differ):
 <h1>v2 live edit</h1>
 ```
 
-![bind mount live edit from host file](screenshots/03-bind-mount-edit.png)
+![bind mount live edit from host file](images/03-bind-mount-edit.png)
 
 Named volume vs bind mount:
 
@@ -188,7 +188,7 @@ ping: bad address 'c2'        # name resolution FAILS on default bridge
 2 packets transmitted, 2 received, 0% packet loss   # IP works
 ```
 
-![default bridge ping by name fails, by IP works](screenshots/04-bridge-ping.png)
+![default bridge ping by name fails, by IP works](images/04-bridge-ping.png)
 
 | Ping target | Default bridge result |
 |---|---|
@@ -219,7 +219,7 @@ PING a2 (172.18.0.3): 56 data bytes
 172.18.0.3  a2   # DNS entry exists — [TODO - run on your machine]
 ```
 
-![custom network ping by container name](screenshots/05-custom-net-ping.png)
+![custom network ping by container name](images/05-custom-net-ping.png)
 
 Why custom networking allows names but default bridge doesn't: user-defined bridge networks get Docker's **embedded DNS server** (127.0.0.11 inside each container) mapping container name → IP. The legacy default `bridge` predates this feature and gets no DNS — a deliberate backwards-compatibility freeze.
 
@@ -246,7 +246,7 @@ PING db (172.19.0.2): 56 data bytes ... 0% packet loss
 db reachable by service name
 ```
 
-![app container reaching the database by name on a custom network](screenshots/06-app-to-db.png)
+![app container reaching the database by name on a custom network](images/06-app-to-db.png)
 
 Optional port-level check (needs a client; `nc` exists in alpine only after `apk add` on some builds):
 
@@ -340,7 +340,7 @@ docker volume rm mysqldata pgdata
 
 ## Screenshots
 
-Screenshots are embedded in the task sections above. Save each PNG with the filename below into `2026/day-32/screenshots/`:
+Screenshots are embedded in the task sections above. Save each PNG with the filename below into `2026/day-32/images/`:
 
 | File | Shows | Embedded in |
 |---|---|---|
