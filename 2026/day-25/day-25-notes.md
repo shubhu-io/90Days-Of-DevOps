@@ -64,8 +64,8 @@ git log --oneline -3
 git reflog -5   # safety net: shows the old hash of C, recoverable
 ```
 
-![Reset modes](screenshots/reset-modes.png)
-![Hard reset and reflog](screenshots/hard-reset-reflog.png)
+![Reset modes](images/reset-modes.png)
+![Hard reset and reflog](images/hard-reset-reflog.png)
 
 | Mode | HEAD moves? | Index (staged)? | Worktree (files)? | Changes survive? |
 |------|-------------|-----------------|-------------------|------------------|
@@ -80,7 +80,7 @@ git reflog            # find the lost hash, e.g. c3d4e5f
 git reset --hard c3d4e5f   # restore it
 ```
 
-![Reflog recovery](screenshots/reflog-recovery.png)
+![Reflog recovery](images/reflog-recovery.png)
 
 Illustrative reflog:
 
@@ -122,7 +122,7 @@ b2c3d4e X
 # (illustrative — Y kept + undo commit appended)
 ```
 
-![Revert lab history](screenshots/revert-lab-history.png)
+![Revert lab history](images/revert-lab-history.png)
 
 Reverting a merge commit needs a mainline parent:
 
@@ -132,7 +132,7 @@ git revert --continue   # after resolving a revert conflict
 git revert --abort      # bail out
 ```
 
-![Reset and revert walkthrough](screenshots/reset-revert-reflog.png)
+![Reset and revert walkthrough](images/reset-revert-reflog.png)
 
 Answers:
 
