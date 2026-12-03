@@ -502,14 +502,14 @@ kubectl get pods,services
 
 ## Screenshots
 
-All 6 screenshots are embedded below; the files live in `screenshots/`.
+All 6 screenshots are embedded below; the files live in `images/`.
 
-![kubectl describe pod resources-demo (Requests, Limits, QoS Burstable)](screenshots/01-resources-describe.png)
-![kubectl get pod oom-demo showing STATUS OOMKilled, Reason: OOMKilled, Exit Code: 137](screenshots/02-oomkilled.png)
-![kubectl get pod pending-demo (Pending) plus describe Events (FailedScheduling, insufficient cpu/memory)](screenshots/03-pending.png)
-![kubectl get pod liveness-demo with RESTARTS 3 plus Unhealthy and Killing events](screenshots/04-liveness-restart.png)
-![kubectl get pod readiness-demo (0/1) with RESTARTS 0 plus empty kubectl get endpoints readiness-svc](screenshots/05-readiness-notready.png)
-![kubectl get pod startup-demo (0/1 then 1/1) plus describe showing startup and liveness probes](screenshots/06-startup.png)
+![kubectl describe pod resources-demo (Requests, Limits, QoS Burstable)](images/01-resources-describe.png)
+![kubectl get pod oom-demo showing STATUS OOMKilled, Reason: OOMKilled, Exit Code: 137](images/02-oomkilled.png)
+![kubectl get pod pending-demo (Pending) plus describe Events (FailedScheduling, insufficient cpu/memory)](images/03-pending.png)
+![kubectl get pod liveness-demo with RESTARTS 3 plus Unhealthy and Killing events](images/04-liveness-restart.png)
+![kubectl get pod readiness-demo (0/1) with RESTARTS 0 plus empty kubectl get endpoints readiness-svc](images/05-readiness-notready.png)
+![kubectl get pod startup-demo (0/1 then 1/1) plus describe showing startup and liveness probes](images/06-startup.png)
 
 What each image shows:
 
