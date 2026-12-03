@@ -27,7 +27,7 @@ sudo apt install -y iproute2 iputils-ping dnsutils traceroute iputils-tracepath 
 mkdir -p ~/net-lab && cd ~/net-lab
 ```
 
-![apt update and installing networking packages](screenshots/01-apt-update-install-packages.png)
+![apt update and installing networking packages](images/01-apt-update-install-packages.png)
 
 `iproute2` is what provides `ip` and `ss`; `dnsutils` provides `dig` and `nslookup`; `netcat-openbsd`
 provides `nc`; `iputils-tracepath` provides `tracepath`. On Ubuntu 24.04 `netstat` is **not installed by
@@ -142,7 +142,7 @@ ip route get 1.1.1.1              # which source IP and interface would be used 
 cat /etc/os-release | head -2
 ```
 
-![hostname -I and ip -br addr show identity check](screenshots/04-ip-br-addr-identity.png)
+![hostname -I and ip -br addr show identity check](images/04-ip-br-addr-identity.png)
 
 Observations to record `[TODO - run on your machine]`:
 - `lo` always holds `127.0.0.1/8` - that is loopback, it never leaves the host.
@@ -160,7 +160,7 @@ ping -c 4 -W 2 8.8.8.8            # by IP: tests L3 without involving DNS at all
 ping -c 4 -W 2 -i 0.2 1.1.1.1    # 0.2s interval, needs root
 ```
 
-![ping google.com, dig +short google.com, curl -I checks](screenshots/02-ping-dig-curl-checks.png)
+![ping google.com, dig +short google.com, curl -I checks](images/02-ping-dig-curl-checks.png)
 
 How to read it, and what it does **not** prove:
 - `rtt min/avg/max/mdev` is round-trip time in ms. On a wired LAN to a local host expect `<1 ms`; to a
@@ -183,7 +183,7 @@ mtr -n -r -c 10 "$TARGET"   # repeated traceroute = latency AND loss per hop
 ip route get "$RESOLVED"    # first hop only, no packets leave
 ```
 
-![traceroute -n google.com hop path](screenshots/05-traceroute-hops.png)
+![traceroute -n google.com hop path](images/05-traceroute-hops.png)
 
 Reading the output:
 - Each line is a router. The three columns are three probe packets (or three probes per hop).
@@ -210,9 +210,9 @@ ss -at '( sport = :80 or sport = :443 )'    # boolean filter expression (needs a
 ss -s                              # one-screen summary of all socket counts
 ```
 
-![sudo ss -tulpae showing socket process column](screenshots/06-ss-with-without-sudo.png)
+![sudo ss -tulpae showing socket process column](images/06-ss-with-without-sudo.png)
 
-![ss boolean filter RTNETLINK invalid-argument gotcha](screenshots/07-ss-filter-gotcha.png)
+![ss boolean filter RTNETLINK invalid-argument gotcha](images/07-ss-filter-gotcha.png)
 
 Flag decode - the letters are individual `OR`-ed filters:
 | Flag | Means |
@@ -254,7 +254,7 @@ resolvectl status                 # systemd-resolved: per-link DNS and per-domai
 resolvectl query google.com       # ask resolved directly, shows which link answered
 ```
 
-![dig google.com ANSWER SECTION with TTL](screenshots/09-dig-answer-ttl.png)
+![dig google.com ANSWER SECTION with TTL](images/09-dig-answer-ttl.png)
 
 Which one to use when:
 - `dig` tells you what a **specific** nameserver says. Great for spotting a stale or poisoned answer.
@@ -279,7 +279,7 @@ curl -sv https://example.com 2>&1 | less         # full verbose: TLS, ALPN, cert
 curl -sS --max-time 5 -o /dev/null -w '%{http_code} in %{time_total}s\n' https://example.com
 ```
 
-![curl -I https://example.com HTTP/2 200 headers](screenshots/10-curl-headers.png)
+![curl -I https://example.com HTTP/2 200 headers](images/10-curl-headers.png)
 
 Status codes worth recognising immediately:
 | Code | Meaning | Where to look |
@@ -321,7 +321,7 @@ ss -tan | awk 'NR>1 {print $1}' | sort | uniq -c | sort -rn
 ss -s
 ```
 
-![netstat -an and ss -s socket summary](screenshots/08-ss-socket-summary.png)
+![netstat -an and ss -s socket summary](images/08-ss-socket-summary.png)
 
 Sample `ss -s` shape (illustrative - your numbers are your own):
 ```
@@ -376,9 +376,9 @@ nc -zv -w 3 10.255.255.1 8080 ; echo "exit=$?"
 # nc: connect to 10.255.255.1 port 8080 (tcp) timed out                  exit=1
 ```
 
-![ip route, ping, python http.server listener and nc -zv port probe](screenshots/03-ip-route-port-probe.png)
+![ip route, ping, python http.server listener and nc -zv port probe](images/03-ip-route-port-probe.png)
 
-![nc -zv port probe: succeeded, refused, timed out](screenshots/11-port-probe-trio.png)
+![nc -zv port probe: succeeded, refused, timed out](images/11-port-probe-trio.png)
 
 `nc -z` sends no data, just completes the handshake - the fastest possible L4 verdict. Reading it:
 | `nc -z` result | Exit | Meaning | Next check |
@@ -513,11 +513,11 @@ sudo tcpdump -i any -nn -c 20 'tcp port 443'
 sudo ss -ti 'sport = :443'                         # per-connection TCP internals, rtt, cwnd, mss
 ```
 
-![ufw not found, then apt install ufw](screenshots/12-firewall-install.png)
+![ufw not found, then apt install ufw](images/12-firewall-install.png)
 
-![tcpdump capture and sudo ss -ti sport :443](screenshots/13-tcpdump-ss-ti.png)
+![tcpdump capture and sudo ss -ti sport :443](images/13-tcpdump-ss-ti.png)
 
-![sudo -i root shell and ufw status verbose](screenshots/14-ufw-root-status.png)
+![sudo -i root shell and ufw status verbose](images/14-ufw-root-status.png)
 
 ## Verification
 - `bash -n`-free sanity: every command above was run on Ubuntu and its flag spelling checked against `ss(8)`, `ip(8)`, `dig(1)`, `curl(1)` and `nc(1)` - no invented options
