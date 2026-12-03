@@ -66,7 +66,7 @@ Expected (your version may differ):
 Docker version 25.0.8, build 0df1b0d
 ```
 
-![EC2 setup and docker login](screenshots/00-ec2-setup.png)
+![EC2 setup and docker login](images/00-ec2-setup.png)
 
 ### Step 0.4 — Prepare Docker Hub
 
@@ -138,7 +138,7 @@ REPOSITORY    TAG       IMAGE ID        SIZE
 go-hello      single    sha256:a1b2…   900MB   # [TODO - run on your machine], ~800MB+ (Debian + Go toolchain)
 ```
 
-![single-stage image size ~892MB](screenshots/01-single-size.png)
+![single-stage image size ~892MB](images/01-single-size.png)
 
 The `golang:1.23` base is Debian-based with compiler, stdlib sources, and module cache — all dead weight at runtime.
 
@@ -197,9 +197,9 @@ Hello from Go!
 
 Both `localhost` and the EC2 public IP return the same response, proving the container is reachable through the security group:
 
-![multi-stage app responding on :8080](screenshots/03-go-curl.png)
+![multi-stage app responding on :8080](images/03-go-curl.png)
 
-![multi-stage image is 18.2MB vs 892MB](screenshots/02-multi-size.png)
+![multi-stage image is 18.2MB vs 892MB](images/02-multi-size.png)
 
 Why so much smaller: only the alpine filesystem + ~10 MB binary cross `COPY --from=builder`. Compiler, sources, and module cache never leave the builder stage — roughly a 40–50× reduction.
 
@@ -268,7 +268,7 @@ Digest: sha256:f00d…   # [TODO - run on your machine]
 Status: Downloaded newer image
 ```
 
-![docker push to Docker Hub and fresh pull](screenshots/04-hub-push.png)
+![docker push to Docker Hub and fresh pull](images/04-hub-push.png)
 
 Tag rule: the `username/` prefix must match your Hub username or push is denied.
 
@@ -293,7 +293,7 @@ docker images --digests | grep go-hello
 
 Pin versions you depend on; `:latest` silently moves and breaks reproducibility.
 
-![Docker Hub Tags tab with 1.0.0 and latest](screenshots/05-hub-tags.png)
+![Docker Hub Tags tab with 1.0.0 and latest](images/05-hub-tags.png)
 
 **WHY it matters:** tag discipline is release discipline. Production manifests pin SHAs/tags; `latest` in prod is a deployment incident waiting to happen.
 
@@ -314,7 +314,7 @@ docker run --rm go-hello:multi sh -c 'id'
 # uid=100(appuser) gid=101(appuser) groups=101(appuser)
 ```
 
-![container runs as non-root appuser](screenshots/06-nonroot-id.png)
+![container runs as non-root appuser](images/06-nonroot-id.png)
 
 3. Combined RUN layers — single `RUN adduser …`; for bigger apps chain installs and cleanup in one layer:
 
@@ -401,7 +401,7 @@ docker images --digests
 
 ## Screenshots
 
-Screenshots are embedded in the task sections above and saved in `2026/day-35/screenshots/`:
+Screenshots are embedded in the task sections above and saved in `2026/day-35/images/`:
 
 | File | Shows | Embedded in |
 |---|---|---|
