@@ -100,9 +100,9 @@ PR Lifecycle  synchronize .. ✅  Event type: synchronize
 PR Lifecycle  closed ....... ✅  Event type: closed + "PR was merged!"
 ```
 
-![Four PR Lifecycle runs for opened, synchronize, reopened and closed](screenshots/actions-pr-lifecycle-4-runs.png)
+![Four PR Lifecycle runs for opened, synchronize, reopened and closed](images/actions-pr-lifecycle-4-runs.png)
 
-![Merged PR log showing Event type: closed and PR was merged](screenshots/logs-pr-merged.png)
+![Merged PR log showing Event type: closed and PR was merged](images/logs-pr-merged.png)
 
 | Activity type | Fires when | `merged` flag |
 |---|---|---|
@@ -190,7 +190,7 @@ branch-name-check . ❌  Branch 'random/bad-name' must start with feature/, fix/
 pr-body-check ..... ✅ with warning annotation
 ```
 
-![PR Checks tab with branch-name-check failing and the empty-body warning](screenshots/pr-checks-failed-gate.png)
+![PR Checks tab with branch-name-check failing and the empty-body warning](images/pr-checks-failed-gate.png)
 
 **WHY it matters for DevOps:** PR gates shift policy left — naming/size/description rules enforced by robots keep `main` clean without human nagging.
 
@@ -243,7 +243,7 @@ gh run watch
 gh run view --log | grep -i "Triggered\|Health check"
 ```
 
-![Manually dispatched Scheduled Tasks run with health check passing](screenshots/actions-scheduled-manual.png)
+![Manually dispatched Scheduled Tasks run with health check passing](images/actions-scheduled-manual.png)
 
 **WHY it matters for DevOps:** Cron pipelines own nightly hygiene — cert expiry checks, backup restores, dependency audits — the unglamorous jobs that prevent 3 AM pages.
 
@@ -297,7 +297,7 @@ mkdir -p src && echo "x=1" > src/app.py
 git add src/app.py && git commit -m "feat: app change" && git push  # both fire
 ```
 
-![Doc-only push shows skipped runs while a src change triggers both workflows](screenshots/actions-paths-skipped.png)
+![Doc-only push shows skipped runs while a src change triggers both workflows](images/actions-paths-skipped.png)
 
 | Filter | Semantics | Use when |
 |---|---|---|
@@ -349,7 +349,7 @@ jobs:
 
 Caveat: `workflow_run` runs the **default branch's** copy of the downstream workflow, with the upstream's `conclusion`/`artifacts` available — ideal for deploy gates. Treat it as privileged: never check out untrusted PR code there, or a fork can reach your secrets.
 
-![Run Tests finishing first, then Deploy After Tests starting on workflow_run](screenshots/actions-workflow-run-chain.png)
+![Run Tests finishing first, then Deploy After Tests starting on workflow_run](images/actions-workflow-run-chain.png)
 
 `workflow_run` vs `workflow_call` in your own words: `workflow_call` is *reuse* — workflow A invokes workflow B as a function with inputs, inline in the same run. `workflow_run` is *reaction* — workflow B starts a brand-new run *after* workflow A finishes, reading its conclusion. Call = subroutine; run = event listener.
 
@@ -390,7 +390,7 @@ Expected log (example — your values will differ):
 Deploy requested for environment: production
 ```
 
-![External Trigger log printing the client_payload environment](screenshots/logs-external-dispatch.png)
+![External Trigger log printing the client_payload environment](images/logs-external-dispatch.png)
 
 When external systems trigger pipelines: Slack `/deploy` bots, PagerDuty auto-remediation, uptime monitors promoting a canary, CMS "publish" webhooks rebuilding a static site, nightly ERP exports kicking ETL — anything that is not a git event but needs CI/CD.
 
@@ -456,7 +456,7 @@ gh api repos/<owner>/<repo>/dispatches -f event_type=deploy-request -f client_pa
 
 ## Screenshots
 
-All screenshots are embedded above, directly under the task they prove. Files live in `screenshots/`:
+All screenshots are embedded above, directly under the task they prove. Files live in `images/`:
 
 - `actions-pr-lifecycle-4-runs.png`, `logs-pr-merged.png` — Task 1
 - `pr-checks-failed-gate.png` — Task 2
