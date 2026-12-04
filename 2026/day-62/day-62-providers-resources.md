@@ -58,6 +58,8 @@ What `~> 5.0` means: pessimistic constraint — allows `>= 5.0, < 6.0` (patch + 
 
 The lock file `.terraform.lock.hcl` records the exact installed version plus hashes per platform so `init` is reproducible and tamper-evident. Commit the lock file to Git (unlike `.terraform/` and `*.tfstate`).
 
+![terminal showing terraform init and the first apply output](images/terraform-apply.png)
+
 ### Task 2: Build a VPC from Scratch
 Why: a server needs a network path; VPC -> subnet -> IGW -> route table -> association is the minimal public network.
 
@@ -119,6 +121,8 @@ terraform apply
 
 Verify in VPC console: one VPC `10.0.0.0/16`, one subnet `10.0.1.0/24` with auto-assign public IP, one IGW attached, one route table with `0.0.0.0/0 -> igw-xxx`, one association [TODO - needs your AWS account].
 
+![AWS VPC console showing the VPC, subnet, IGW, route table and association](images/vpc-console.png)
+
 ### Task 3: Understand Implicit Dependencies
 Why: references like `aws_vpc.main.id` let Terraform build the correct create order automatically — no manual sequencing.
 
@@ -132,6 +136,8 @@ Why: references like `aws_vpc.main.id` let Terraform build the correct create or
   - `aws_security_group.web` -> `aws_vpc.main` (see Step 4)
   - `aws_instance.main` -> `aws_subnet.public` (via `subnet_id`) + `aws_security_group.web` (via `vpc_security_group_ids`)
   - `aws_s3_bucket.logs` -> `aws_instance.main` is explicit (Step 5), not implicit.
+
+![rendered terraform graph output showing the VPC -> subnet/IGW dependency edges](images/dependency-graph.png)
 
 ### Task 4: Add a Security Group and EC2 Instance
 Why: least-privilege network fence plus a reachable host proves the whole path works end to end.
@@ -195,6 +201,8 @@ terraform apply
 ```
 
 Lab note: opening SSH `0.0.0.0/0` is for the exercise only; in real use restrict to your IP (`<your-ip>/32`).
+
+![EC2 console showing TerraWeek-Server with a public IP](images/ec2-console.png)
 
 ### Task 5: Explicit Dependencies with depends_on
 Why: some ordering has no attribute reference (e.g. app must exist before its log bucket policy runs). `depends_on` forces order when the graph cannot infer it.
@@ -291,21 +299,5 @@ terraform destroy
 - `terraform graph | dot` says `dot: command not found`: Graphviz missing. Fix: install it (`sudo apt install -y graphviz`) or run bare `terraform graph` and render at webgraphviz.com.
 - `BucketAlreadyExists`: log bucket name taken globally. Fix: add unique suffix; never hardcode a shared example name [TODO - needs your AWS account].
 - `DependencyViolation` on VPC destroy: ENI/instance still attached. Fix: let `terraform destroy` finish in order; if interrupted, re-run `terraform destroy` (or manually terminate leaked instance, then retry) — do not delete the VPC in the console first.
-
-## Screenshots
-
-All 4 screenshots are embedded below; the files live in `images/`.
-
-![terminal showing terraform apply creating the 5-resource VPC stack plus SG/instance/bucket](images/terraform-apply.png)
-![AWS VPC console showing VPC, subnet, IGW, route table with 0.0.0.0/0, and association linked](images/vpc-console.png)
-![rendered terraform graph output (via dot or webgraphviz.com) showing VPC -> subnet/IGW edges](images/dependency-graph.png)
-![EC2 console showing TerraWeek-Server with public IP](images/ec2-console.png)
-
-What each image shows:
-
-- `terraform-apply.png` — terminal showing `terraform apply` creating the 5-resource VPC stack plus SG/instance/bucket
-- `vpc-console.png` — AWS VPC console showing VPC, subnet, IGW, route table with `0.0.0.0/0`, and association linked
-- `dependency-graph.png` — rendered `terraform graph` output (via `dot` or webgraphviz.com) showing VPC -> subnet/IGW edges
-- `ec2-console.png` — EC2 console showing `TerraWeek-Server` with public IP
 
 > Cluster names, pod hashes, image tags, run IDs, and timestamps in these images are illustrative. Values from your own run will differ.
