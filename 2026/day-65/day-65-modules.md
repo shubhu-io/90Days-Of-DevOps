@@ -256,6 +256,10 @@ terraform apply  # [TODO - needs your AWS account]
 
 Verify two instances `terraweek-web` and `terraweek-api` share one SG in the EC2 console [TODO - needs your AWS account].
 
+![terminal showing terraform apply creating module.vpc, module.web_sg, module.web_server and module.api_server resources](images/terraform-apply.png)
+
+![EC2 console showing terraweek-web and terraweek-api running from the same module with the same SG](images/two-instances.png)
+
 ### Task 5: Use a Public Registry Module
 Why: the community VPC module creates subnets, route tables, IGW, and tagging in one call instead of ~50 hand-written lines.
 
@@ -268,6 +272,8 @@ terraform apply  # [TODO - needs your AWS account]
 ```
 
 Hand-written Day 62 VPC created 5 resources (VPC, subnet, IGW, route table, association). The same network through the registry module (2 AZs, 2 public + 2 private subnets, IGW, route tables, plus the adopted default SG/NACL/route table) plans 17 resources with v5.8.1 — NAT gateway and flow logs are off, so enabling either adds more. Check with `terraform state list | grep module.vpc`.
+
+![plan counts: hand-written 5-resource VPC vs registry VPC (17 resources)](images/vpc-comparison.png)
 
 ### Task 6: Module Versioning and Best Practices
 Why: unpinned modules silently change behavior on next `init`; state prefixes prove isolation.
@@ -338,19 +344,5 @@ ls .terraform/modules/
 - `Two instances overwrite each other / duplicate Name`: both calls used the same `instance_name`. Fix: pass distinct `instance_name` per call (`terraweek-web` vs `terraweek-api`).
 - `Registry download fails / network timeout`: no internet or blocked registry. Fix: retry `terraform init`, check proxy, confirm `source` spelling `terraform-aws-modules/vpc/aws`.
 - `Destroy leaves VPC / DependencyViolation`: a load balancer or ENI is still attached (common if a later day's LB was not deleted first). Fix: remove dependent services first, then re-run `terraform destroy` [TODO - needs your AWS account].
-
-## Screenshots
-
-All 3 screenshots are embedded below; the files live in `images/`.
-
-![EC2 console showing terraweek-web and terraweek-api running from the same module with the same SG](images/two-instances.png)
-![terminal showing terraform apply with module.web_server + module.api_server + module.vpc resources](images/terraform-apply.png)
-![plan counts: hand-written 5-resource VPC vs registry VPC (17 resources)](images/vpc-comparison.png)
-
-What each image shows:
-
-- `two-instances.png` — EC2 console showing `terraweek-web` and `terraweek-api` running from the same module with the same SG
-- `terraform-apply.png` — terminal showing `terraform apply` with `module.web_server` + `module.api_server` + `module.vpc` resources
-- `vpc-comparison.png` — plan counts: hand-written 5-resource VPC vs registry VPC (17 resources)
 
 > Instance IDs, IP addresses, and resource IDs in these images are illustrative. Values from your own run will differ.
