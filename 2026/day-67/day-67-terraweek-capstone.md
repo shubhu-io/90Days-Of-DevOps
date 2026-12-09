@@ -54,6 +54,8 @@ Answers:
 2. Local backend: `terraform.tfstate.d/<workspace>/terraform.tfstate` (e.g. `terraform.tfstate.d/dev/terraform.tfstate`). S3 backend: `env:/<workspace>/<key>`.
 3. Workspaces share identical `.tf` code and differ only by state + `-var-file` inputs; separate directories duplicate code, drift apart, and need triple maintenance. Workspaces suit same-shape envs (dev/staging/prod here); separate directories/stacks suit different architectures or separate AWS accounts where blast-radius isolation matters more than code reuse.
 
+![terminal showing terraform workspace list with dev, staging, prod and the per-workspace terraform.tfstate.d folders](images/workspace-list.png)
+
 ### Task 2: Set Up the Project Structure
 Why: one file per concern keeps root readable, reviewable, and reusable across envs.
 
@@ -266,7 +268,11 @@ terraform workspace select prod && terraform output
 # Expected per workspace: environment, vpc_id, vpc_cidr, subnet_id, security_group_id, instance_id, instance_public_ip
 ```
 
+![terminal showing terraform output from each workspace with distinct environment, VPC, CIDR and instance values](images/three-outputs.png)
+
 Console checks [TODO - needs your AWS account]: EC2 shows `terraweek-dev-server` (`t2.micro`), `terraweek-staging-server` (`t2.small`), `terraweek-prod-server` (`t3.small`); VPCs show `10.10.0.0/16`, `10.20.0.0/16`, `10.30.0.0/16`. Are they isolated? Yes: separate VPC IDs, separate subnets/route tables/IGWs, separate state files, no peering; SG in prod has no port 22 rule while dev does.
+
+![AWS EC2/VPC console showing three isolated VPCs and terraweek-dev/staging/prod-server instances](images/three-envs-console.png)
 
 ### Task 6: Document Best Practices
 Why: capstone must leave a reusable checklist, not just running infra.
@@ -371,19 +377,5 @@ terraform workspace delete prod
 - `plan` uses wrong CIDR/type: workspace/tfvars mismatch (e.g. on `prod` with `dev.tfvars`). Fix: `terraform workspace show` then `plan -var-file="<same-env>.tfvars"`.
 - `InvalidAvailabilityZone / data.aws_availability_zones empty`: region without AZs or wrong provider region. Fix: confirm `provider.aws.region` and `aws ec2 describe-availability-zones` [TODO - needs your AWS account].
 - `Incorrect AMI / instance type not supported in AZ`: Amazon Linux 2 name filter or `t3.small` unavailable. Fix: re-query AMI via console/EC2, or fall back to `t2.micro` for lab.
-
-## Screenshots
-
-All 3 screenshots are embedded below; the files live in `images/`.
-
-![terminal showing terraform workspace list with dev, staging, prod](images/workspace-list.png)
-![terminal showing terraform output from each workspace (distinct VPC/instance IDs)](images/three-outputs.png)
-![AWS EC2/VPC console showing three isolated VPCs and terraweek-dev/staging/prod-server instances](images/three-envs-console.png)
-
-What each image shows:
-
-- `workspace-list.png` — terminal showing `terraform workspace list` with `dev`, `staging`, `prod`
-- `three-outputs.png` — terminal showing `terraform output` from each workspace (distinct VPC/instance IDs)
-- `three-envs-console.png` — AWS EC2/VPC console showing three isolated VPCs and `terraweek-dev/staging/prod-server` instances
 
 > Resource IDs, public IPs, timestamps, and the region label in these captures are illustrative. The VPC CIDRs match the tfvars in `code/`, and your own run will produce different IDs.

@@ -10,10 +10,6 @@
 - Wire root with workspace-aware `locals` (`terraform.workspace` + `name_prefix` + `common_tags`) and per-env tfvars (dev/staging/prod CIDRs, instance types, ports).
 - Deploy all three envs via workspace + `-var-file`, verify isolation in console and `terraform output`, then destroy everything and delete workspaces.
 
-![terminal showing `terraform workspace list` with `dev`, `staging`, `prod`](images/workspace-list.png)
-
-*Figure 67.1 — terminal showing `terraform workspace list` with `dev`, `staging`, `prod`*
-
 ### Solution
 
 #### Task 1: Learn Terraform Workspaces
@@ -24,6 +20,10 @@ Answers:
 1. `terraform.workspace` returns the current workspace name as a string (`"default"`, `"dev"`, `"staging"`, `"prod"`). Used in `locals.tf` to prefix names and tags.
 2. Local backend: `terraform.tfstate.d/<workspace>/terraform.tfstate` (e.g. `terraform.tfstate.d/dev/terraform.tfstate`). S3 backend: `env:/<workspace>/<key>`.
 3. Workspaces share identical `.tf` code and differ only by state + `-var-file` inputs; separate directories duplicate code, drift apart, and need triple maintenance. Workspaces suit same-shape envs (dev/staging/prod here); separate directories/stacks suit different architectures or separate AWS accounts where blast-radius isolation matters more than code reuse.
+
+![terminal showing `terraform workspace list` with `dev`, `staging`, `prod`](images/workspace-list.png)
+
+*Figure 67.1 — terminal showing `terraform workspace list` with `dev`, `staging`, `prod`*
 
 #### Task 2: Set Up the Project Structure
 
@@ -42,10 +42,6 @@ Inputs: `cidr`, `public_subnet_cidr`, `environment`, `project_name`. Outputs: `v
 Why: one `dynamic "ingress"` block turns a port list into N rules; dev can allow SSH while prod denies it without code changes. Full files in `modules/security-group/`.
 
 Inputs: `vpc_id`, `ingress_ports`, `environment`, `project_name`. Output: `sg_id`.
-
-![terminal showing `terraform output` from each workspace (distinct VPC/instance IDs)](images/three-outputs.png)
-
-*Figure 67.2 — terminal showing `terraform output` from each workspace (distinct VPC/instance IDs)*
 
 ##### Build the EC2 module
 
@@ -67,7 +63,15 @@ Why: workspace selects state, `-var-file` selects sizing; always `plan` before `
 
 Verify outputs per workspace:
 
+![terminal showing `terraform output` from each workspace (distinct VPC/instance IDs)](images/three-outputs.png)
+
+*Figure 67.2 — terminal showing `terraform output` from each workspace (distinct VPC/instance IDs)*
+
 Console checks _pending_: EC2 shows `terraweek-dev-server` (`t2.micro`), `terraweek-staging-server` (`t2.small`), `terraweek-prod-server` (`t3.small`); VPCs show `10.10.0.0/16`, `10.20.0.0/16`, `10.30.0.0/16`. Are they isolated? Yes: separate VPC IDs, separate subnets/route tables/IGWs, separate state files, no peering; SG in prod has no port 22 rule while dev does.
+
+![AWS EC2/VPC console showing three isolated VPCs and `terraweek-dev/staging/prod-server` instances](images/three-envs-console.png)
+
+*Figure 67.3 — AWS EC2/VPC console showing three isolated VPCs and `terraweek-dev/staging/prod-server` instances*
 
 #### Task 6: Document Best Practices
 
@@ -83,10 +87,6 @@ Why: capstone must leave a reusable checklist, not just running infra.
 8. Tagging: every resource gets `Project/Environment/ManagedBy` (+ `Workspace` here); enables cost allocation and `Name` filtering.
 9. Naming: `<project>-<environment>-<resource>` (`terraweek-prod-server`); VPC/SG/subnet/IGW share the prefix.
 10. Cleanup: `destroy` non-prod envs immediately; delete LB/Services first if present; confirm VPC/IGW/EIP gone in console.
-
-![AWS EC2/VPC console showing three isolated VPCs and `terraweek-dev/staging/prod-server` instances](images/three-envs-console.png)
-
-*Figure 67.3 — AWS EC2/VPC console showing three isolated VPCs and `terraweek-dev/staging/prod-server` instances*
 
 TerraWeek mapping:
 
