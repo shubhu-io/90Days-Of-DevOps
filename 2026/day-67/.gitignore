@@ -1,0 +1,11 @@
+# Terraform working directory and state
+.terraform/
+*.tfstate
+*.tfstate.backup
+.terraform.lock.hcl
+
+# Environment inputs are intentionally kept in this exercise for reference.
+# Terraform ignores them by default; force-add the three lab files:
+#   git add -f dev.tfvars staging.tfvars prod.tfvars
+# Never commit tfvars that contain real credentials.
+*.tfvars
