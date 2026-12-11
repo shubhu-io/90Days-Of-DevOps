@@ -120,7 +120,7 @@ ansible-playbook nginx-config.yml --check --diff
 # Shows config diff without restarting anything.
 ```
 
-Before/after: first run `changed=3 + handler changed=1`; second run `ok` with no handler entry. Multiple notifies still run the handler once, at the end of the play.
+Before/after: first run `changed=2` (config + index) plus `RUNNING HANDLER [Restart Nginx]` → recap `changed=3`; second run `changed=0` with no handler entry. Multiple notifies still run the handler once, at the end of the play.
 
 ### Task 5: Dry Run, Diff, and Verbosity
 Why: production runs must be previewed and scoped before touching fleets.
