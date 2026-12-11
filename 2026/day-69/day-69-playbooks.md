@@ -67,6 +67,12 @@ curl http://203.0.113.11  # replace with your web-server IP [TODO - needs your A
 
 Ubuntu swap: replace both `yum:` blocks with `apt: name=nginx state=present update_cache=yes`.
 
+![terminal showing the first ansible-playbook install-nginx.yml run with changed tasks](images/playbook-first-run.png)
+
+![terminal showing the second run with all ok / changed=0, proving idempotency](images/playbook-idempotent.png)
+
+![curl and ansible command output returning the Deployed by Ansible - TerraWeek Server heading](images/curl-nginx.png)
+
 ### Task 2: Understand the Playbook Structure
 Why: misreading the hierarchy causes YAML and targeting bugs.
 
@@ -121,6 +127,8 @@ ansible-playbook nginx-config.yml --check --diff
 ```
 
 Before/after: first run `changed=2` (config + index) plus `RUNNING HANDLER [Restart Nginx]` → recap `changed=3`; second run `changed=0` with no handler entry. Multiple notifies still run the handler once, at the end of the play.
+
+![terminal showing nginx-config.yml --check --diff, then a real run with RUNNING HANDLER Restart Nginx, then a rerun with changed=0 and no handler](images/handler-diff.png)
 
 ### Task 5: Dry Run, Diff, and Verbosity
 Why: production runs must be previewed and scoped before touching fleets.
@@ -223,20 +231,3 @@ ansible-playbook multi-play.yml --list-hosts
 - `copy src files/app.conf not found`: wrong cwd or missing `files/` dir. Fix: run from folder containing `files/`, check `src: files/app.conf` relative path.
 - `mode 644 parsed as decimal`: unquoted mode. Fix: always quote as `'0644'`/`'0755'`/`'0700'`.
 
-## Screenshots
-
-All 4 screenshots are embedded below; the files live in `images/`.
-
-![terminal showing ansible-playbook install-nginx.yml first run with changed tasks](images/playbook-first-run.png)
-![terminal showing the second run with all ok / changed=0 (idempotency proof)](images/playbook-idempotent.png)
-![terminal showing nginx-config.yml --check --diff plus first-run handler Restart Nginx firing](images/handler-diff.png)
-![browser or curl output showing <h1>Deployed by Ansible - TerraWeek Server</h1>](images/curl-nginx.png)
-
-What each image shows:
-
-- `playbook-first-run.png` — terminal showing `ansible-playbook install-nginx.yml` first run with `changed` tasks
-- `playbook-idempotent.png` — terminal showing the second run with all `ok` / `changed=0` (idempotency proof)
-- `handler-diff.png` — terminal showing `nginx-config.yml --check --diff` plus first-run handler `Restart Nginx` firing
-- `curl-nginx.png` — browser or `curl` output showing `<h1>Deployed by Ansible - TerraWeek Server</h1>`
-
-> Cluster names, pod hashes, image tags, run IDs, and timestamps in these images are illustrative. Values from your own run will differ.

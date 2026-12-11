@@ -10,10 +10,6 @@
 - Add `nginx-config.yml` with a `Restart Nginx` handler and prove it fires only on change.
 - Practice `--check`, `--diff`, `-v`, `--limit`, `--list-hosts/--list-tasks`, and run `multi-play.yml` targeting web/app/db separately.
 
-![terminal showing `ansible-playbook install-nginx.yml` first run with `changed` tasks](images/playbook-first-run.png)
-
-*Figure 69.1 — terminal showing `ansible-playbook install-nginx.yml` first run with `changed` tasks*
-
 ### Solution
 
 #### Task 1: Your First Playbook
@@ -21,6 +17,18 @@
 Why: a playbook declares desired state once; re-runs must converge to zero changes.
 
 Ubuntu swap: replace both `yum:` blocks with `apt: name=nginx state=present update_cache=yes`.
+
+![terminal showing `ansible-playbook install-nginx.yml` first run with `changed` tasks](images/playbook-first-run.png)
+
+*Figure 69.1 — terminal showing `ansible-playbook install-nginx.yml` first run with `changed` tasks*
+
+![terminal showing the second run with all `ok` / `changed=0` (idempotency proof)](images/playbook-idempotent.png)
+
+*Figure 69.2 — terminal showing the second run with all `ok` / `changed=0` (idempotency proof)*
+
+![`curl` output showing `<h1>Deployed by Ansible - TerraWeek Server</h1>`](images/curl-nginx.png)
+
+*Figure 69.3 — `curl` output showing `<h1>Deployed by Ansible - TerraWeek Server</h1>`*
 
 #### Task 2: Understand the Playbook Structure
 
@@ -34,10 +42,6 @@ Why: misreading the hierarchy causes YAML and targeting bugs.
 #### Task 3: Learn the Essential Modules
 
 Why: these seven cover 90% of server config; `register`/`debug` make outputs visible. See `essential-modules.yml` and `files/app.conf` in this folder.
-
-![terminal showing the second run with all `ok` / `changed=0` (idempotency proof)](images/playbook-idempotent.png)
-
-*Figure 69.2 — terminal showing the second run with all `ok` / `changed=0` (idempotency proof)*
 
 - `yum`/`apt`: `state: present` installs, `absent` removes. Ubuntu form: `apt: {name: git, state: present, update_cache: yes}`.
 - `service`: `state: started/stopped/restarted` + `enabled: true/false` for boot persistence.
@@ -55,13 +59,13 @@ Why: restarting services unconditionally drops connections; handlers restart onc
 
 Before/after: first run `changed=2` (config + index) plus `RUNNING HANDLER [Restart Nginx]` → recap `changed=3`; second run `changed=0` with no handler entry. Multiple notifies still run the handler once, at the end of the play.
 
+![terminal showing `nginx-config.yml --check --diff` plus first-run handler `Restart Nginx` firing](images/handler-diff.png)
+
+*Figure 69.4 — terminal showing `nginx-config.yml --check --diff` plus first-run handler `Restart Nginx` firing*
+
 #### Task 5: Dry Run, Diff, and Verbosity
 
 Why: production runs must be previewed and scoped before touching fleets.
-
-![terminal showing `nginx-config.yml --check --diff` plus first-run handler `Restart Nginx` firing](images/handler-diff.png)
-
-*Figure 69.3 — terminal showing `nginx-config.yml --check --diff` plus first-run handler `Restart Nginx` firing*
 
 `--check --diff` is the production gate: `--check` proves idempotency intent, `--diff` proves exact line changes for review; together they catch wrong `hosts:`, wrong `dest:`, or handler storms before they restart services.
 
@@ -80,10 +84,6 @@ Verify _pending_: `ansible web -m command -a "systemctl is-active nginx"` is `ac
 | Playbook | YAML file holding one or more plays | `multi-play.yml` holds web + app + db plays |
 
 WHY it matters: this hierarchy is how one file configures mixed tiers safely. Plays scope blast radius, tasks stay idempotent (`ok` on re-run), and handlers prevent unnecessary restarts — the three habits that make Ansible safe for production fleets.
-
-![browser or `curl` output showing `<h1>Deployed by Ansible - TerraWeek Server</h1>`](images/curl-nginx.png)
-
-*Figure 69.4 — browser or `curl` output showing `<h1>Deployed by Ansible - TerraWeek Server</h1>`*
 
 ### Verification
 
