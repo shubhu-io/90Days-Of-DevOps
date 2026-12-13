@@ -1,0 +1,5 @@
+---
+# Role invariants: vars/ has high precedence (beats inventory and play vars),
+# so keep OS layout paths here where callers must not override them.
+nginx_conf_dir: /etc/nginx/conf.d
+nginx_log_dir: /var/log/nginx

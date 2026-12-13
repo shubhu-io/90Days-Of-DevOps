@@ -1,0 +1,17 @@
+---
+galaxy_info:
+  author: shubham
+  description: Install Nginx and deploy a templated vhost plus index page
+  license: MIT
+  min_ansible_version: "2.14"
+  platforms:
+    - name: EL
+      versions:
+        - "9"
+    - name: Ubuntu
+      versions:
+        - jammy
+  galaxy_tags:
+    - nginx
+    - web
+dependencies: []

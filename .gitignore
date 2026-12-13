@@ -31,6 +31,10 @@ crash.log
 # Kubernetes
 .kube/
 
+# Ansible Vault
+.vault_pass
+.vault_pass.*
+
 # IDE
 .vscode/
 .idea/

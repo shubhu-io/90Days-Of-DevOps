@@ -1,0 +1,9 @@
+---
+- name: Configure database
+  hosts: db
+  become: true
+
+  tasks:
+    - name: Show DB password is set (never print the value in production)
+      debug:
+        msg: "DB password is set: {{ vault_db_password | length > 0 }}"
