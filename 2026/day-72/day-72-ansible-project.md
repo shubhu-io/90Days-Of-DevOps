@@ -176,7 +176,7 @@ docker_container_port: 80
 
 Fallback if `community.docker` is unavailable: replace pull/run with `command: docker pull` / `docker run` guarded by `creates:` or `changed_when`, but prefer the collection for idempotency.
 
-![docker ps on the server showing myapp running with 0.0.0.0:8080->80/tcp, plus docker inspect and logs proving the container is healthy](images/docker-ps-server.png)
+![docker ps on the server showing myapp running nginx:latest on 0.0.0.0:8080->80/tcp, with docker logs and a localhost:8080 health check](images/docker-ps-server.png)
 
 ### Task 4: Build the Nginx Role
 Why: Nginx on port 80 fronts the container on 8080, adding headers, `/health`, and env-aware logging; `nginx -t` blocks bad reloads. See `roles/nginx/` files in this folder.
@@ -285,7 +285,7 @@ Verify [TODO - needs your AWS account]: `curl http://192.0.2.31:8080` hits the c
 
 ![ansible-playbook site.yml --tags docker reran only the docker role, with the other plays and tasks skipped](images/tags-docker-only.png)
 
-![curl :8080 hitting the container directly, returning 200 and the app heading without touching Nginx](images/curl-8080-direct.png)
+![curl :8080 hitting the container directly, returning 200 and the nginx welcome page (with /health returning 404 because it only exists on Nginx)](images/curl-8080-direct.png)
 
 ### Task 7: Bonus -- Deploy a Different App and Re-Run
 Why: parameterization proves the automation is generic; a clean second run proves idempotency.
