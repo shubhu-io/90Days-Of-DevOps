@@ -1,0 +1,4 @@
+---
+docker_app_image: nginx
+docker_app_tag: latest
+nginx_server_name: "_"
