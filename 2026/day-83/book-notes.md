@@ -1,0 +1,120 @@
+## Day 83 — EKS Project: Production Deployment of AI-BankApp
+
+**Task**
+
+- Deploy the full AI-BankApp stack in order (namespace/storage -> config -> MySQL/Ollama -> BankApp/HPA) and wait for readiness.
+- Expose the app via Envoy Gateway/Gateway API and validate health, registration, banking flows, and AI chatbot.
+- Install kube-prometheus-stack and scrape Spring Boot Actuator via ServiceMonitor.
+- Run the full app/data/infra/security validation checklist.
+- Tear down workloads, Helm releases, and Terraform infra cleanly and record costs.
+
+### Solution
+
+#### Task 1: Deploy the Complete AI-BankApp Stack
+
+Why: production means every layer is explicit — VPC isolates, EKS schedules, Gateway routes, EBS persists, Prometheus observes.
+
+##### Deploy the stack in dependency order
+
+Why: MySQL and Ollama must be Ready before BankApp init containers let the app start.
+
+![`kubectl get all -n bankapp` and `kubectl get pvc -n bankapp` showing MySQL, Ollama, BankApp pods, services, deployments, HPA 2-4 at 70% CPU, and both PVCs Bound.](images/bankapp-fullstack.png)
+
+*Figure 83.1 — `kubectl get all -n bankapp` and `kubectl get pvc -n bankapp` showing MySQL, Ollama, BankApp pods, services, deployments, HPA 2-4 at 70% CPU, and both PVCs Bound.*
+
+#### Task 2: Set Up Gateway API and Access the App
+
+Why: Gateway is the only production entrypoint; Actuator proves Spring is truly up, not just pods Running. `k8s/gateway.yml` routes the hostname `<NLB-IP>.nip.io`, so export `APP_URL="http://${GATEWAY_IP}.nip.io"` instead of curling the raw IP.
+
+Browser flow: open `$APP_URL`, Register, Login, deposit/withdraw/transfer, ask the AI chatbot a financial question, toggle dark/light mode. Stack used: Spring Boot serves UI, MySQL stores accounts/transactions, Ollama TinyLlama answers chat — all on EKS with EBS + HPA.
+
+![AI-BankApp dashboard in the browser via the Gateway URL with TinyLlama assistant online.](images/bankapp-dashboard.png)
+
+*Figure 83.2 — AI-BankApp dashboard in the browser via the Gateway URL with TinyLlama assistant online.*
+
+![AI chatbot using Ollama TinyLlama on `ollama-service` answering a financial question grounded in the logged-in user's transactions.](images/bankapp-chatbot.png)
+
+*Figure 83.3 — AI chatbot using Ollama TinyLlama on `ollama-service` answering a financial question grounded in the logged-in user's transactions.*
+
+#### Task 3: Deploy the Monitoring Stack
+
+Why: Actuator already emits JVM/HTTP metrics; ServiceMonitor is the one-line bridge into Prometheus. The repo `bankapp-service` has no metadata labels and its port is unnamed, so `code/bankapp-servicemonitor.yaml` uses `selector: {}` + `targetPort: 8080` to scrape BankApp pod containerPort 8080 directly (MySQL/Ollama do not expose 8080).
+
+PromQL for the report:
+
+- JVM memory: `jvm_memory_used_bytes{namespace="bankapp"}`
+- HTTP request rate: `rate(http_server_requests_seconds_count{namespace="bankapp"}[5m])`
+- HTTP p95 latency: `histogram_quantile(0.95, rate(http_server_requests_seconds_bucket{namespace="bankapp"}[5m]))`
+
+Grafana: open **Kubernetes / Compute Resources / Namespace (Pods)** filtered to `bankapp`, then **Pod** view for per-pod CPU/memory, plus **Node Exporter / Nodes** for worker health.
+
+![Grafana dashboard for namespace `bankapp` showing 4/4 pods running, CPU and memory by pod, request rate, and HTTP p95 latency.](images/grafana-bankapp.png)
+
+*Figure 83.4 — Grafana dashboard for namespace `bankapp` showing 4/4 pods running, CPU and memory by pod, request rate, and HTTP p95 latency.*
+
+![Prometheus graph of `jvm_memory_used_bytes` for namespace `bankapp` across both BankApp pods, scraped via the ServiceMonitor from `/actuator/prometheus`.](images/promql-jvm.png)
+
+*Figure 83.5 — Prometheus graph of `jvm_memory_used_bytes` for namespace `bankapp` across both BankApp pods, scraped via the ServiceMonitor from `/actuator/prometheus`.*
+
+#### Task 4: End-to-End Validation Checklist
+
+Why: one script proves app, data, infra, and security instead of claiming "it works".
+
+![Terminal running the four-layer validation: `/actuator/health` UP, MySQL ping alive, `ollama list` showing `tinyllama`, `kubectl top nodes`, and HPA 2-4 at 70% CPU.](images/validation-checklist.png)
+
+*Figure 83.6 — Terminal running the four-layer validation: `/actuator/health` UP, MySQL ping alive, `ollama list` showing `tinyllama`, `kubectl top nodes`, and HPA 2-4 at 70% CPU.*
+
+#### Task 5: Reflect on the Full EKS Journey
+
+Day mapping: Day 81 provisioned VPC/EKS/kubectl + manual deploy; Day 82 added Gateway/Envoy/TLS/EBS/session persistence; Day 83 assembled app+DB+AI+networking+observability into one validated production deploy. Production extras still missing: Route 53 + ExternalDNS, NetworkPolicies, PodDisruptionBudgets, External Secrets Operator, MySQL dumps to S3, Loki logs (Day 75), dev+prod clusters.
+
+#### Task 6: Complete Teardown
+
+Why: EKS + NAT + NLB + EBS bill hourly; Kubernetes LBs/volumes must go before Terraform or they orphan.
+
+Console check: in `us-west-2`, EKS has 0 clusters, EC2 has 0 instances/load balancers/EBS volumes, VPC `bankapp-eks` (plus its 9 subnets, IGW, and 3 NAT Gateways) is gone, and CloudFormation has 0 lingering stacks. Check Billing Dashboard; charges stop within the hour.
+
+![AWS Console in `us-west-2` after `terraform destroy` showing 0 EKS clusters, 0 VPCs, 0 EC2 instances, 0 load balancers, 0 EBS volumes, and 0 CloudFormation stacks.](images/teardown-clean.png)
+
+*Figure 83.7 — AWS Console in `us-west-2` after `terraform destroy` showing 0 EKS clusters, 0 VPCs, 0 EC2 instances, 0 load balancers, 0 EBS volumes, and 0 CloudFormation stacks.*
+
+Cost report (3-day lab, 3x t3.medium, approximate): ~$30-35 total for 72h depending on uptime and data transfer — control plane ~$0.10/hr, 3x nodes ~$0.042/hr each, 3 NAT Gateways ~$0.045/hr each + transfer, EBS 15Gi ~$1.50/mo, NLB(s) (Envoy Gateway + ArgoCD) ~$0.025/hr each. Tearing down overnight is the biggest saver.
+
+Illustrative healthy output is shown in Figure 83.6. WHY it matters: this is the "production snapshot" interviewers ask for — ordered deploy, Gateway front door, EBS durability, HPA headroom, Actuator metrics, and a clean bill. Days 84-86 hand this exact stack to ArgoCD instead of `kubectl apply`.
+
+### Verification
+
+- `kubectl get all -n bankapp` shows MySQL 1/1, Ollama 1/1, BankApp 2/2 currently (HPA range 2-4 at 70% CPU), 3 services, HPA active.
+- `curl $APP_URL/actuator/health` returns `{"status":"UP"}` and home page returns 200.
+- `kubectl exec deploy/ollama -- ollama list` shows `tinyllama:latest`; MySQL ping succeeds; both PVCs Bound.
+- `kubectl get gateway -n bankapp` has an address; Grafana `http://localhost:3000` and Prometheus `:9090` answer with `jvm_memory_used_bytes{namespace="bankapp"}` series.
+- Security: `whoami` in bankapp pod is non-root; secret key present only in Secret object.
+- Post-teardown: no EKS clusters, EC2 instances, LBs, EBS volumes, or `bankapp-eks` VPC remain.
+
+### Key Learnings
+
+- Order matters: namespace/storage -> config -> stateful deps -> app; `kubectl wait` makes it scriptable.
+- Gateway + NLB is the production front door; port-forward is only for dev/debug.
+- Spring Actuator + Micrometer is free observability — expose `/actuator/prometheus` and Prometheus does the rest.
+- ServiceMonitor selects Services by metadata labels and endpoint port by Service port name; when those are absent, `selector: {}` + `targetPort` matches the pod containerPort instead.
+- HPA (2-4, CPU) plus `kubectl top` closes the loop between load and capacity; Ollama sizes the nodes.
+- Validation must cover four layers: app response, data durability, infra health, security posture.
+- Teardown order (workloads -> LBs/PVCs -> `terraform destroy`) prevents orphaned AWS bills.
+- Three-day takeaway: Terraform builds it, Gateway routes it, EBS keeps it, ArgoCD (next) will own it.
+
+### Troubleshooting / Gotchas
+
+- Ollama never Ready: TinyLlama pull takes 2-5 min or node OOMs (needs 2Gi). Check `kubectl logs -n bankapp -l app=ollama` and `kubectl top nodes`.
+- `kubectl wait` times out on BankApp: MySQL/Ollama not Ready blocks init containers. Describe init status before restarting the app.
+- ServiceMonitor finds no targets: `release: monitoring` label missing (Prometheus ignores the ServiceMonitor), selector doesn't match a labelled Service, or endpoint uses a port name for an unnamed Service port. The repo Service has no labels or port names, so `code/bankapp-servicemonitor.yaml` uses `selector: {}` + `targetPort: 8080`. Check Prometheus Targets page.
+- Grafana/Prometheus port-forward dies: service names differ by chart version (`monitoring-grafana` vs other). List with `kubectl get svc -n monitoring` first.
+- `terraform destroy` hangs/fails: NLB or EBS still owned by Kubernetes. Delete gateway/PVCs first, remove orphans in console, retry destroy.
+- Bill still rising after destroy: NAT GW, EBS, or LB orphaned. Verify EC2/VPC consoles and Billing Dashboard explicitly.
+
+**Code for this day:** [`bankapp-servicemonitor.yaml`](code/bankapp-servicemonitor.yaml)
+
+
+---
+
+
+<a id="day-84-introduction-to-gitops-and-argocd"></a>

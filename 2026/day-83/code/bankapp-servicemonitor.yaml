@@ -1,0 +1,19 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: bankapp-monitor
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  namespaceSelector:
+    matchNames:
+      - bankapp
+  # k8s/service.yml defines no metadata labels on its Services, so select all
+  # Services in bankapp. Only BankApp pods expose containerPort 8080, and
+  # targetPort matches that pod port directly (Service ports are unnamed too).
+  selector: {}
+  endpoints:
+    - targetPort: 8080
+      path: /actuator/prometheus
+      interval: 15s
