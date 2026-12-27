@@ -174,11 +174,13 @@ kubectl get pods -n argocd -l app.kubernetes.io/component=notifications-controll
 ```yaml
 # argocd-notifications-cm excerpt (applied via kubectl apply, see README heredoc)
 data:
+  context: |
+    argocdUrl: http://a8f3c2d1e4b5-1234567890.us-west-2.elb.amazonaws.com
   service.webhook.webhook: |
     url: https://webhook.example.com/argocd
     headers:
-      - name: Content-Type
-        value: application/json
+    - name: Content-Type
+      value: application/json
   trigger.on-sync-succeeded: |
     - when: app.status.operationState.phase in ['Succeeded']
       send: [app-sync-succeeded]
@@ -200,7 +202,7 @@ data:
 kubectl annotate application bankapp -n argocd \
   notifications.argoproj.io/subscribe.on-sync-succeeded.webhook="" \
   notifications.argoproj.io/subscribe.on-sync-failed.webhook="" \
-  notifications.argoproj.io/subscribe.on-health-degraded.webhook=""
+  notifications.argoproj.io/subscribe.on-health-degraded.webhook="" --overwrite
 kubectl get applications bankapp -n argocd -o jsonpath='{.status.operationState.message}'
 ```
 
@@ -260,7 +262,7 @@ kubectl apply -f argocd-apps/root-app.yaml
 argocd app list
 kubectl get applications -n argocd
 kubectl get pods -n argocd -l app.kubernetes.io/component=notifications-controller
-kubectl annotate application bankapp -n argocd notifications.argoproj.io/subscribe.on-sync-succeeded.webhook="" notifications.argoproj.io/subscribe.on-sync-failed.webhook="" notifications.argoproj.io/subscribe.on-health-degraded.webhook=""
+kubectl annotate application bankapp -n argocd notifications.argoproj.io/subscribe.on-sync-succeeded.webhook="" notifications.argoproj.io/subscribe.on-sync-failed.webhook="" notifications.argoproj.io/subscribe.on-health-degraded.webhook="" --overwrite
 argocd proj create bankapp-team --description "AI-BankApp team project" --src "https://github.com/<your-username>/AI-BankApp-DevOps.git" --dest "https://kubernetes.default.svc,bankapp" --dest "https://kubernetes.default.svc,monitoring"
 argocd app set bankapp --project bankapp-team
 ```
