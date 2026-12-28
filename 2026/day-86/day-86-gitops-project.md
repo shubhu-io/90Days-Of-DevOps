@@ -44,6 +44,7 @@ Paths filter is load-bearing: manifest commits from the bot touch only `k8s/`, s
 | Run tests | `./mvnw test -B` (`continue-on-error: true`, non-blocking) |
 | Set image tag | `git rev-parse --short HEAD` (e.g. `1c7cb0e`) gives commit-to-image traceability |
 | Login to DockerHub | uses `DOCKERHUB_USERNAME` / `DOCKERHUB_TOKEN` secrets |
+| Set up Docker Buildx | configures Buildx with GitHub Actions cache (`type=gha`) |
 | Build and push image | pushes `<repo>:latest` and `<repo>:<sha_short>` |
 | Update K8s manifest | `sed` rewrites the `image:` line in `k8s/bankapp-deployment.yml` |
 | Commit updated manifest | bot commits with `[skip ci]` and pushes, avoiding an infinite loop |
