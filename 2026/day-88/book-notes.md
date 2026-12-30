@@ -255,7 +255,7 @@ def get_workflow_file(workflow_name: str) -> str:
     return f"File not found: {path}"
 ```
 
-Truncation to 5000 chars is deliberate: full CI logs can exceed 100KB and LLM context; the failed-step tail preserves the root cause while staying in bounds.
+Truncation to 5000 chars is deliberate: full CI logs can exceed 100KB and LLM context; the first 5000 chars of the failed-step output preserve the root cause while staying in bounds.
 
 Test with a deliberately broken workflow:
 
@@ -358,7 +358,7 @@ Answer: two independent crashes, same pattern, per-platform fix commands.
 
 ### Verification
 
-- `kubectl get pods` shows `broken-pod` in CrashLoopBackOff and `docker ps -a` shows `broken-container` exited (Figure 88.1).
+- `kubectl get pods` shows `broken-pod` in CrashLoopBackOff and `docker ps -a` shows `broken-container` exited (Figures 88.1, 88.2).
 - Agent answers `Why is broken-pod crashing?` by calling `list_pods` then `describe_pod`, citing the `exit 1` command (Figure 88.2).
 - MCP agent answers the same K8s questions with tools discovered via `client.get_tools()`, no local `@tool` definitions (Figure 88.3).
 - `python3 -m py_compile agent.py mcp_server.py ci_analyzer.py` passes with no syntax errors.

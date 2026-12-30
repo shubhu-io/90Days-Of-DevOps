@@ -257,7 +257,7 @@ def get_workflow_file(workflow_name: str) -> str:
     return f"File not found: {path}"
 ```
 
-Truncation to 5000 chars is deliberate: full CI logs can exceed 100KB and LLM context; the failed-step tail preserves the root cause while staying in bounds.
+Truncation to 5000 chars is deliberate: full CI logs can exceed 100KB and LLM context; the first 5000 chars of the failed-step output preserve the root cause while staying in bounds.
 
 Test with a deliberately broken workflow [TODO - run on your machine, needs a test repo with Actions enabled]:
 
