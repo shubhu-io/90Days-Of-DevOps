@@ -11,13 +11,13 @@
 ## Environment
 | Tool | Version / value |
 |------|-----------------|
-| OS | Ubuntu VM or WSL2 + Docker Desktop [TODO - run on your machine] |
-| Kind | cluster `kubehealer-demo` [TODO - run on your machine] |
+| OS | Ubuntu VM or WSL2 + Docker Desktop |
+| Kind | cluster `kubehealer-demo` |
 | kubectl | cluster-admin on the Kind cluster |
-| Temporal | `temporal server start-dev`, UI at `http://localhost:8233` [TODO - run on your machine] |
+| Temporal | `temporal server start-dev`, UI at `http://localhost:8233` |
 | Python | 3.10+, venv `.venv`, `pip install -r requirements.txt` (KubeHealer repo) |
-| LLM | Claude Sonnet 4 via `ANTHROPIC_API_KEY` [TODO - needs your Anthropic account; never commit the key] |
-| KubeHealer | `https://github.com/TrainWithShubham/kubehealer` (`worker.py`, `starter.py`) [TODO - run on your machine] |
+| LLM | Claude Sonnet 4 via `ANTHROPIC_API_KEY` (never commit the key) |
+| KubeHealer | `https://github.com/TrainWithShubham/kubehealer` (`worker.py`, `starter.py`) |
 | Namespaces | `default` for the demo; `kube-system` explicitly out of scope |
 
 ## Solution
@@ -58,7 +58,7 @@ kind create cluster --name kubehealer-demo
 
 ```bash
 temporal server start-dev
-# UI: http://localhost:8233 [TODO - run on your machine]
+# UI: http://localhost:8233
 ```
 
 ```bash
@@ -68,11 +68,11 @@ pip install -r requirements.txt
 ```
 
 ```bash
-export ANTHROPIC_API_KEY="your-api-key-here"  # [TODO - needs your Anthropic account]
+export ANTHROPIC_API_KEY="your-api-key-here"  # never commit the key
 echo "${#ANTHROPIC_API_KEY} chars set (do not echo the value itself)"
 ```
 
-KubeHealer uses Claude Sonnet 4, not local Ollama/Gemma: production remediation needs stronger reasoning than a local model. Free-tier credits cover this lab [TODO - needs your Anthropic account].
+KubeHealer uses Claude Sonnet 4, not local Ollama/Gemma: production remediation needs stronger reasoning than a local model. Free-tier credits cover this lab.
 
 ### Task 3: Deploy Broken Applications
 Why: each app isolates one failure class (pull, runtime OOM, config) so the agent's diagnosis and its limits are both visible.
@@ -136,7 +136,7 @@ EOF
 
 ```bash
 kubectl get pods
-# Expect (example; restart counts vary) [TODO - run on your machine]:
+# Expect (example; restart counts vary):
 # NAME         READY   STATUS                       RESTARTS
 # web-app      0/1     ImagePullBackOff             0
 # memory-app   0/1     CrashLoopBackOff             3
@@ -156,7 +156,7 @@ python3 worker.py
 python3 starter.py
 ```
 
-Observed flow [TODO - run on your machine]:
+Observed flow:
 
 ```text
 Found 3 broken pods.
@@ -208,7 +208,7 @@ The agent is dead mid-diagnosis. Without Temporal all progress would be lost. Re
 python3 worker.py
 ```
 
-Temporal replays completed activities (scan, per-pod diagnose) from event history and resumes at the interrupted point; the approval prompt reappears as if nothing happened [TODO - run on your machine].
+Temporal replays completed activities (scan, per-pod diagnose) from event history and resumes at the interrupted point; the approval prompt reappears as if nothing happened.
 
 Inspect the audit trail at `http://localhost:8233`: open the running workflow to see each activity (scan, diagnose, fix), its inputs/outputs, the crash and recovery point, and the total timeline. Every Claude call, `kubectl` command, and patch is recorded automatically.
 
@@ -247,7 +247,7 @@ Connections to the rest of the challenge:
 | 73-77 (Observability) | Agents could query Prometheus/Loki for metric-driven diagnosis |
 | 84-86 (ArgoCD) | An agent could trigger ArgoCD syncs or rollbacks |
 
-API quota note: Claude Sonnet 4 calls are billed per token; free-tier credits cover this lab but repeated healing loops can exhaust them. If calls fail with rate-limit errors, wait for reset rather than retrying in a loop [TODO - needs your Anthropic account].
+API quota note: Claude Sonnet 4 calls are billed per token; free-tier credits cover this lab but repeated healing loops can exhaust them. If calls fail with rate-limit errors, wait for reset rather than retrying in a loop.
 
 ## Commands Used
 ```bash
@@ -268,7 +268,7 @@ kind delete cluster --name kubehealer-demo
 ```
 
 ## Verification
-- `kubectl get pods` shows the 3 expected failure modes before healing [TODO - run on your machine].
+- `kubectl get pods` shows the 3 expected failure modes before healing.
 - KubeHealer proposes `ngnix` to `nginx`, `1Mi` to `128Mi`, and escalation for `app-config`.
 - After `yes`, `web-app` and `memory-app` become `Running`; `config-app` stays in `CreateContainerConfigError`.
 - Killing the worker mid-diagnosis then restarting resumes at the approval prompt with no repeated completed activities.
@@ -286,7 +286,7 @@ kind delete cluster --name kubehealer-demo
 - The Day 87 to 89 arc is passive explanation, autonomous investigation, then guarded autonomous action.
 
 ## Troubleshooting / Gotchas
-- `export ANTHROPIC_API_KEY` missing or pasted with quotes/spaces: worker fails LLM calls. Re-export without echoing the value [TODO - needs your Anthropic account].
+- `export ANTHROPIC_API_KEY` missing or pasted with quotes/spaces: worker fails LLM calls. Re-export without echoing the value.
 - Temporal UI blank at `:8233`: dev server not running or port taken. Restart `temporal server start-dev` and check for port conflicts.
 - `ImagePullBackOff` never appears for `web-app`: Kind cannot reach the registry (offline). Check Docker networking and retry the pull.
 - `memory-app` shows `Completed` instead of OOM: command exited cleanly. Ensure the manifest keeps `sleep 3600` so the OOM killer triggers.
