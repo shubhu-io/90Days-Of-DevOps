@@ -190,7 +190,7 @@ Screenshot collage to attach from `images/` in this folder: terminal outputs, Gr
 
 #### Task 6: Share Your Achievement
 
-Why: graduation needs a countable record — what was produced, what it cost, and what is intentionally left TODO.
+Why: graduation needs a countable record — what was produced, what it cost, and what was intentionally deferred.
 
 | Item | Detail |
 |------|--------|
@@ -198,7 +198,7 @@ Why: graduation needs a countable record — what was produced, what it cost, an
 | Capstone project | AI-BankApp on EKS + Gateway + ArgoCD + monitoring + agents (Days 78-89) |
 | Lab spend (approx) | EKS block ~$30-35 total for 72h depending on uptime and data transfer; Kind and AI-agent labs free; Claude API free-tier credits (confirm in your billing dashboard) |
 | Live dependencies | AWS account (EKS), DockerHub + GitHub (GitOps pipeline), Anthropic API (KubeHealer); IDs and keys are not recorded |
-| Secrets hygiene | no account IDs, ARNs, IPs, or API keys recorded; machine-specific outputs marked illustrative + TODO |
+| Secrets hygiene | no account IDs, ARNs, IPs, or API keys recorded; machine-specific outputs marked illustrative or deferred |
 
 Handoff: scores below 3 in the inventory map to exact folders to redo (Amazon EKS and Agentic AI for DevOps); the 8-step portfolio build in Task 4 reuses the same order as the capstone; the LinkedIn draft above is the public summary. Nothing new to install — Day 90 is review, scoring, and planning.
 
