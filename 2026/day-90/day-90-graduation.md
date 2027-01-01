@@ -168,7 +168,7 @@ What is next: CKA prep plus a from-scratch portfolio build (app → EKS → GitO
 #90DaysOfDevOps #DevOpsKaJosh #TrainWithShubham #Kubernetes #GitOps #AIOps
 ```
 
-Screenshot collage to attach from `images/` in this folder: terminal outputs, Grafana dashboards, ArgoCD UI, AI-BankApp on EKS, agent approval prompt, and Temporal workflow view. The three evidence collages in Task 1 fold those six views together; the timeline in Task 2 and the skills inventory in Task 3 cover the journey, and the post preview below shows the draft before publishing.
+Screenshot collage to attach from `images/` in this folder: terminal outputs, Grafana dashboard, Prometheus query, ArgoCD UI, AI-BankApp on EKS, agent approval prompt, and Temporal workflow view. The three evidence collages in Task 1 fold those views together; the timeline in Task 2 and the skills inventory in Task 3 cover the journey, and the post preview below shows the draft before publishing.
 
 ![graduation post preview with hashtags before publishing](images/linkedin-draft.png)
 
